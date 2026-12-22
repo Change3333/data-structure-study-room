@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>期中与实验 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>校内题目与独立解答</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="../photos/T01.jpg">期中原图</a> · <a href="../photos/T00.jpg">期末题型原图</a></p>
+<p>以下按校内照片重述并补上复算过程。关联视频只用于找到讲解，校内题与视频的输入、编号或指针约定可能不同。期中第十一项为教学反馈，保留在原图。</p>
+<h2>期中十组知识题</h2>
+<p><a id="m01"></a></p>
+<h3>M01　逻辑结构与存储结构</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=196">关联讲解，校内题不一定在视频出现 P01 03:20</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　列出逻辑结构的四种类型和常用的四种存储结构，并说明这两种分类的区别。</p>
+<p><strong>解法与核对</strong></p>
+<p>逻辑上常列集合、线性结构、树形结构和图结构。存储上有顺序、链式、索引、散列。线性表用数组或链表实现，说明同一种逻辑关系可以有不同存法。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="P01.html#e01-03">E01-03</a> · <a href="P01.html#e01-04">E01-04</a> · <a href="P01.html#e01-05">E01-05</a> · <a href="P01.html#e01-06">E01-06</a> · <a href="P01.html#s01-03">S01-03</a> · <a href="P01.html#s01-04">S01-04</a> · <a href="P01.html#v01-01">V01-01</a> · <a href="P01.html#v01-03">V01-03</a> · <a href="P01.html#v01-04">V01-04</a> · <a href="P01.html#v01-05">V01-05</a> · <a href="P01.html#v01-06">V01-06</a> · <a href="P01.html#v01-07">V01-07</a></p>
+<p><a id="m02"></a></p>
+<h3>M02　五个特性和四个目标</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=606">关联讲解，校内题不一定在视频出现 P01 10:10</a> · 第 1 章 · 书 p.14 / PDF 第 27 页</p>
+<p><strong>题意</strong>　分别写出算法具备的特性与设计时追求的目标。</p>
+<p><strong>解法与核对</strong></p>
+<p>五个特性为有穷性、确定性、可行性、输入、输出。允许零个输入，至少有一个输出。设计目标为正确性、可读性、健壮性、高效率与低存储量需求。后两项资源要求合在一起算一个目标。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="P01.html#e01-07">E01-07</a> · <a href="P01.html#s01-05">S01-05</a> · <a href="P01.html#s01-06">S01-06</a> · <a href="P01.html#v01-09">V01-09</a></p>
+<p><a id="m03"></a></p>
+<h3>M03　时间与空间复杂度</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=776">关联讲解，校内题不一定在视频出现 P01 13:00</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<blockquote>
+<p>部分对应</p>
+</blockquote>
+<p><strong>题意</strong>　时间复杂度和空间复杂度分别衡量什么？再分析仅维护两个计数器的一次长度 n 的线性扫描。</p>
+<p><strong>解法与核对</strong></p>
+<p>时间复杂度描述基本操作次数随问题规模的增长阶。空间复杂度描述所需空间随问题规模的增长阶，常分析额外辅助空间。示例时间 Θ(n)，额外空间 Θ(1)。第 20 页补看空间复杂度定义。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b11">B11</a> · <a href="P01.html#e01-08">E01-08</a> · <a href="P01.html#e01-09">E01-09</a> · <a href="P01.html#e01-10">E01-10</a> · <a href="P01.html#s01-07">S01-07</a> · <a href="P01.html#s01-08">S01-08</a> · <a href="P01.html#v01-10">V01-10</a></p>
+<p><a id="m04"></a></p>
+<h3>M04　单链表后插与删除</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=606">关联讲解，校内题不一定在视频出现 P03 10:10</a> · 第 2 章 · 书 p.40 / PDF 第 53 页</p>
+<p><strong>题意</strong>　在 p 后插入独立的新结点 s，然后另写一句摘除 p 的后继。</p>
+<p><strong>解法与核对</strong></p>
+<p>插入时先保住原来的后继，再让 p 指向 s。</p>
+<pre><code class="language-c">s-&gt;next = p-&gt;next;
+p-&gt;next = s;
+</code></pre>
+<p>摘链可以只写一句，前提是 p 及其后继都有效。</p>
+<pre><code class="language-c">p-&gt;next = p-&gt;next-&gt;next;
+</code></pre>
+<p>完整删除时先保存被删结点，再摘链和释放。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b12">B12</a> · <a href="P03.html#e03-05">E03-05</a> · <a href="P03.html#e03-06">E03-06</a> · <a href="P03.html#e03-07">E03-07</a> · <a href="P03.html#s03-04">S03-04</a> · <a href="P03.html#s03-05">S03-05</a> · <a href="P03.html#v03-05">V03-05</a></p>
+<p><a id="m05"></a></p>
+<h3>M05　顺序栈与普通顺序队四要素</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=286">关联讲解，校内题不一定在视频出现 P04 04:50</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<blockquote>
+<p>约定不同</p>
+</blockquote>
+<p><strong>题意</strong>　按第 7 版教材写出顺序栈的判空、判满、入栈、出栈和普通顺序队的四项对应操作。两者容量均为 M。</p>
+<p><strong>解法与核对</strong></p>
+<p>顺序栈初始 top=-1。空为 top==-1，满为 top==M-1，入栈 data[++top]=x，出栈 x=data[top--]。<br />
+普通顺序队初始 front=rear=-1。空为 front==rear，满为 rear==M-1，入队 data[++rear]=x，出队 x=data[++front]。先检查再操作。视频另从 22:50 起讲队列，指针所在位置不同。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b14">B14</a> · <a href="P04.html#e04-03">E04-03</a> · <a href="P04.html#e04-11">E04-11</a> · <a href="#l05">L05</a> · <a href="P04.html#s04-02">S04-02</a> · <a href="P04.html#s04-08">S04-08</a> · <a href="P04.html#v04-01">V04-01</a> · <a href="P04.html#v04-02">V04-02</a> · <a href="P04.html#v04-08">V04-08</a></p>
+<p><a id="m06"></a></p>
+<h3>M06　BF、KMP、改进 KMP</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=486">关联讲解，校内题不一定在视频出现 P05 08:10</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<blockquote>
+<p>需补 KMP</p>
+</blockquote>
+<p><strong>题意</strong>　按教材从 0 编号，分析三种失配处理。对 abcabaa 写出 next 和 nextval。</p>
+<p><strong>解法与核对</strong></p>
+<p>若 j≥0 时发生失配，BF 令 i=i−j+1、j=0。KMP 保持 i 不变，令 j=next[j]。改进算法用 nextval[j]。若退到 j=−1，下一步 i、j 同增。</p>
+<pre><code class="language-text">下标         0   1   2   3   4   5   6
+next       −1   0   0   0   1   2   1
+nextval    −1   0   0  −1   0   2   1
+</code></pre>
+<p>例如 j=3 时都是 a，若已与 a 失配，不必再比第 0 位。见第 114 页表 4.3。视频只作 BF 入口。</p>
+<p><strong>检查点</strong>　教材第 114 页表 4.3。视频的 BF 不能代替这道题的 next 和 nextval。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b01">B01</a> · <a href="extra-c.html#b02">B02</a> · <a href="extra-c.html#b03">B03</a> · <a href="extra-c.html#b04">B04</a> · <a href="P05.html#e05-05">E05-05</a> · <a href="P05.html#e05-06">E05-06</a> · <a href="#l06">L06</a> · <a href="P05.html#s05-03">S05-03</a> · <a href="P05.html#v05-06">V05-06</a></p>
+<p><a id="m07"></a></p>
+<h3>M07　一般树的括号表示</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=186">关联讲解，校内题不一定在视频出现 P06 03:10</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<blockquote>
+<p>部分对应</p>
+</blockquote>
+<p><strong>题意</strong>　对 A(B(E,F),C(G(J)),D(H,I(K,L,M))) 画树，指出根、所有叶子、A 的度、树深和 I 的孩子。</p>
+<p><strong>解法与核对</strong></p>
+<p>根为 A，A 的孩子为 B、C、D，度为 3。根在第 1 层时树深为 4。叶子从左到右为 E、F、J、H、K、L、M。I 的孩子是 K、L、M。对照第 157 页图 7.1。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b15">B15</a> · <a href="P06.html#e06-02">E06-02</a> · <a href="P06.html#s06-02">S06-02</a> · <a href="P06.html#v06-03">V06-03</a></p>
+<p><a id="m08"></a></p>
+<h3>M08　从两种序列重建二叉树</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2365">关联讲解，校内题不一定在视频出现 P06 39:29</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　先序 ABDGCEF、中序 DGBAECF，求后序。再用中序与求得的后序重建，检查是否一致。</p>
+<p><strong>解法与核对</strong></p>
+<p>根 A，中序左段 DGB、右段 ECF。B 只有左孩子 D，D 有右孩子 G。C 左 E 右 F。后序为 GDBEFCA。还原时取后序末项为根，见教材图 7.24、7.26。视频约 42:59 也有第二种问法。<br />
+二叉树写作 A(B(D(,G),),C(E,F))。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="P06.html#e06-14">E06-14</a> · <a href="P06.html#e06-15">E06-15</a> · <a href="P06.html#s06-11">S06-11</a> · <a href="P06.html#s06-12">S06-12</a> · <a href="P06.html#v06-08">V06-08</a> · <a href="P06.html#v06-09">V06-09</a> · <a href="P06.html#v06-10">V06-10</a></p>
+<p><a id="m09"></a></p>
+<h3>M09　m 次树计数</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=456">关联讲解，校内题不一定在视频出现 P06 07:40</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　非空 m 次树中 nᵢ 表示度为 i 的结点数。推导结点、边、叶子的计数关系，并给出层容量和总数上界。</p>
+<p><strong>解法与核对</strong></p>
+<p>非空树有 n=Σnᵢ 个结点、n−1=Σi·nᵢ 条边，消去 n 得 n₀=1+Σ(i−1)nᵢ，末式从 i=2 到 m。根为第 1 层，第 k 层至多 m^(k−1) 个。m&amp;gt;1 时高 h 至多 (m^h−1)/(m−1) 个，m=1 时为一条链。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="P06.html#e06-03">E06-03</a> · <a href="P06.html#e06-04">E06-04</a> · <a href="P06.html#e06-05">E06-05</a> · <a href="P06.html#s06-03">S06-03</a> · <a href="P06.html#s06-04">S06-04</a> · <a href="P06.html#v06-01">V06-01</a> · <a href="P06.html#v06-02">V06-02</a> · <a href="P06.html#v06-04">V06-04</a> · <a href="P06.html#v06-05">V06-05</a></p>
+<p><a id="m10"></a></p>
+<h3>M10　八字符哈夫曼编码与 WPL</h3>
+<p>期中题意与独立解答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1420">关联讲解，校内题不一定在视频出现 P07 23:44</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　按 a 到 h 的顺序取频率 0.07、0.19、0.02、0.06、0.32、0.03、0.21、0.10。建树、设计编码、求 WPL。</p>
+<p><strong>解法与核对</strong></p>
+<p>先乘 100。每轮合并得到 5、11、17、28、40、60、100，合计 261，故 WPL=2.61。小权靠左且左 0 右 1 时，a 到 h 的一组编码为 1010、00、10000、1001、11、10001、01、1011。若题中未限定左右，编码可不同。按各叶码长加权再检查。第 7 讲片尾第 7 题为七字符变式。</p>
+<p><strong>检查点</strong>　八个字符。第 7 讲片尾另有七字符版本，编码不同。</p>
+<p>原始材料　<a href="../photos/T01.jpg">照片 1</a></p>
+<p>相关题　<a href="P07.html#e07-14">E07-14</a> · <a href="P07.html#e07-15">E07-15</a> · <a href="P07.html#e07-16">E07-16</a> · <a href="P07.html#e07-17">E07-17</a> · <a href="P07.html#s07-09">S07-09</a> · <a href="P07.html#s07-10">S07-10</a> · <a href="P07.html#s07-12">S07-12</a> · <a href="P07.html#v07-07">V07-07</a></p>
+<h2>实验十七项</h2>
+<p><a id="l01"></a></p>
+<h3>L01　函数增长与时间复杂度</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=936">关联讲解，校内题不一定在视频出现 P01 15:40</a> · 第 1 章 · 书 p.17 / PDF 第 30 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>原图有公式缺失，只用作增长阶练习</p>
+</blockquote>
+<p><strong>题意</strong>　比较对数、线性、平方、指数和阶乘等函数的增长趋势。</p>
+<p><strong>解法与核对</strong></p>
+<p>从增长慢到快，常见顺序为 log₂n、n、n log₂n、n²、2ⁿ、n!。这里比较充分大的 n。原图有些公式未显示，所列用作增长阶示例，具体输出列以完整指导书为准。</p>
+<p>原始材料　<a href="../labs/01.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b11">B11</a> · <a href="P01.html#e01-10">E01-10</a> · <a href="P01.html#s01-08">S01-08</a> · <a href="P01.html#v01-10">V01-10</a></p>
+<p><a id="l02"></a></p>
+<h3>L02　顺序表基本操作</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=646">关联讲解，校内题不一定在视频出现 P02 10:50</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　从 abcde 出发，查第 3 项和 a 的位置，在第 4 位插 f，再删除第 3 位。</p>
+<p><strong>解法与核对</strong></p>
+<p>长度 5，非空，第 3 项 c，a 的位序为 1。插入前移动 d、e 共两项，结果 abcfde。删除 c 后为 abfde，删除过程移动 f、d、e 三项。</p>
+<p>原始材料　<a href="../labs/07.jpg">照片 1</a> · <a href="../labs/01.jpg">照片 2</a></p>
+<p>相关题　<a href="extra-c.html#b13">B13</a> · <a href="P02.html#e02-05">E02-05</a> · <a href="P02.html#e02-06">E02-06</a> · <a href="P02.html#e02-07">E02-07</a> · <a href="P02.html#e02-08">E02-08</a> · <a href="#l03">L03</a> · <a href="P02.html#s02-05">S02-05</a> · <a href="P02.html#s02-06">S02-06</a> · <a href="P02.html#v02-05">V02-05</a> · <a href="P02.html#v02-06">V02-06</a> · <a href="P02.html#v02-09">V02-09</a> · <a href="P02.html#v02-10">V02-10</a></p>
+<p><a id="l03"></a></p>
+<h3>L03　单链表建表与插删</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=606">关联讲解，校内题不一定在视频出现 P03 10:10</a> · 第 2 章 · 书 p.39 / PDF 第 52 页</p>
+<p><strong>题意</strong>　尾插建表 abcde，在第 4 位插 f，再删除第 3 位。每步的前驱是谁？</p>
+<p><strong>解法与核对</strong></p>
+<p>在 c 后接入 f，再让它通向 d。执行时先接好新结点的后继。删除 c 时定位 b，让 b 越过 c 指向 f，再释放 c。最终为 abfde。</p>
+<p>原始材料　<a href="../labs/05.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b12">B12</a> · <a href="P03.html#e03-05">E03-05</a> · <a href="P03.html#e03-06">E03-06</a> · <a href="P03.html#e03-07">E03-07</a> · <a href="#l02">L02</a> · <a href="P03.html#s03-04">S03-04</a> · <a href="P03.html#s03-05">S03-05</a> · <a href="P03.html#v03-05">V03-05</a> · <a href="P03.html#v03-09">V03-09</a> · <a href="P03.html#v03-10">V03-10</a></p>
+<p><a id="l04"></a></p>
+<h3>L04　顺序栈</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=286">关联讲解，校内题不一定在视频出现 P04 04:50</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　空栈依次压入 a、b、c、d、e，全部弹出。记录 top 与输出序列。</p>
+<p><strong>解法与核对</strong></p>
+<p>初值 −1，五次压栈后 top=4。全部弹出为 edcba，top 回到 −1。依次判空为真、假、真。</p>
+<p>原始材料　<a href="../labs/12.jpg">照片 1</a></p>
+<p>相关题　<a href="P04.html#e04-03">E04-03</a> · <a href="P04.html#s04-02">S04-02</a> · <a href="P04.html#v04-01">V04-01</a> · <a href="P04.html#v04-02">V04-02</a> · <a href="P04.html#v04-03">V04-03</a></p>
+<p><a id="l05"></a></p>
+<h3>L05　环形队列</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1586">关联讲解，校内题不一定在视频出现 P04 26:30</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<blockquote>
+<p>约定不同</p>
+</blockquote>
+<p><strong>题意</strong>　队列初空，入 a、b、c，出一个，再入 d、e、f。写出剩余元素。</p>
+<p><strong>解法与核对</strong></p>
+<p>第一次出 a，余下出队顺序为 bcdef。若留空一格，此过程同时在队的峰值为 5 项，数组至少 6 格。按教材将 front 和 rear 均初始化为 0，满为 (rear+1)%M==front。原图末尾误列了栈接口。</p>
+<p>原始材料　<a href="../labs/12.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b14">B14</a> · <a href="P04.html#e04-09">E04-09</a> · <a href="P04.html#e04-10">E04-10</a> · <a href="P04.html#e04-11">E04-11</a> · <a href="#m05">M05</a> · <a href="P04.html#s04-07">S04-07</a> · <a href="P04.html#s04-09">S04-09</a> · <a href="P04.html#v04-05">V04-05</a> · <a href="P04.html#v04-07">V04-07</a> · <a href="P04.html#v04-08">V04-08</a></p>
+<p><a id="l06"></a></p>
+<h3>L06　三种串匹配与两行数组</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=486">关联讲解，校内题不一定在视频出现 P05 08:10</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<blockquote>
+<p>需补 KMP</p>
+</blockquote>
+<p><strong>题意</strong>　主串 abcabcdabcdeabcdefabcdefg，模式 abcdeabcdefab。用 BF、KMP、改进 KMP 求首次匹配位置。</p>
+<p><strong>解法与核对</strong></p>
+<p>从 0 编号，三种算法首次匹配位置均为下标 7，即第 8 个字符。</p>
+<pre><code class="language-text">next       −1  0  0  0  0   0  1  2  3  4  5   0  1
+nextval    −1  0  0  0  0  −1  0  0  0  0  5  −1  0
+</code></pre>
+<p>按教材第 108–114 页推导。第 5 讲这段仅用来理解朴素匹配。</p>
+<p>原始材料　<a href="../labs/04.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b01">B01</a> · <a href="extra-c.html#b02">B02</a> · <a href="extra-c.html#b03">B03</a> · <a href="extra-c.html#b04">B04</a> · <a href="P05.html#e05-05">E05-05</a> · <a href="P05.html#e05-06">E05-06</a> · <a href="#m06">M06</a> · <a href="P05.html#s05-03">S05-03</a> · <a href="P05.html#v05-06">V05-06</a></p>
+<p><a id="l07"></a></p>
+<h3>L07　递归、显式栈与三盘汉诺塔</h3>
+<p>按实验照片去重并整理的任务与验算 · 第 5 章 · 书 p.117 / PDF 第 130 页</p>
+<blockquote>
+<p>教材补充</p>
+</blockquote>
+<p><strong>题意</strong>　把三盘由 A 经 B 移到 C。列出过程，并比较递归与非递归的状态保存方式。</p>
+<p><strong>解法与核对</strong></p>
+<p>顺次为 A→C、A→B、C→B、A→C、B→A、B→C、A→C。最少移动次数 T(1)=1，T(n)=2T(n−1)+1，故 3 盘共 7 步。递归依靠调用栈，非递归可显式保存盘数、三个柱名与当前阶段。第 7 版非递归例见第 127–128 页。</p>
+<p>原始材料　<a href="../labs/13.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b05">B05</a> · <a href="extra-c.html#b06">B06</a> · <a href="extra-c.html#b07">B07</a></p>
+<p><a id="l08"></a></p>
+<h3>L08　稀疏矩阵三元组、转置及运算</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1400">关联讲解，校内题不一定在视频出现 P05 23:24</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<blockquote>
+<p>需补运算</p>
+</blockquote>
+<p><strong>题意</strong>　给定 A 的四行 [1,0,3,0]、[0,1,0,0]、[0,0,1,0]、[0,0,1,1]，B 为对角矩阵 diag(3,4,1,2)。行列从 1 起，分别写两张三元组表，求 Aᵀ、A+B、AB。</p>
+<p><strong>解法与核对</strong></p>
+<p>行列从 1 编号。A 的非零坐标依次为 (1,1)、(1,3)、(2,2)、(3,3)、(4,3)、(4,4)，值为 1、3、1、1、1、1。B 仅主对角非零，依次为 3、4、1、2。<br />
+转置交换行列后重排，新第 3 行为 3、0、1、1。A+B、AB 的非零坐标均与 A 相同，值依次为 (4,3,5,2,1,3) 和 (3,3,4,1,1,2)。右乘 B 相当于逐列乘对应对角元。</p>
+<p>原始材料　<a href="../labs/14.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b08">B08</a> · <a href="extra-c.html#b09">B09</a> · <a href="extra-c.html#b10">B10</a> · <a href="P05.html#e05-10">E05-10</a> · <a href="P05.html#e05-11">E05-11</a> · <a href="P05.html#s05-07">S05-07</a> · <a href="P05.html#v05-09">V05-09</a> · <a href="P05.html#v05-10">V05-10</a></p>
+<p><a id="l09"></a></p>
+<h3>L09　括号串建二叉树</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1406">关联讲解，校内题不一定在视频出现 P06 23:30</a> · 第 7 章 · 书 p.169 / PDF 第 182 页</p>
+<blockquote>
+<p>部分对应</p>
+</blockquote>
+<p><strong>题意</strong>　对 A(B(D,E(H(J,K(L,M(,N))))),C(F,G(,I))) 建树。H 的孩子和树高是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>H 的左、右孩子依次为 J、K。最长路径之一为 A→B→E→H→K→M→N，按层数计高 7。M(,N) 表示左孩子空、右孩子 N。</p>
+<p>原始材料　<a href="../labs/15.jpg">照片 1</a></p>
+<p>相关题　<a href="P06.html#e06-10">E06-10</a> · <a href="P06.html#e06-11">E06-11</a> · <a href="#l10">L10</a> · <a href="#l11">L11</a> · <a href="P06.html#s06-08">S06-08</a> · <a href="P06.html#v06-08">V06-08</a> · <a href="P06.html#v06-10">V06-10</a></p>
+<p><a id="l10"></a></p>
+<h3>L10　二叉树四种遍历</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1705">关联讲解，校内题不一定在视频出现 P06 28:29</a> · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<p><strong>题意</strong>　给定二叉树 A(B(D,E(H(J,K(L,M(,N))))),C(F,G(,I)))。写出先序、中序、后序和层序。</p>
+<p><strong>解法与核对</strong></p>
+<p>先序 ABDEHJKLMNCFGI<br />
+中序 DBJHLKMNEAFCGI<br />
+后序 DJLNMKHEBFIGCA<br />
+层序 ABCDEFGHIJKLMN<br />
+每行都应恰有 14 个结点。前三种可递归，层序常用队列。</p>
+<p>原始材料　<a href="../labs/11.jpg">照片 1</a></p>
+<p>相关题　<a href="P06.html#e06-12">E06-12</a> · <a href="P06.html#e06-13">E06-13</a> · <a href="#l09">L09</a> · <a href="#l11">L11</a> · <a href="P06.html#s06-09">S06-09</a> · <a href="P06.html#s06-10">S06-10</a> · <a href="P06.html#v06-08">V06-08</a> · <a href="P06.html#v06-09">V06-09</a> · <a href="P06.html#v06-10">V06-10</a></p>
+<p><a id="l11"></a></p>
+<h3>L11　统计结点、叶子、层次和宽度</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2205">关联讲解，校内题不一定在视频出现 P06 36:49</a> · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<blockquote>
+<p>部分对应</p>
+</blockquote>
+<p><strong>题意</strong>　给定二叉树 A(B(D,E(H(J,K(L,M(,N))))),C(F,G(,I)))。根在第 1 层，统计结点、叶子、每层宽度、最大宽度和 H 的层次。</p>
+<p><strong>解法与核对</strong></p>
+<p>共 14 个结点。叶子 D、J、L、N、F、I 共 6 个。各层依次有 1、2、4、2、2、2、1 个，最大宽度 4。根在第 1 层，H 在第 4 层。</p>
+<p>原始材料　<a href="../labs/11.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b15">B15</a> · <a href="P06.html#e06-02">E06-02</a> · <a href="P06.html#e06-13">E06-13</a> · <a href="#l09">L09</a> · <a href="#l10">L10</a> · <a href="P06.html#s06-02">S06-02</a> · <a href="P06.html#s06-10">S06-10</a> · <a href="P06.html#v06-04">V06-04</a> · <a href="P06.html#v06-08">V06-08</a></p>
+<p><a id="l12"></a></p>
+<h3>L12　有向带权图的两种存储</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1042">关联讲解，校内题不一定在视频出现 P08 17:26</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<blockquote>
+<p>图有差异</p>
+</blockquote>
+<p><strong>题意</strong>　顶点 0～5，有向弧（起点、终点、权）为 (0,1,5)、(0,3,7)、(1,2,4)、(2,0,8)、(2,5,9)、(3,2,5)、(3,5,6)、(4,3,5)、(5,0,3)、(5,4,1)。写出出边表和邻接矩阵，检查从 0 发出的弧。</p>
+<p><strong>解法与核对</strong></p>
+<p>各行按 终点(权) 列出。0 有 1(5)、3(7)。1 有 2(4)。2 有 0(8)、5(9)。3 有 2(5)、5(6)。4 有 3(5)。5 有 0(3)、4(1)。共 10 条弧，矩阵按行填写，缺边按题设的哨兵值记。视频图整体减 1 编号后少 0→3。<br />
+若对角取 0，缺弧用 ∞，矩阵六行依次是 [0,5,∞,7,∞,∞]、[∞,0,4,∞,∞,∞]、[8,∞,0,∞,∞,9]、[∞,∞,5,0,∞,6]、[∞,∞,∞,5,0,∞]、[3,∞,∞,∞,1,0]。</p>
+<p>原始材料　<a href="../labs/02.jpg">照片 1</a></p>
+<p>相关题　<a href="P08.html#e08-08">E08-08</a> · <a href="P08.html#e08-12">E08-12</a> · <a href="P08.html#e08-13">E08-13</a> · <a href="P08.html#e08-14">E08-14</a> · <a href="#l13">L13</a> · <a href="#l15">L15</a> · <a href="P08.html#s08-07">S08-07</a> · <a href="P08.html#s08-09">S08-09</a> · <a href="P08.html#v08-06">V08-06</a> · <a href="P08.html#v08-07">V08-07</a> · <a href="P08.html#v08-10">V08-10</a></p>
+<p><a id="l13"></a></p>
+<h3>L13　图的 DFS 与 BFS</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1716">关联讲解，校内题不一定在视频出现 P08 28:40</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　顶点 0～5，有向弧（起点、终点、权）为 (0,1,5)、(0,3,7)、(1,2,4)、(2,0,8)、(2,5,9)、(3,2,5)、(3,5,6)、(4,3,5)、(5,0,3)、(5,4,1)。从 0 按邻点编号升序写出递归 DFS、等序非递归 DFS 与 BFS。</p>
+<p><strong>解法与核对</strong></p>
+<p>递归 DFS 为 0、1、2、5、4、3。BFS 为 0、1、3、2、5、4。非递归 DFS 可用栈保存当前顶点及下一个要查的邻点。若按头插法的实际链序访问，须先说明顺序。<br />
+按同一邻接顺序保存现场的非递归 DFS 也得到 0、1、2、5、4、3。</p>
+<p>原始材料　<a href="../labs/08.jpg">照片 1</a> · <a href="../labs/02.jpg">照片 2</a></p>
+<p>相关题　<a href="extra-c.html#b16">B16</a> · <a href="P08.html#e08-08">E08-08</a> · <a href="P08.html#e08-16">E08-16</a> · <a href="P08.html#e08-17">E08-17</a> · <a href="P08.html#e08-18">E08-18</a> · <a href="#l12">L12</a> · <a href="#l15">L15</a> · <a href="P08.html#s08-11">S08-11</a> · <a href="P08.html#s08-12">S08-12</a> · <a href="P08.html#v08-08">V08-08</a> · <a href="P08.html#v08-09">V08-09</a> · <a href="P08.html#v08-10">V08-10</a></p>
+<p><a id="l14"></a></p>
+<h3>L14　Prim 最小生成树</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=46">关联讲解，校内题不一定在视频出现 P09 00:50</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<p><strong>题意</strong>　顶点 0～5，无向边（两端、权）为 (0,1,5)、(0,3,7)、(1,2,4)、(2,0,8)、(2,5,9)、(3,2,5)、(3,5,6)、(4,3,5)、(5,0,3)、(5,4,1)。从 0 出发求出一种 Prim 选边过程和总权。</p>
+<p><strong>解法与核对</strong></p>
+<p>可选 0–5(3)、5–4(1)、0–1(5)、1–2(4)、2–3(5)，总权 18。选择权 5 的边时可能有并列。最终检查 6 个点、5 条边、连通且无环。</p>
+<p>原始材料　<a href="../labs/03.jpg">照片 1</a> · <a href="../labs/08.jpg">照片 2</a></p>
+<p>相关题　<a href="P09.html#e09-01">E09-01</a> · <a href="P09.html#s09-02">S09-02</a> · <a href="P09.html#v09-01">V09-01</a> · <a href="P09.html#v09-02">V09-02</a></p>
+<p><a id="l15"></a></p>
+<h3>L15　Dijkstra 单源最短路</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=536">关联讲解，校内题不一定在视频出现 P09 09:00</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<blockquote>
+<p>图有差异</p>
+</blockquote>
+<p><strong>题意</strong>　顶点 0～5，有向弧（起点、终点、权）为 (0,1,5)、(0,3,7)、(1,2,4)、(2,0,8)、(2,5,9)、(3,2,5)、(3,5,6)、(4,3,5)、(5,0,3)、(5,4,1)。从 0 出发用 Dijkstra 求到各点的最短距离，并还原至 4 的路径。</p>
+<p><strong>解法与核对</strong></p>
+<p>距离向量为 (0,5,9,7,14,13)。到 4 的最短路为 0→3→5→4。若套用第 8 讲少一条弧的图，第一步就不能将到 3 的距离置为 7。</p>
+<p>原始材料　<a href="../labs/06.jpg">照片 1</a> · <a href="../labs/03.jpg">照片 2</a></p>
+<p>相关题　<a href="P08.html#e08-08">E08-08</a> · <a href="P09.html#e09-03">E09-03</a> · <a href="P09.html#e09-04">E09-04</a> · <a href="#l12">L12</a> · <a href="#l13">L13</a> · <a href="P09.html#s09-04">S09-04</a> · <a href="P09.html#s09-05">S09-05</a> · <a href="P09.html#v09-04">V09-04</a></p>
+<p><a id="l16"></a></p>
+<h3>L16　顺序查找的方向</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=143">关联讲解，校内题不一定在视频出现 P10 02:27</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<blockquote>
+<p>约定不同</p>
+</blockquote>
+<p><strong>题意</strong>　在 3、6、2、10、1、8、5、7、4、9 中查 5，写出按教材从头向后的比较过程。</p>
+<p><strong>解法与核对</strong></p>
+<p>从左向右比较 3、6、2、10、1、8、5，共 7 次。命中第 7 项，下标为 6。若按视频倒查，则比较 9、4、7、5 共 4 次。第 7 版顺序查找为第 9.2.1 节。</p>
+<p>原始材料　<a href="../labs/10.jpg">照片 1</a></p>
+<p>相关题　<a href="extra-c.html#b17">B17</a> · <a href="P10.html#e10-01">E10-01</a> · <a href="P10.html#s10-03">S10-03</a> · <a href="P10.html#v10-05">V10-05</a></p>
+<p><a id="l17"></a></p>
+<h3>L17　二叉排序树查找与删除</h3>
+<p>按实验照片去重并整理的任务与验算 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=935">关联讲解，校内题不一定在视频出现 P07 15:39</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　依次插入 4、9、0、1、8、6、3、5、2、7，查找 6，再删除 4、5。</p>
+<p><strong>解法与核对</strong></p>
+<p>查找路径 4→9→8→6。若均用中序前驱，删 4 时用 3 替换根，原 3 的左孩子 2 接到 1 的右边。5 为叶子，可直接摘除。最终中序为 0、1、2、3、6、7、8、9。<br />
+两次删除后为 3(0(,1(,2)),9(8(6(,7),),))。</p>
+<p>原始材料　<a href="../labs/09.jpg">照片 1</a></p>
+<p>相关题　<a href="P07.html#e07-09">E07-09</a> · <a href="P07.html#e07-10">E07-10</a> · <a href="P07.html#e07-11">E07-11</a> · <a href="P07.html#e07-12">E07-12</a> · <a href="P07.html#e07-13">E07-13</a> · <a href="P07.html#s07-06">S07-06</a> · <a href="P07.html#s07-07">S07-07</a> · <a href="P07.html#v07-08">V07-08</a> · <a href="P07.html#v07-09">V07-09</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

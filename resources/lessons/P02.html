@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>02-顺序表 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/1">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 02 讲　顺序表</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2">本讲视频</a> · 全长 23:52 · 第 2 章 · 线性表 · 书 p.26–37、59–62</p>
+<p>线性表位序从 1 起，数组下标从 0 起。插入先判断位置和容量，从尾向前挪，删除从被删项的后继开始向前补。给定位序可直接定位，找值则可能扫描全表。两张有序表合并时各用一个读指针，较小者先输出，一边结束后复制另一边的余项。</p>
+<p><strong>校内对照</strong>　第 i 个元素对应 data[i-1]。视频中 C++ 引用形参可写作 SqList &amp;C。用纯 C 修改顺序表对象时，可以传入 SqList *C，再用 C-&gt;length 访问长度。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#l02">L02</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=16">00:20</a></td>
+  <td>线性表定义</td>
+  <td>判断前驱、后继与元素类型，区分空表。</td>
+  <td><a href="#e02-01">E02-01</a> · <a href="#v02-01">V02-01</a> · <a href="#v02-07">V02-07</a> · <a href="#s02-01">S02-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=116">02:00</a></td>
+  <td>基本操作与接口</td>
+  <td>按值定位和按位序取值的方向不同。</td>
+  <td><a href="#s02-02">S02-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=256">04:20</a></td>
+  <td>连续存储与地址</td>
+  <td>根据首地址、单个元素所占空间和位序求地址。</td>
+  <td><a href="#e02-02">E02-02</a> · <a href="#e02-03">E02-03</a> · <a href="#v02-02">V02-02</a> · <a href="#v02-08">V02-08</a> · <a href="#s02-03">S02-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=446">07:30</a></td>
+  <td>静态与动态分配</td>
+  <td>比较内嵌数组、动态数组和随机存取能力。</td>
+  <td><a href="#e02-04">E02-04</a> · <a href="#v02-03">V02-03</a> · <a href="#s02-04">S02-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=646">10:50</a></td>
+  <td>插入与后移</td>
+  <td>图示插入、代码和移动次数。</td>
+  <td><a href="#e02-05">E02-05</a> · <a href="#e02-06">E02-06</a> · <a href="#s02-05">S02-05</a> · <a href="midterm-and-labs.html#l02">L02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=956">16:00</a></td>
+  <td>删除与前移</td>
+  <td>删除位置、合法区间、移动次数和时间复杂度。</td>
+  <td><a href="#e02-07">E02-07</a> · <a href="#e02-08">E02-08</a> · <a href="#v02-05">V02-05</a> · <a href="#v02-09">V02-09</a> · <a href="#v02-10">V02-10</a> · <a href="#s02-06">S02-06</a> · <a href="midterm-and-labs.html#l02">L02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1146">19:10</a></td>
+  <td>按值与按位查找</td>
+  <td>遍历寻找目标值，按下标直接读取元素。</td>
+  <td><a href="#e02-09">E02-09</a> · <a href="#e02-10">E02-10</a> · <a href="#v02-06">V02-06</a> · <a href="#s02-07">S02-07</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1226">20:30</a></td>
+  <td>合并两个有序表</td>
+  <td>两个游标比较当前较小项，最后追加未耗尽部分。</td>
+  <td><a href="#e02-11">E02-11</a> · <a href="#v02-04">V02-04</a> · <a href="#s02-08">S02-08</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（11 条）</h2>
+<p><a id="e02-01"></a></p>
+<h3>E02-01　线性表由什么组成</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=91">课堂定位 P02 01:37</a> · 第 2 章 · 书 p.26 / PDF 第 39 页</p>
+<p><strong>题意</strong>　把线性表定义成由 n 个什么组成的有限序列？非空时首、尾元素的直接前驱和后继有什么特点？</p>
+<p><strong>解法与核对</strong></p>
+<p>由同一数据类型的 n 个数据元素组成，n 可以为 0。非空时首元素无直接前驱，尾元素无直接后继，其他相应的前驱或后继唯一。</p>
+<p><strong>检查点</strong>　区分数据项、数据元素和整个逻辑结构。</p>
+<p>相关题　<a href="#s02-01">S02-01</a></p>
+<p><a id="e02-02"></a></p>
+<h3>E02-02　顺序存储的连续性</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=364">课堂定位 P02 06:10</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　判断这一说法。线性表采用顺序存储后，元素要放在一段连续空间中。</p>
+<p><strong>解法与核对</strong></p>
+<p>正确。等宽元素之间可以用下标差乘单个元素的宽度定位。动态分配的顺序表在当前存储区内也连续。</p>
+<p><strong>检查点</strong>　“动态分配”和“链式存储”是两件事。</p>
+<p>相关题　<a href="#s02-03">S02-03</a></p>
+<p><a id="e02-03"></a></p>
+<h3>E02-03　第六个元素的地址</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=394">课堂定位 P02 06:40</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　第一个元素的地址是 1000，每个元素占 4 个地址单元。第六个元素从哪儿开始？</p>
+<p><strong>解法与核对</strong></p>
+<p>第 1 到第 6 个之间相隔 5 个元素宽度。1000+(6−1)×4=1020。写成 C 的 data[5] 即可验证。</p>
+<p><strong>检查点</strong>　把第一个元素代回地址公式应得 1000。</p>
+<p>相关题　<a href="#s02-03">S02-03</a></p>
+<p><a id="e02-04"></a></p>
+<h3>E02-04　已知位置怎样快速取元素</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=611">课堂定位 P02 10:17</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　使用中经常要随机访问第 i 项，应优先选择什么存储结构？动态分配是否会改变这一能力？</p>
+<p><strong>解法与核对</strong></p>
+<p>优先用顺序表。相邻元素等宽且地址连续，可直接定位，按位读 Θ(1)。即便存储区是动态申请的，当前数组仍能随机访问。</p>
+<p><strong>检查点</strong>　这里的“随机”说的是任意下标。</p>
+<p>相关题　<a href="#s02-04">S02-04</a></p>
+<p><a id="e02-05"></a></p>
+<h3>E02-05　给 50 腾出第四位</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=644">课堂定位 P02 10:50</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　表为 23、34、57、16、48、09、63，容量足够。把 50 插到第 4 位，按实际执行顺序报出先挪谁、最后挪谁。</p>
+<p><strong>解法与核对</strong></p>
+<p>依次右移 63、09、48、16。再把 50 放进 data[3]，长度加一。结果为 23、34、57、50、16、48、09、63。</p>
+<p><strong>检查点</strong>　右移时先保护末尾元素，反方向会覆盖未搬的值。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-05">S02-05</a></p>
+<p><a id="e02-06"></a></p>
+<h3>E02-06　插入时搬几项</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=906">课堂定位 P02 15:12</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长为 n 的顺序表，在第 i 位插入新元素，合法 i 的范围和原元素移动次数各是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>1≤i≤n+1。原第 i 至第 n 项各移动一次，计 n−i+1。首插移动 n 项，尾插移动 0 项。等概率时平均 n/2。</p>
+<p><strong>检查点</strong>　只数旧元素的搬移，不把写新值算进去。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-05">S02-05</a></p>
+<p><a id="e02-07"></a></p>
+<h3>E02-07　删除原表中的 16</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=954">课堂定位 P02 16:00</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　从 23、34、57、16、48、09、63 中删除第 4 位并返回被删值。写出移动顺序及新表。</p>
+<p><strong>解法与核对</strong></p>
+<p>先保存 data[3] 中的 16。依次把 48、09、63 往左挪一位，最后长度减一，剩下 23、34、57、48、09、63。这道演示重新用了原表。</p>
+<p><strong>检查点</strong>　用 j=i…n−1 执行 data[j−1]=data[j]。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-06">S02-06</a></p>
+<p><a id="e02-08"></a></p>
+<h3>E02-08　删除和插入差的那一项</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1092">课堂定位 P02 18:18</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长度为 n 的表删除第 i 项，需要搬几项？与插入同一位比较。</p>
+<p><strong>解法与核对</strong></p>
+<p>删除时搬原第 i+1 至第 n 项，共 n−i 项，均匀选删除位置时平均 (n−1)/2。原第 i 项被删掉，省去它的移动。</p>
+<p><strong>检查点</strong>　用末尾删除应移动 0 项自检。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-06">S02-06</a></p>
+<p><a id="e02-09"></a></p>
+<h3>E02-09　访问与增删的时间</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1120">课堂定位 P02 18:46</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　顺序存储的线性表按位置访问、在任意位置插入或删除，通常各按什么增长阶估算？</p>
+<p><strong>解法与核对</strong></p>
+<p>按位访问 Θ(1)。任意位置插删在最坏或位置均匀时需搬 Θ(n) 项，若容量足够且只操作末尾可以 Θ(1)。</p>
+<p><strong>检查点</strong>　先检查问题有没有把操作限定在表尾。</p>
+<p>相关题　<a href="#s02-07">S02-07</a></p>
+<p><a id="e02-10"></a></p>
+<h3>E02-10　按位和按值的代价</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1147">课堂定位 P02 19:13</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　顺序表可随机存取。已知位序直接取元素和从无序表找第一个等于 e 的元素，时间代价一样吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>按位取用地址公式，Θ(1)。按值找要从开头比较，若 e 在最后或不存在，须查 n 项，最坏 Θ(n)。C 下标 j 命中后，按从 1 编号的接口返回 j+1。</p>
+<p><strong>检查点</strong>　看题给的是位置还是需要比较的值。</p>
+<p>相关题　<a href="#s02-07">S02-07</a></p>
+<p><a id="e02-11"></a></p>
+<h3>E02-11　把两张有序表合成一张</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1224">课堂定位 P02 20:30</a> · 第 2 章 · 书 p.59 / PDF 第 72 页</p>
+<p><strong>题意</strong>　A、B 都按非降序排好，合成非降序 C，保留重复项。写出循环条件、收尾处理与时间复杂度。</p>
+<p><strong>解法与核对</strong></p>
+<p>预先确认 C 容量至少 m+n。i、j、k 从 0 开始。当 i&amp;lt;m 且 j&amp;lt;n 时，若 A[i]≤B[j] 则 C[k++]=A[i++]，否则 C[k++]=B[j++]。再依次复制尚未用尽的一边，设置 C 的长度为 k。时间 Θ(m+n)，除输出表外辅助空间 Θ(1)。讲中 &amp;amp;C 是 C++ 引用，纯 C 可传指针。</p>
+<p><strong>检查点</strong>　先试 A 为空，再试两边开头相等。</p>
+<p>相关题　<a href="#s02-08">S02-08</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v02-01"></a></p>
+<h3>V02-01　线性表端点的例外</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1422">片尾展示 P02 23:44</a> · 第 2 章 · 书 p.26 / PDF 第 39 页</p>
+<p><strong>题意</strong>　“线性表中每项都有一个前驱和一个后继”是否总成立？补出必要的例外。</p>
+<p><strong>解法与核对</strong></p>
+<p>首元素无直接前驱，尾元素无直接后继。单元素时两种情况同时成立。<br />
+不成立。</p>
+<p>相关题　<a href="#s02-01">S02-01</a></p>
+<p><a id="v02-02"></a></p>
+<h3>V02-02　顺序表的存取能力</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1422">片尾展示 P02 23:44</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　遇到按位序立即取值的场景，线性表的顺序存储支持哪类存取？</p>
+<p><strong>解法与核对</strong></p>
+<p>连续、等宽时能按下标直接求地址，支持随机存取。</p>
+<p>相关题　<a href="#s02-03">S02-03</a></p>
+<p><a id="v02-03"></a></p>
+<h3>V02-03　顺序存储的空间特点</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1422">片尾展示 P02 23:44</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　比较存储密度、插删和连续分配三方面，顺序结构相对链表的主要空间优势是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>无需为每个元素存链接，存储密度高，分配时需连续空间。</p>
+<p>相关题　<a href="#s02-04">S02-04</a></p>
+<p><a id="v02-04"></a></p>
+<h3>V02-04　合并有序表的最少比较次数</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1422">片尾展示 P02 23:44</a> · 第 2 章 · 书 p.59 / PDF 第 72 页</p>
+<p><strong>题意</strong>　两张升序表长度分别为 n 和 m，且 n≤m。按表头比较后合并，最少进行多少次键比较？</p>
+<p><strong>解法与核对</strong></p>
+<p>标准双游标归并时，较短表每次比较都胜出，比较 min(m,n) 次后即可复制剩余项。<br />
+本题 n≤m，答案为 n。</p>
+<p>相关题　<a href="#s02-08">S02-08</a></p>
+<p><a id="v02-05"></a></p>
+<h3>V02-05　顺序表删除首项</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1422">片尾展示 P02 23:44</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长度为 n 的顺序表删除第一项，称其时间为 O(n)，是否合理？</p>
+<p><strong>解法与核对</strong></p>
+<p>其余 n−1 项要前移，时间为 Θ(n)。<br />
+合理。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-06">S02-06</a></p>
+<p><a id="v02-06"></a></p>
+<h3>V02-06　辨认常数时间操作</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1424">片尾展示 P02 23:46</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　有 n 项的顺序表，给定合法位序 i。访问此项及其存在的直接前驱、在任意 i 后插入、删除任意 i、给整个表排序，哪种能够保证 O(1)？</p>
+<p><strong>解法与核对</strong></p>
+<p>已知合法位序，直接访问元素及其存在的前驱可用下标完成。 此处假定元素定长，数组支持按下标随机访问。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-07">S02-07</a></p>
+<p><a id="v02-07"></a></p>
+<h3>V02-07　线性表能否为空</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1424">片尾展示 P02 23:46</a> · 第 2 章 · 书 p.26 / PDF 第 39 页</p>
+<p><strong>题意</strong>　线性表的定义是否要求元素个数 n 必须非零？举一个边界例子。</p>
+<p><strong>解法与核对</strong></p>
+<p>长度允许为 0，元素间的前后关系有端点例外。<br />
+空表是合法线性表。</p>
+<p>相关题　<a href="#s02-01">S02-01</a></p>
+<p><a id="v02-08"></a></p>
+<h3>V02-08　二维数组按行求地址</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1426">片尾展示 P02 23:48</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　数组 A[10][20] 按行连续保存，每项宽 4，已知 A[1][1] 地址 1000。求 A[5][6] 的地址。</p>
+<p><strong>解法与核对</strong></p>
+<p>以已知 A[1][1] 为基准，到 A[5][6] 跨过 4×20+5 个元素。地址为 1000+85×4=1340。</p>
+<p>相关题　<a href="P05.html#e05-07">E05-07</a> · <a href="#s02-03">S02-03</a></p>
+<p><a id="v02-09"></a></p>
+<h3>V02-09　原地删除所有等于 x 的项</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1426">片尾展示 P02 23:48</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长度 n 的顺序表中可能有多个值为 x 的项。请在保留其余元素顺序的前提下一次扫描完成删除。</p>
+<p><strong>解法与核对</strong></p>
+<p>读游标扫全表，仅将不等于 x 的项写回前缀，最后用写游标更新长度。时间 Θ(n)，额外空间 O(1)。<br />
+写下标 w 从 0 开始。对 i=0…n−1，若 a[i]!=x，则 a[w++]=a[i]。新长度为 w。完整 C 函数见 B13。</p>
+<p>相关题　<a href="extra-c.html#b13">B13</a> · <a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-06">S02-06</a></p>
+<p><a id="v02-10"></a></p>
+<h3>V02-10　原地逆置顺序表</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1426">片尾展示 P02 23:48</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　设顺序表为 a[0…n−1]，设计一个低额外空间的原地反转算法。</p>
+<p><strong>解法与核对</strong></p>
+<p>首尾两个下标相向移动并交换，直到相遇或交错，共交换 ⌊n/2⌋ 次。<br />
+for (int i=0;i&amp;lt;n/2;++i) { int t=a[i]; a[i]=a[n-1-i]; a[n-1-i]=t; }。时间 Θ(n)，额外空间 Θ(1)。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="#s02-06">S02-06</a></p>
+<h2>配套自测（8 条）</h2>
+<p><a id="s02-01"></a></p>
+<h3>S02-01　线性表定义</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=16">相关讲解入口 P02 00:20</a> · 第 2 章 · 书 p.26 / PDF 第 39 页</p>
+<p><strong>题意</strong>　表只有一个元素时，它有多少直接前驱与直接后继？</p>
+<p><strong>解法与核对</strong></p>
+<p>都是 0。它同时是首元素和尾元素。线性表允许长度为 0。</p>
+<p>相关题　<a href="#e02-01">E02-01</a> · <a href="#v02-01">V02-01</a> · <a href="#v02-07">V02-07</a></p>
+<p><a id="s02-02"></a></p>
+<h3>S02-02　基本操作与接口</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=116">相关讲解入口 P02 02:00</a> · 第 2 章 · 书 p.26 / PDF 第 39 页</p>
+<p><strong>题意</strong>　L = (8, 4, 7)。求第 2 个元素，再求值 7 的逻辑位序。</p>
+<p><strong>解法与核对</strong></p>
+<p>分别是 4 和 3。先看参数代表位序还是元素值，别把位序与下标混用。</p>
+<p><a id="s02-03"></a></p>
+<h3>S02-03　连续存储与地址</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=256">相关讲解入口 P02 04:20</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　首元素地址为 2000，每个元素占 8 字节。第 6 个元素的起始地址是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>2000 + (6−1)×8 = 2040。先数跨过多少个完整元素。</p>
+<p>相关题　<a href="#e02-02">E02-02</a> · <a href="#e02-03">E02-03</a> · <a href="#v02-02">V02-02</a> · <a href="#v02-08">V02-08</a></p>
+<p><a id="s02-04"></a></p>
+<h3>S02-04　静态与动态分配</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=446">相关讲解入口 P02 07:30</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　C 里把数组换成指向一段连续堆内存的指针，是否自动变成链表？</p>
+<p><strong>解法与核对</strong></p>
+<p>不会。只要数据仍按位序连续存放，就能直接计算第 i 项地址。动态分配说的是申请空间的方式。</p>
+<p>相关题　<a href="#e02-04">E02-04</a> · <a href="#v02-03">V02-03</a></p>
+<p><a id="s02-05"></a></p>
+<h3>S02-05　插入与后移</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=646">相关讲解入口 P02 10:50</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长度为 7 的顺序表在第 4 位插入元素，移动几项？写出循环方向。</p>
+<p><strong>解法与核对</strong></p>
+<p>原第 4 至 7 项共 4 项。先判满、检查 1≤i≤n+1，再从 j=n 递减到 i（含），执行 data[j]=data[j-1]，最后填 data[i-1] 并增加表长。</p>
+<p>相关题　<a href="#e02-05">E02-05</a> · <a href="#e02-06">E02-06</a> · <a href="midterm-and-labs.html#l02">L02</a></p>
+<p><a id="s02-06"></a></p>
+<h3>S02-06　删除与前移</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=956">相关讲解入口 P02 16:00</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　长度为 7 的表删除第 4 项，移动几项？尾删要移动几项？</p>
+<p><strong>解法与核对</strong></p>
+<p>依次把原第 5、6、7 项前移，共 3 项。一般是 n−i，删最后一项移动 0 项。按位取值 O(1)，任意位置插删最坏 O(n)。</p>
+<p>相关题　<a href="extra-c.html#b13">B13</a> · <a href="#e02-07">E02-07</a> · <a href="#e02-08">E02-08</a> · <a href="midterm-and-labs.html#l02">L02</a> · <a href="#v02-05">V02-05</a> · <a href="#v02-09">V02-09</a> · <a href="#v02-10">V02-10</a></p>
+<p><a id="s02-07"></a></p>
+<h3>S02-07　按值与按位查找</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1146">相关讲解入口 P02 19:10</a> · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　未排序的 n 个元素中，找一个不存在的值最多比较多少次？按位取数呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>朴素顺序查找需查遍 n 个值。若位序合法，顺序表按位读取只需一次下标访问。</p>
+<p>相关题　<a href="#e02-09">E02-09</a> · <a href="#e02-10">E02-10</a> · <a href="#v02-06">V02-06</a></p>
+<p><a id="s02-08"></a></p>
+<h3>S02-08　合并两个有序表</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=2&amp;t=1226">相关讲解入口 P02 20:30</a> · 第 2 章 · 书 p.59 / PDF 第 72 页</p>
+<p><strong>题意</strong>　合并 (1,4,8) 和 (2,4,6)，保留重复值。写明何时停止比较。</p>
+<p><strong>解法与核对</strong></p>
+<p>结果 (1,2,4,4,6,8)。取较小项并移动对应游标，相等时先取左表即可保持稳定。有一表耗尽就复制另一表余项，时间 O(m+n)。</p>
+<p>相关题　<a href="#e02-11">E02-11</a> · <a href="#v02-04">V02-04</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

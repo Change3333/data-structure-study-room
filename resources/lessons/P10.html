@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>10-查找 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/8">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 10 讲　查找</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10">本讲视频</a> · 全长 34:27 · 第 9 章 · 线性表与散列表的查找 · 书 p.268–274、306–319</p>
+<p>先看顺查的方向、哨兵和成功概率，再看折半查找如何缩小区间。判定树的层数给出成功比较次数。散列表把取模得到的初址与冲突后访问的实际槽位分开。算失败平均长度时，用可能的初址作分母，注明是否计入终止空槽。</p>
+<p><strong>校内对照</strong>　本讲的顺序查找示例从表尾往前并在下标 0 处放哨兵，实验应按给定函数走。散列表题要分开写表长和取模数，失败时是否计入空位也要注明。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#l16">L16</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=26">00:30</a></td>
+  <td>关键字与查找结果</td>
+  <td>辨别查找成功和失败，读出查找表中的记录。</td>
+  <td><a href="#s10-01">S10-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=96">01:40</a></td>
+  <td>平均查找长度 ASL</td>
+  <td>用概率对成功时的比较次数加权。</td>
+  <td><a href="#s10-02">S10-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=143">02:27</a></td>
+  <td>顺序查找和哨兵</td>
+  <td>把目标放在边界位置，简化每轮判断。</td>
+  <td><a href="#e10-01">E10-01</a> · <a href="#v10-05">V10-05</a> · <a href="#s10-03">S10-03</a> · <a href="midterm-and-labs.html#l16">L16</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=353">05:57</a></td>
+  <td>等概率顺序查找</td>
+  <td>对成功时的比较次数取平均，另行分析查找失败。</td>
+  <td><a href="#e10-02">E10-02</a> · <a href="#s10-04">S10-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=483">08:07</a></td>
+  <td>折半查找过程</td>
+  <td>用有序顺序表，定位中点并缩小区间。</td>
+  <td><a href="#e10-03">E10-03</a> · <a href="#e10-06">E10-06</a> · <a href="#e10-07">E10-07</a> · <a href="#v10-01">V10-01</a> · <a href="#v10-02">V10-02</a> · <a href="#s10-05">S10-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=723">12:07</a></td>
+  <td>折半查找代码</td>
+  <td>检查循环条件、更新方向和越界问题。</td>
+  <td><a href="#e10-04">E10-04</a> · <a href="#v10-04">V10-04</a> · <a href="#s10-06">S10-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=793">13:17</a></td>
+  <td>判定树和折半查找 ASL</td>
+  <td>把各次比较画成树，按层统计成功代价。</td>
+  <td><a href="#e10-05">E10-05</a> · <a href="#v10-03">V10-03</a> · <a href="#s10-07">S10-07</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1063">17:47</a></td>
+  <td>散列函数和同义词</td>
+  <td>由关键字求初始地址，区分冲突和重复关键字。</td>
+  <td><a href="#e10-08">E10-08</a> · <a href="#s10-08">S10-08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1123">18:47</a></td>
+  <td>散列函数构造</td>
+  <td>直接定址、除留余数、数字分析与平方取中。</td>
+  <td><a href="#v10-06">V10-06</a> · <a href="#s10-09">S10-09</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1303">21:47</a></td>
+  <td>线性探测建表</td>
+  <td>遇冲突逐格尝试，到表尾按表长回绕。</td>
+  <td><a href="#e10-09">E10-09</a> · <a href="#v10-07">V10-07</a> · <a href="#s10-10">S10-10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1523">25:27</a></td>
+  <td>线性探测成功与失败的均值</td>
+  <td>分别枚举已存关键字和所有可能初址。</td>
+  <td><a href="#e10-10">E10-10</a> · <a href="#e10-11">E10-11</a> · <a href="#v10-07">V10-07</a> · <a href="#s10-11">S10-11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1703">28:27</a></td>
+  <td>拉链法</td>
+  <td>同地址记录放入同一条链，按链内位置统计查找次数。</td>
+  <td><a href="#e10-12">E10-12</a> · <a href="#e10-13">E10-13</a> · <a href="#v10-08">V10-08</a> · <a href="#s10-12">S10-12</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1993">33:17</a></td>
+  <td>装填因子与查找效率</td>
+  <td>联系散列函数、冲突处理方式和装填因子。</td>
+  <td><a href="#e10-14">E10-14</a> · <a href="#s10-13">S10-13</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（14 条）</h2>
+<p><a id="e10-01"></a></p>
+<h3>E10-01　哨兵放在 0 号位</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=158">课堂定位 P10 02:44</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<p><strong>题意</strong>　表中数据占第 1 到 n 个槽。把待找关键字写进 0 号槽，令 i=n 并向前找。为什么可不在每次循环中检查 i≥1？</p>
+<p><strong>解法与核对</strong></p>
+<p>用 a[0]=key; i=n; while (a[i]!=key) --i;。即使真实数据全不匹配，也一定停在哨兵。i=0 表示失败，i&amp;gt;0 表示原表命中。需要预留槽 0。</p>
+<p><strong>检查点</strong>　索引 0 在本题中不放有效数据。</p>
+<p>相关题　<a href="midterm-and-labs.html#l16">L16</a> · <a href="#s10-03">S10-03</a></p>
+<p><a id="e10-02"></a></p>
+<h3>E10-02　从后向前顺序查找的 ASL</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=347">课堂定位 P10 05:53</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<p><strong>题意</strong>　长为 n 的顺序表从表尾往前查找，所有位置等可能命中。求成功 ASL。若含哨兵并计最后一次比较，失败长度是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>找到第 i 位需 n−i+1 次，成功平均 (n+…+1)/n=(n+1)/2。失败时实际记录比较 n 次，若把槽 0 的哨兵也计入，合计 n+1。</p>
+<p><strong>检查点</strong>　先确认“比较记录”和“比较到哨兵”用的是哪套计数。</p>
+<p>相关题　<a href="#s10-04">S10-04</a></p>
+<p><a id="e10-03"></a></p>
+<h3>E10-03　找不到 11 时何时停</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=524">课堂定位 P10 08:50</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　对 7、10、13、16、19、29、32、33、37、41、43 做折半查找，闭区间下标从 0 起，mid 向下取整。查 11，列每轮 mid 及比较值。</p>
+<p><strong>解法与核对</strong></p>
+<p>[0,10] 取 5 得 29，[0,4] 取 2 得 13，[0,1] 取 0 得 7，[1,1] 取 1 得 10。随后 low=2&amp;gt;high=1，失败。比较 4 次。</p>
+<p><strong>检查点</strong>　low==high 时还剩一个元素，不能提前退出。</p>
+<p>相关题　<a href="#s10-05">S10-05</a></p>
+<p><a id="e10-04"></a></p>
+<h3>E10-04　二分代码的收缩边界</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=721">课堂定位 P10 12:07</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　升序数组在闭区间 [low,high] 查找。mid 已经比较过，关键字更小或更大时下一步分别改谁？</p>
+<p><strong>解法与核对</strong></p>
+<p>先令 mid=low+(high−low)/2。更小时 high=mid−1，更大时 low=mid+1，相等则成功。循环条件 low≤high，初值 0 与 n−1。每轮都排除已比较位置。</p>
+<p><strong>检查点</strong>　用只剩一个元素的区间检查是否死循环。</p>
+<p>相关题　<a href="#s10-06">S10-06</a></p>
+<p><a id="e10-05"></a></p>
+<h3>E10-05　11 个关键字的判定树</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=791">课堂定位 P10 13:17</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　对 7、10、13、16、19、29、32、33、37、41、43 用向下取整的折半查找。画判定树并求成功等概率 ASL。</p>
+<p><strong>解法与核对</strong></p>
+<p>各层实结点为 [29]、[13,37]、[7,16,32,41]、[10,19,33,43]。总比较数 1×1+2×2+3×4+4×4=33，平均 33/11=3。最后一层没有填满，按实有结点计。</p>
+<p><strong>检查点</strong>　失败区间不用算进成功的分母。</p>
+<p>相关题　<a href="#s10-07">S10-07</a></p>
+<p><a id="e10-06"></a></p>
+<h3>E10-06　二分查找对表有什么要求</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=982">课堂定位 P10 16:28</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　教材式折半查找要同时利用什么排列特性和访问能力？只有有序但按单链保存，效率能照搬吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>需要按关键字有序，并能按下标快速访问中点，标准选择为有序顺序表。普通单链表即使有序，取中点也要沿链移动，无法照搬数组版的对数时间保证。</p>
+<p><strong>检查点</strong>　一次比较能排除一半，还要考虑到中点本身的时间。</p>
+<p>相关题　<a href="#s10-05">S10-05</a></p>
+<p><a id="e10-07"></a></p>
+<h3>E10-07　查找 89 比较几次</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1009">课堂定位 P10 16:55</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<blockquote>
+<p>按课中可读数字取值</p>
+</blockquote>
+<p><strong>题意</strong>　在 6、15、30、37、65、78、89、90、97 中二分查找 89，中点向下取整。写出比较值与次数。</p>
+<p><strong>解法与核对</strong></p>
+<p>先比较第 5 项 65，转到第 6…9 项。中点为第 7 项 89，第二次命中。</p>
+<p><strong>检查点</strong>　数比较记录的次数，不把更新边界另加一次。</p>
+<p>相关题　<a href="#s10-05">S10-05</a></p>
+<p><a id="e10-08"></a></p>
+<h3>E10-08　关键字不同却同址</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1099">课堂定位 P10 18:25</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　H(k)=k%4，关键字 3 和 7 的初始地址各是多少？它们是什么关系？</p>
+<p><strong>解法与核对</strong></p>
+<p>3%4=3，7%4=3。两个不同关键字映射到同一地址，称为同义词，插入时可能发生冲突。</p>
+<p><strong>检查点</strong>　取余只决定初址，冲突处理决定最终位置。</p>
+<p>相关题　<a href="#s10-08">S10-08</a></p>
+<p><a id="e10-09"></a></p>
+<h3>E10-09　线性探测填 16 个槽</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1301">课堂定位 P10 21:47</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　按顺序插入 19、14、23、01、68、20、84、27、55、11、10、79，H(k)=k%13。表长 16，冲突后每次前进一格。列最终表，重点跟踪 79。</p>
+<p><strong>解法与核对</strong></p>
+<p>从 0 到 15 为 [空,14,01,68,27,55,19,20,84,79,23,11,10,空,空,空]。79%13=1，从槽 1 开始碰到连续 8 个已有元素，在槽 9 落位，共探测 9 次。</p>
+<p><strong>检查点</strong>　初址模 13，探测循环按物理表长 16 取模。</p>
+<p>相关题　<a href="#e10-10">E10-10</a> · <a href="#e10-11">E10-11</a> · <a href="#e10-12">E10-12</a> · <a href="#e10-13">E10-13</a> · <a href="#s10-10">S10-10</a></p>
+<p><a id="e10-10"></a></p>
+<h3>E10-10　线性探测成功平均长度</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1521">课堂定位 P10 25:27</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　按顺序插入 19、14、23、01、68、20、84、27、55、11、10、79，H(k)=k%13。表长 16，冲突采用线性探测。成功时每个已有关键字等概率，求 ASL。</p>
+<p><strong>解法与核对</strong></p>
+<p>按插入顺序所需次数为 1、1、1、2、1、1、3、4、3、1、3、9，合计 30。成功 ASL=30/12=2.5。</p>
+<p><strong>检查点</strong>　比较次数从第一次访问初址算起。</p>
+<p>相关题　<a href="#e10-09">E10-09</a> · <a href="#e10-11">E10-11</a> · <a href="#e10-12">E10-12</a> · <a href="#e10-13">E10-13</a> · <a href="#s10-11">S10-11</a></p>
+<p><a id="e10-11"></a></p>
+<h3>E10-11　线性探测失败的分母</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1584">课堂定位 P10 26:30</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　长 16 的线性探测表中，槽 1…12 连续被占，其余为空。H(k)=k%13，各初址等可能，失败时计入遇到的首个空槽。求 ASL。</p>
+<p><strong>解法与核对</strong></p>
+<p>从初址 0 开始一次失败，从 1 开始要到 13 才失败，共 13 次。依次得到 1、13、12、11、10、9、8、7、6、5、4、3、2。总计 91，除以 13 个可能初址得 7。</p>
+<p><strong>检查点</strong>　13、14、15 可以是探测位置，却不会成为本题初址。</p>
+<p>相关题　<a href="#e10-09">E10-09</a> · <a href="#e10-10">E10-10</a> · <a href="#e10-12">E10-12</a> · <a href="#e10-13">E10-13</a> · <a href="#s10-11">S10-11</a></p>
+<p><a id="e10-12"></a></p>
+<h3>E10-12　同一序列改用拉链法</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1701">课堂定位 P10 28:27</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　按顺序插入 19、14、23、01、68、20、84、27、55、11、10、79，H(k)=k%13。改用拉链法，每个桶按尾插连接。列出非空桶。</p>
+<p><strong>解法与核对</strong></p>
+<p>1→[14,01,27,79]，3→[68,55]，6→[19,84]，7→[20]，10→[23,10]，11→[11]。共 6 个非空桶，12 个结点。</p>
+<p><strong>检查点</strong>　尾插保持输入顺序。若题目规定头插，同一桶内顺序会反向。</p>
+<p>相关题　<a href="#e10-09">E10-09</a> · <a href="#e10-10">E10-10</a> · <a href="#e10-11">E10-11</a> · <a href="#e10-13">E10-13</a> · <a href="#s10-12">S10-12</a></p>
+<p><a id="e10-13"></a></p>
+<h3>E10-13　拉链法成功和失败两种 ASL</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1831">课堂定位 P10 30:37</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　13 个桶，非空链长度为 4、2、2、1、2、1。成功时各键等可能，失败时各桶等可能，只数真实关键字比较。求两项平均长度。</p>
+<p><strong>解法与核对</strong></p>
+<p>成功的总比较次数为 (1+2+3+4)+3×(1+2)+2×1=21，成功 ASL=21/12=1.75。失败会比完所在链，空桶计 0，失败 ASL=12/13。</p>
+<p><strong>检查点</strong>　把本题和线性探测的末次空槽计法分清。</p>
+<p>相关题　<a href="#e10-09">E10-09</a> · <a href="#e10-10">E10-10</a> · <a href="#e10-11">E10-11</a> · <a href="#e10-12">E10-12</a> · <a href="#s10-12">S10-12</a></p>
+<p><a id="e10-14"></a></p>
+<h3>E10-14　装填因子如何影响效率</h3>
+<p>课堂概念辨析 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1986">课堂定位 P10 33:12</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　散列查找的效率和哪些因素有关？课堂线性探测表有 12 项、16 个物理槽，装填因子是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>与散列函数、解决冲突的方法、装填因子等有关。按物理表长计算 α=12/16=0.75。其他条件相近时，开放定址的表越满，通常探测越多。</p>
+<p><strong>检查点</strong>　失败 ASL 的初址数 13 与物理表长 16 作用不同。</p>
+<p>相关题　<a href="#s10-13">S10-13</a></p>
+<h2>片尾练习按原题号整理（8 条）</h2>
+<p><a id="v10-01"></a></p>
+<h3>V10-01　折半查找的条件</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2057">片尾展示 P10 34:19</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　要用课程中的折半查找在一个线性表中高效定位，表的次序和存储方式分别应满足什么要求？</p>
+<p><strong>解法与核对</strong></p>
+<p>本课标准实现要求关键字有序、按位序随机访问，通常使用有序顺序表。</p>
+<p>相关题　<a href="#s10-05">S10-05</a></p>
+<p><a id="v10-02"></a></p>
+<h3>V10-02　查找 58 失败的比较轨迹</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2057">片尾展示 P10 34:19</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　升序表 [4,6,10,12,20,30,50,70,88,100] 中查找 58，采用闭区间、每次向下取整，写出直到失败的比较序列。</p>
+<p><strong>解法与核对</strong></p>
+<p>闭区间、mid 向下取整时，依次比较 20、70、30、50，最后区间为空。</p>
+<p>相关题　<a href="#s10-05">S10-05</a></p>
+<p><a id="v10-03"></a></p>
+<h3>V10-03　12 个关键字的成功 ASL</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2057">片尾展示 P10 34:19</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　12 个互异关键字升序排列，查找成功时各项等可能，求折半查找的平均比较次数。</p>
+<p><strong>解法与核对</strong></p>
+<p>等概率下，判定树各层有 1、2、4、5 个结点。ASL=(1+4+12+20)/12=37/12，约 3.08。</p>
+<p>相关题　<a href="#s10-07">S10-07</a></p>
+<p><a id="v10-04"></a></p>
+<h3>V10-04　折半查找代码填空</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2059">片尾展示 P10 34:21</a> · 第 9 章 · 书 p.270 / PDF 第 283 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>检查比较符</p>
+</blockquote>
+<p><strong>题意</strong>　数组从 0 开始，low=0，high=n−1。补全闭区间折半查找的循环条件、中点、相等判断、偏大与偏小两种更新和失败返回值。</p>
+<p><strong>解法与核对</strong></p>
+<p>闭区间写 low&amp;lt;=high。中点 low+(high-low)/2，目标较小时 high=mid-1，较大时 low=mid+1。比较相等用 ==，失败要返回约定值。 单个 = 在 C 中表示赋值。<br />
+示例约定失败返回 −1。</p>
+<p>相关题　<a href="#s10-06">S10-06</a></p>
+<p><a id="v10-05"></a></p>
+<h3>V10-05　顺序查找适用的表</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2061">片尾展示 P10 34:23</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<p><strong>题意</strong>　顺序表和链表是否都能做顺序查找？是否要求关键字有序？</p>
+<p><strong>解法与核对</strong></p>
+<p>顺序存储、链式存储都能逐项比较，也不要求有序。</p>
+<p>相关题　<a href="midterm-and-labs.html#l16">L16</a> · <a href="#s10-03">S10-03</a></p>
+<p><a id="v10-06"></a></p>
+<h3>V10-06　除留余数法选模数</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2061">片尾展示 P10 34:23</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　用 H(key)=key%p，表长为 m。在教材常用策略中怎样选择 p？</p>
+<p><strong>解法与核对</strong></p>
+<p>教材常用规则是选取不超过表长且接近表长的质数。探测时另按实际表长回绕。</p>
+<p>相关题　<a href="#s10-09">S10-09</a></p>
+<p><a id="v10-07"></a></p>
+<h3>V10-07　线性探测建表和两种 ASL</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2061">片尾展示 P10 34:23</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<blockquote>
+<p>计数约定</p>
+</blockquote>
+<p><strong>题意</strong>　表长 13，初址 key%11。按 10、8、40、27、21、57、46、23、19、56 依次线性探测，冲突时向后一步、模 13 回绕。写出全表，成功等概率，失败初址 0～10 等概率且计入最终空槽，求两种 ASL。</p>
+<p><strong>解法与核对</strong></p>
+<p>表长 13，初址模 11。按下标 0 至 12 得 空、23、57、46、56、27、空、40、8、19、10、21、空。成功均值 16/10，失败按 11 个等概率初址并计入终止空位，为 40/11。<br />
+按插入顺序的成功次数是 1、1、1、1、2、1、2、1、2、4。按初址 0 至 10 的失败次数是 1、6、5、4、3、2、1、6、5、4、3。</p>
+<p>相关题　<a href="#s10-10">S10-10</a> · <a href="#s10-11">S10-11</a></p>
+<p><a id="v10-08"></a></p>
+<h3>V10-08　拉链法建表与成功 ASL</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=2061">片尾展示 P10 34:23</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　将 19、14、23、1、68、20、84、27、55、11 按 key%13 放入散列表，冲突拉链，按尾插表示。列出非空桶，并求各键等概率下的成功 ASL。</p>
+<p><strong>解法与核对</strong></p>
+<p>余数模 13 后非空链长为 3、2、2、1、1、1。等概率成功时，总比较次数为 6+3+3+1+1+1=15，ASL 为 1.5。<br />
+桶 1 为 14→1→27，3 为 68→55，6 为 19→84，7 为 20，10 为 23，11 为 11。</p>
+<p>相关题　<a href="#s10-12">S10-12</a></p>
+<h2>配套自测（13 条）</h2>
+<p><a id="s10-01"></a></p>
+<h3>S10-01　关键字与查找结果</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=26">相关讲解入口 P10 00:30</a> · 第 9 章 · 书 p.268 / PDF 第 281 页</p>
+<p><strong>题意</strong>　图书馆可有同名图书，书名适合作为唯一定位一本馆藏副本的主关键字吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不适合。主关键字须能唯一标识记录，可用唯一馆藏条码。书名仍可用于查找一组记录。</p>
+<p><a id="s10-02"></a></p>
+<h3>S10-02　平均查找长度 ASL</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=96">相关讲解入口 P10 01:40</a> · 第 9 章 · 书 p.268 / PDF 第 281 页</p>
+<p><strong>题意</strong>　三个元素的成功概率为 0.6、0.3、0.1，从头到尾顺序比较，平均比较多少次？</p>
+<p><strong>解法与核对</strong></p>
+<p>ASL=1×0.6+2×0.3+3×0.1=1.5。概率不等时不能直接用 (n+1)/2。</p>
+<p><a id="s10-03"></a></p>
+<h3>S10-03　顺序查找和哨兵</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=143">相关讲解入口 P10 02:27</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<p><strong>题意</strong>　(9,3,7,6,1) 查 6，从首项开始几次命中？从尾项呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>从头 4 次，从尾 2 次。若从后往前且在下标 0 放哨兵，最终停在 0 表明实际数据中没有目标。</p>
+<p>相关题　<a href="#e10-01">E10-01</a> · <a href="midterm-and-labs.html#l16">L16</a> · <a href="#v10-05">V10-05</a></p>
+<p><a id="s10-04"></a></p>
+<h3>S10-04　等概率顺序查找</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=353">相关讲解入口 P10 05:57</a> · 第 9 章 · 书 p.269 / PDF 第 282 页</p>
+<p><strong>题意</strong>　10 个互异元素，等概率成功的顺序查找 ASL 为多少？失败时比较多少个真实元素？</p>
+<p><strong>解法与核对</strong></p>
+<p>成功为 (1+10)/2=5.5，失败要比较 10 个真实元素。若还数哨兵自身，失败的计数会多一次。</p>
+<p>相关题　<a href="#e10-02">E10-02</a></p>
+<p><a id="s10-05"></a></p>
+<h3>S10-05　折半查找过程</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=483">相关讲解入口 P10 08:07</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　在升序表 1、4、7、11、13、18、20 中找 12。闭区间，中点向下取整，比较了谁？</p>
+<p><strong>解法与核对</strong></p>
+<p>11→18→13，之后 low&amp;gt;high，失败。每次比较均排除已经检查过的中点。</p>
+<p>相关题　<a href="#e10-03">E10-03</a> · <a href="#e10-06">E10-06</a> · <a href="#e10-07">E10-07</a> · <a href="#v10-01">V10-01</a> · <a href="#v10-02">V10-02</a></p>
+<p><a id="s10-06"></a></p>
+<h3>S10-06　折半查找代码</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=723">相关讲解入口 P10 12:07</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　用从 0 开始的升序数组，写出闭区间折半查找的关键代码。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">int lo=0, hi=n-1;
+while (lo&lt;=hi) {
+    int mid=lo+(hi-lo)/2;
+    if (a[mid]==key) return mid;
+    if (a[mid]&lt;key) lo=mid+1;
+    else hi=mid-1;
+}
+return -1;
+</code></pre>
+<p>相关题　<a href="extra-c.html#b17">B17</a> · <a href="#e10-04">E10-04</a> · <a href="#v10-04">V10-04</a></p>
+<p><a id="s10-07"></a></p>
+<h3>S10-07　判定树和折半查找 ASL</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=793">相关讲解入口 P10 13:17</a> · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　7 个互异关键字建标准折半查找判定树。等概率成功的 ASL 与最多比较次数是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>三层各 1、2、4 个关键字，ASL=(1+4+12)/7=17/7，最多 3 次。</p>
+<p>相关题　<a href="#e10-05">E10-05</a> · <a href="#v10-03">V10-03</a></p>
+<p><a id="s10-08"></a></p>
+<h3>S10-08　散列函数和同义词</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1063">相关讲解入口 P10 17:47</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　H(k)=k%7，10、17、19 的地址分别是多少？谁构成同义词？</p>
+<p><strong>解法与核对</strong></p>
+<p>对应 3、3、5。10 与 17 是不同关键字，却映射到同一初址，彼此为同义词。</p>
+<p>相关题　<a href="#e10-08">E10-08</a></p>
+<p><a id="s10-09"></a></p>
+<h3>S10-09　散列函数构造</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1123">相关讲解入口 P10 18:47</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　关键字均为 100 至 109 的整数且各不相同，10 个槽位怎样直接定址？</p>
+<p><strong>解法与核对</strong></p>
+<p>H(k)=k−100，地址恰为 0 至 9，当前范围内无冲突。若关键字很稀疏，直接定址可能浪费空间。</p>
+<p>相关题　<a href="#v10-06">V10-06</a></p>
+<p><a id="s10-10"></a></p>
+<h3>S10-10　线性探测建表</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1303">相关讲解入口 P10 21:47</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　表长 7，H(k)=k%5，依次插入 4、9、14、19。每个数放在哪里？</p>
+<p><strong>解法与核对</strong></p>
+<p>都从 4 起探测，落位依次为 4、5、6、0。初始地址模 5，向后探测的下标按表长 7 回绕。</p>
+<p>相关题　<a href="#e10-09">E10-09</a> · <a href="#v10-07">V10-07</a></p>
+<p><a id="s10-11"></a></p>
+<h3>S10-11　线性探测成功与失败的均值</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1523">相关讲解入口 P10 25:27</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　表长 7，H(k)=k%5，线性探测插入 4、9、14、19。成功等概率，失败初址 0 至 4 等概率，计到首个空位。两种 ASL 是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>成功为 (1+2+3+4)/4=2.5。失败从 0、1、2、3、4 起分别需 2、1、1、1、5 次探测，均值 10/5=2。</p>
+<p>相关题　<a href="#e10-10">E10-10</a> · <a href="#e10-11">E10-11</a> · <a href="#v10-07">V10-07</a></p>
+<p><a id="s10-12"></a></p>
+<h3>S10-12　拉链法</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1703">相关讲解入口 P10 28:27</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　桶 0 到 3 的链长为 2、0、1、3，成功等概率。失败时各桶等概率，只比较关键字。两种均值是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>成功为 (3+0+1+6)/6=10/6。失败为 (2+0+1+3)/4=1.5，不额外计算空指针。</p>
+<p>相关题　<a href="#e10-12">E10-12</a> · <a href="#e10-13">E10-13</a> · <a href="#v10-08">V10-08</a></p>
+<p><a id="s10-13"></a></p>
+<h3>S10-13　装填因子与查找效率</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=10&amp;t=1993">相关讲解入口 P10 33:17</a> · 第 9 章 · 书 p.306 / PDF 第 319 页</p>
+<p><strong>题意</strong>　20 个桶中存 15 个元素，装填因子是多少？拉链法中该值能大于 1 吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>α=15/20=0.75。拉链法允许多个元素共用同一桶，α 可大于 1。还要看关键字分布和冲突处理方法。</p>
+<p>相关题　<a href="#e10-14">E10-14</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>04-栈和队列 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/2">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 04 讲　栈和队列</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4">本讲视频</a> · 全长 33:28 · 第 3 章 · 栈和队列 · 书 p.66–73、83–93</p>
+<p>栈用纸笔模拟，待弹出的值被别的值压住时，说明该序列不可能。共享栈看两个栈顶是否相邻。队列保持进入顺序，计算前应画出 front、rear 分别指谁。循环队还须分清总格数和可用格数，链队删最后一个结点时同步处理尾指针。</p>
+<p><strong>校内对照</strong>　视频约 23:10 的 front 指向队首元素，rear 指向队尾元素的下一格。教材第 84 页的 front 指向队首元素前一格，rear 指向队尾。两种写法都成立，读写与指针移动的先后必须配套。约 24:58 的 front==rear==0 不应写进 C 程序。普通顺序队判空只比较 front==rear。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m05">M05</a> · <a href="midterm-and-labs.html#l04">L04</a> · <a href="midterm-and-labs.html#l05">L05</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=16">00:20</a></td>
+  <td>栈的定义和可行出栈序列</td>
+  <td>同端进出，统计不同输出次序。</td>
+  <td><a href="#e04-01">E04-01</a> · <a href="#e04-02">E04-02</a> · <a href="#v04-01">V04-01</a> · <a href="#v04-02">V04-02</a> · <a href="#v04-09">V04-09</a> · <a href="#s04-01">S04-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=286">04:50</a></td>
+  <td>顺序栈与栈顶</td>
+  <td>初始化、判空、判满、压栈、弹栈和取栈顶。</td>
+  <td><a href="#e04-03">E04-03</a> · <a href="#s04-02">S04-02</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="midterm-and-labs.html#l04">L04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=606">10:10</a></td>
+  <td>判断非法出栈序列</td>
+  <td>按给定输入次序模拟每次进栈和弹栈。</td>
+  <td><a href="#e04-04">E04-04</a> · <a href="#v04-03">V04-03</a> · <a href="#s04-03">S04-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=836">14:00</a></td>
+  <td>跟踪 push 和 pop</td>
+  <td>从栈底到栈顶写出最终状态。</td>
+  <td><a href="#e04-05">E04-05</a> · <a href="#v04-06">V04-06</a> · <a href="#s04-04">S04-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=916">15:20</a></td>
+  <td>两个栈共享空间</td>
+  <td>数组两端向中间增长，求空间用尽条件。</td>
+  <td><a href="#e04-06">E04-06</a> · <a href="#v04-04">V04-04</a> · <a href="#s04-05">S04-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1076">18:00</a></td>
+  <td>链栈</td>
+  <td>比较链栈和固定容量顺序栈，分析上溢。</td>
+  <td><a href="#e04-07">E04-07</a> · <a href="#e04-08">E04-08</a> · <a href="#v04-09">V04-09</a> · <a href="#s04-06">S04-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1156">19:20</a></td>
+  <td>队列的定义与进出顺序</td>
+  <td>区分入队端与出队端，判断 FIFO 输出。</td>
+  <td><a href="#e04-09">E04-09</a> · <a href="#e04-10">E04-10</a> · <a href="#v04-06">V04-06</a> · <a href="#v04-08">V04-08</a> · <a href="#s04-07">S04-07</a> · <a href="midterm-and-labs.html#l05">L05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1366">22:50</a></td>
+  <td>顺序队的两种指针约定</td>
+  <td>比较初值、指针位置及每次读写顺序。</td>
+  <td><a href="#e04-11">E04-11</a> · <a href="#s04-08">S04-08</a> · <a href="midterm-and-labs.html#m05">M05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1586">26:30</a></td>
+  <td>环形队列</td>
+  <td>循环推进、留空一格、长度和判满条件。</td>
+  <td><a href="#v04-05">V04-05</a> · <a href="#s04-09">S04-09</a> · <a href="midterm-and-labs.html#l05">L05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1846">30:50</a></td>
+  <td>循环队计算题组</td>
+  <td>用容量 m 写出元素个数和满队条件。</td>
+  <td><a href="#e04-12">E04-12</a> · <a href="#e04-13">E04-13</a> · <a href="#v04-07">V04-07</a> · <a href="#s04-10">S04-10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1926">32:10</a></td>
+  <td>链队与队首删除</td>
+  <td>队首前进及删除末个结点后的处理。</td>
+  <td><a href="#e04-14">E04-14</a> · <a href="#s04-11">S04-11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1996">33:20</a></td>
+  <td>片尾练习 · 栈与共享空间</td>
+  <td>回顾操作端、受限线性表、首个输出及共享栈的用途。</td>
+  <td><a href="#v04-02">V04-02</a> · <a href="#s04-12">S04-12</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（14 条）</h2>
+<p><a id="e04-01"></a></p>
+<h3>E04-01　同一端进出</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=124">课堂定位 P04 02:10</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　在受限线性表中只允许在表尾插入和删除元素，这种表叫什么？操作顺序有何特点？</p>
+<p><strong>解法与核对</strong></p>
+<p>叫栈。表尾是栈顶，另一端是栈底。后进先出，若依次压入 A、B 后立即弹出，先出来 B。</p>
+<p><strong>检查点</strong>　看插入和删除是否限定在同一端。</p>
+<p>相关题　<a href="#s04-01">S04-01</a></p>
+<p><a id="e04-02"></a></p>
+<h3>E04-02　a、b、c 能怎么出栈</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=160">课堂定位 P04 02:46</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　a、b、c 顺次进同一个容量足够的栈，允许边进边出。列出所有不同的出栈次序。</p>
+<p><strong>解法与核对</strong></p>
+<p>有 5 个。以 a 开头可得 abc、acb，以 b 开头可得 bac、bca，以 c 开头只能 cba。唯一缺的 cab 会要求压在 b 下面的 a 先出。 课上用卡特兰数 C(2n,n)/(n+1) 验算，n=3 时为 20/4=5。公式假设元素互异且栈容量足够。</p>
+<p><strong>检查点</strong>　先按第一个弹出的字符分类。</p>
+<p>相关题　<a href="#s04-01">S04-01</a></p>
+<p><a id="e04-03"></a></p>
+<h3>E04-03　压栈时哪一步在前</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=514">课堂定位 P04 08:40</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　顺序栈 top 指向当前栈顶，空栈为 −1。入栈要先存元素还是先改 top？出栈呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>非满时先增加 top 再写 data[++top]=x。非空时先读 x=data[top--] 再让栈顶下移。若 top 指下一空位，则要换成另一套规则。</p>
+<p><strong>检查点</strong>　空栈首次入栈必须落在 data[0]。</p>
+<p>相关题　<a href="midterm-and-labs.html#l04">L04</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="#s04-02">S04-02</a></p>
+<p><a id="e04-04"></a></p>
+<h3>E04-04　排除非法的五位出栈序列</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=604">课堂定位 P04 10:10</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　输入顺序固定为 1、2、3、4、5，允许穿插弹栈。43512、54321、45321、12345 中哪一个办不到？说明卡在哪一步。</p>
+<p><strong>解法与核对</strong></p>
+<p>43512 不可行。先压到 4，弹 4、3，再压并弹 5，栈里从底到顶剩 1、2。下一项只能是 2。其余三个分别可由全部压完、4 先出再压 5、随进随出得到。</p>
+<p><strong>检查点</strong>　不要尝试删除栈中间的元素。</p>
+<p>相关题　<a href="#s04-03">S04-03</a></p>
+<p><a id="e04-05"></a></p>
+<h3>E04-05　混合 push 和 pop 后剩谁</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=837">课堂定位 P04 14:03</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　从空栈开始，依次 +A、+K、+D、−、+H、+K、−、−、+D。加号压入，减号弹出。写出弹出序列和最终从底到顶的内容。</p>
+<p><strong>解法与核对</strong></p>
+<p>第一次弹出 D，剩 A、K。压 H、K 后再弹 K、H，最后压 D。弹出次序 D、K、H，栈底至栈顶为 A、K、D。</p>
+<p><strong>检查点</strong>　画两列，一列写当前栈，一列单独记弹出值。</p>
+<p>相关题　<a href="#s04-04">S04-04</a></p>
+<p><a id="e04-06"></a></p>
+<h3>E04-06　两个栈共用一个数组</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1024">课堂定位 P04 17:10</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　V[1…m] 左端和右端分别作栈底，top1、top2 指向各自当前栈顶，两个栈相向增长。怎样判满？</p>
+<p><strong>解法与核对</strong></p>
+<p>两个栈顶之间空位数为 top2−top1−1，等于 0 时满，即 top1+1==top2。若等到两指针重合，早已发生覆盖。</p>
+<p><strong>检查点</strong>　先想象中间恰好还剩一格。</p>
+<p>相关题　<a href="#s04-05">S04-05</a></p>
+<p><a id="e04-07"></a></p>
+<h3>E04-07　链栈能解决什么问题</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1108">课堂定位 P04 18:34</a> · 第 3 章 · 书 p.70 / PDF 第 83 页</p>
+<p><strong>题意</strong>　和固定容量顺序栈比较，链栈的主要优势是什么？空栈和内存不足是否仍需处理？</p>
+<p><strong>解法与核对</strong></p>
+<p>链栈可按需申请结点，没有固定数组用完就满的限制。空栈照样可能下溢，申请内存也可能失败。两者的栈顶基本操作都能做到 O(1)。</p>
+<p><strong>检查点</strong>　把上溢、下溢分开。</p>
+<p>相关题　<a href="#s04-06">S04-06</a></p>
+<p><a id="e04-08"></a></p>
+<h3>E04-08　递归改写需要什么结构</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1129">课堂定位 P04 18:55</a> · 第 3 章 · 书 p.70 / PDF 第 83 页</p>
+<p><strong>题意</strong>　想把一般递归过程改写成非递归形式，通常用什么结构保存尚未完成的调用？</p>
+<p><strong>解法与核对</strong></p>
+<p>常用显式栈。栈项记录本层参数、返回后要继续的步骤及必要的局部状态。最近暂停的调用先恢复。汉诺塔可把“移动上面几盘、移动当前盘、再移动上面几盘”分成阶段。</p>
+<p><strong>检查点</strong>　联系实验 5，尾递归等特例可直接改循环。</p>
+<p>相关题　<a href="extra-c.html#b07">B07</a> · <a href="#s04-06">S04-06</a></p>
+<p><a id="e04-09"></a></p>
+<h3>E04-09　队列的两端</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1241">课堂定位 P04 20:47</a> · 第 3 章 · 书 p.83 / PDF 第 96 页</p>
+<p><strong>题意</strong>　允许插入和允许删除的两端分别叫什么？排队操作遵循什么规则？</p>
+<p><strong>解法与核对</strong></p>
+<p>从队尾 rear 入队，从队首 front 出队，遵循先进先出 FIFO。</p>
+<p><strong>检查点</strong>　先来的人在队首。</p>
+<p>相关题　<a href="midterm-and-labs.html#l05">L05</a> · <a href="#s04-07">S04-07</a></p>
+<p><a id="e04-10"></a></p>
+<h3>E04-10　a、b、c、d 的队列输出</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1274">课堂定位 P04 21:20</a> · 第 3 章 · 书 p.83 / PDF 第 96 页</p>
+<p><strong>题意</strong>　a、b、c、d 按顺序进入同一普通队列，入队与出队可以交替。可能的完整输出是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>只能是 abcd。每次出队都取等待时间最长的元素，穿插入队不会颠倒任何二者的相对次序。</p>
+<p><strong>检查点</strong>　对照前三个字符的出栈题。</p>
+<p>相关题　<a href="midterm-and-labs.html#l05">L05</a> · <a href="#s04-07">S04-07</a></p>
+<p><a id="e04-11"></a></p>
+<h3>E04-11　两个版本的队首指针</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1384">课堂定位 P04 23:10</a> · 第 3 章 · 书 p.84 / PDF 第 97 页</p>
+<blockquote>
+<p>两套指针定义须分开</p>
+</blockquote>
+<p><strong>题意</strong>　按视频的普通顺序队约定，front 指首元素，rear 指下一个空位，初值均为 0。入 A、入 B、出一次后，两个指针分别是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>依次写 data[0]、data[1] 并将 rear 增到 2。读 data[0] 得 A，front 增到 1。教材普通队用初值 −1，指向首元前一位和末元，最终是 0、1。C 判空用 front==rear，不能连写 front==rear==0。</p>
+<p><strong>检查点</strong>　先在纸上标出指针指元素还是空格。</p>
+<p>相关题　<a href="extra-c.html#b14">B14</a> · <a href="midterm-and-labs.html#l05">L05</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="#s04-08">S04-08</a></p>
+<p><a id="e04-12"></a></p>
+<h3>E04-12　环形队列的长度</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1844">课堂定位 P04 30:50</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　m 个槽中留一格区分队满和队空，队首和队尾的指针同向循环。如何用 front、rear 求当前长度？</p>
+<p><strong>解法与核对</strong></p>
+<p>(rear−front+m)%m。未绕回时就是 rear−front，绕回时补上一个数组长度。相等时长度为 0。</p>
+<p><strong>检查点</strong>　拿 m=8、front=6、rear=2 试走一圈。</p>
+<p>相关题　<a href="#s04-10">S04-10</a></p>
+<p><a id="e04-13"></a></p>
+<h3>E04-13　容量 m−1 暗示什么</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1884">课堂定位 P04 31:30</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　数组长 m，只容纳 m−1 个元素。写出循环队满的条件，并解释为什么。</p>
+<p><strong>解法与核对</strong></p>
+<p>若再把 rear 往前走一格就会撞上 front，则队满。条件为 (rear+1)%m==front。这里的 m 是物理槽数。</p>
+<p><strong>检查点</strong>　若另设 count 区分满和空，最多能用的格数可能变化。</p>
+<p>相关题　<a href="#s04-10">S04-10</a></p>
+<p><a id="e04-14"></a></p>
+<h3>E04-14　从无头结点链队删除队首</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1954">课堂定位 P04 32:40</a> · 第 3 章 · 书 p.89 / PDF 第 102 页</p>
+<p><strong>题意</strong>　图中的 front 直接指向第一个数据结点，rear 指向末项。出队删除时，要让哪个指针前进？删光后还要做什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>先判非空，保存旧 front 并取值，执行 front=front-&amp;gt;next;。若此时 front==NULL，要置 rear=NULL，再释放旧首结点。带头结点版本删光后 rear 应回到头结点。</p>
+<p><strong>检查点</strong>　画面中的链队没有哨兵头结点。</p>
+<p>相关题　<a href="#s04-11">S04-11</a></p>
+<h2>片尾练习按原题号整理（9 条）</h2>
+<p><a id="v04-01"></a></p>
+<h3>V04-01　入栈与出栈的操作端</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1998">片尾展示 P04 33:20</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　push 和 pop 分别在哪一端操作？</p>
+<p><strong>解法与核对</strong></p>
+<p>push 和 pop 均在栈顶完成。</p>
+<p>相关题　<a href="midterm-and-labs.html#l04">L04</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="#s04-01">S04-01</a> · <a href="#s04-12">S04-12</a> · <a href="#v04-04">V04-04</a></p>
+<p><a id="v04-02"></a></p>
+<h3>V04-02　栈的次序</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1998">片尾展示 P04 33:20</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　判断“栈遵循先进先出”是否正确。</p>
+<p><strong>解法与核对</strong></p>
+<p>栈后进先出，队列先进先出。<br />
+错误。</p>
+<p>相关题　<a href="midterm-and-labs.html#l04">L04</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="#s04-01">S04-01</a> · <a href="#s04-12">S04-12</a></p>
+<p><a id="v04-03"></a></p>
+<h3>V04-03　首个出栈为最后一个输入</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1998">片尾展示 P04 33:20</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　输入为 1、2、…、n，依次出栈的值记作 P₁…Pₙ。若 P₁=n，给出 Pᵢ。</p>
+<p><strong>解法与核对</strong></p>
+<p>若第一个弹出 n，说明元素已全部进栈，此后只能倒序弹出。第 i 个输出为 n−i+1。</p>
+<p>相关题　<a href="midterm-and-labs.html#l04">L04</a> · <a href="#s04-03">S04-03</a></p>
+<p><a id="v04-04"></a></p>
+<h3>V04-04　两栈共享数组的作用</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1998">片尾展示 P04 33:20</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　两栈从一段数组的两端向中间生长，主要能减轻上溢还是下溢？</p>
+<p><strong>解法与核对</strong></p>
+<p>可共用空闲空间，缓解一侧上溢。空栈强行弹出仍会下溢。</p>
+<p>相关题　<a href="#s04-05">S04-05</a> · <a href="#s04-12">S04-12</a> · <a href="#v04-01">V04-01</a></p>
+<p><a id="v04-05"></a></p>
+<h3>V04-05　带计数器的循环队判空和判满</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=2000">片尾展示 P04 33:22</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　用元素数 num 区分队满队空，front 指首元，rear 指下一个空格，允许占满 MaxSize 个槽。只知道 front==rear 足够判断吗？给出完整判据。</p>
+<p><strong>解法与核对</strong></p>
+<p>两指针相等既可能空也可能满，必须结合 num。计数为 0 为空，达到物理容量为满。<br />
+仅两指针相等不是充分条件。</p>
+<p>相关题　<a href="midterm-and-labs.html#l05">L05</a> · <a href="#s04-09">S04-09</a></p>
+<p><a id="v04-06"></a></p>
+<h3>V04-06　栈接队列的最小栈容量</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=2000">片尾展示 P04 33:22</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　e₁ 到 e₆ 依次进栈，弹出的项马上入普通队列。出队次序为 e₂、e₄、e₃、e₆、e₅、e₁，栈的容量至少为多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>队列不改变出栈顺序。先保留 e₁，弹出 e₂，再压 e₃、e₄，此时必须同时容纳 3 项，之后也不超过 3 项。<br />
+进1、2出2，进3、4出4、3，进5、6出6、5、1，最大深度 3。</p>
+<p>相关题　<a href="#s04-04">S04-04</a> · <a href="#s04-07">S04-07</a></p>
+<p><a id="v04-07"></a></p>
+<h3>V04-07　环形队列的可用容量</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=2000">片尾展示 P04 33:22</a> · 第 3 章 · 书 p.86 / PDF 第 99 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>容量约定</p>
+</blockquote>
+<p><strong>题意</strong>　循环队列有 n 个物理单元。若题干没说判满办法，怎样分别报告保留空格法和计数法的满队元素数？</p>
+<p><strong>解法与核对</strong></p>
+<p>题面没有明确区分数组槽位数和可用容量。若数组有 n 格且留空一格，最多 n−1 项。若用计数器可存 n 项。</p>
+<p>相关题　<a href="midterm-and-labs.html#l05">L05</a> · <a href="#s04-10">S04-10</a></p>
+<p><a id="v04-08"></a></p>
+<h3>V04-08　栈和队列的共同点</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=2001">片尾展示 P04 33:23</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　栈与队列的操作次序不同，作为线性表有什么共同限制？</p>
+<p><strong>解法与核对</strong></p>
+<p>都是在端点执行插入、删除的受限线性表。</p>
+<p>相关题　<a href="midterm-and-labs.html#l05">L05</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="#s04-07">S04-07</a></p>
+<p><a id="v04-09"></a></p>
+<h3>V04-09　括号匹配选结构</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=2001">片尾展示 P04 33:23</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　在堆、栈、队列和二叉树中，哪一种最便于做嵌套括号配对？</p>
+<p><strong>解法与核对</strong></p>
+<p>用栈保存尚未匹配的左括号。右括号要与当前栈顶匹配，全部读完时栈应为空。</p>
+<p>相关题　<a href="#s04-01">S04-01</a> · <a href="#s04-06">S04-06</a></p>
+<h2>配套自测（12 条）</h2>
+<p><a id="s04-01"></a></p>
+<h3>S04-01　栈的定义和可行出栈序列</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=16">相关讲解入口 P04 00:20</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　a、b、c 依次进一个容量足够的栈，可随时弹栈，有多少种不同输出？哪种不可能？</p>
+<p><strong>解法与核对</strong></p>
+<p>5 种。abc、acb、bac、bca、cba 均可。cab 不可，因为 c 弹出时 b 仍压在 a 上方。</p>
+<p>相关题　<a href="#e04-01">E04-01</a> · <a href="#e04-02">E04-02</a> · <a href="#v04-01">V04-01</a> · <a href="#v04-02">V04-02</a> · <a href="#v04-09">V04-09</a></p>
+<p><a id="s04-02"></a></p>
+<h3>S04-02　顺序栈与栈顶</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=286">相关讲解入口 P04 04:50</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　top 初值为 −1，数组容量 M，写出判空、判满、入栈和出栈四个要点。</p>
+<p><strong>解法与核对</strong></p>
+<p>空为 top == -1，满为 top == M-1。非满时 data[++top]=x，非空时 x=data[top--]。只读栈顶用 data[top]，不修改 top。</p>
+<p>相关题　<a href="#e04-03">E04-03</a> · <a href="midterm-and-labs.html#l04">L04</a> · <a href="midterm-and-labs.html#m05">M05</a></p>
+<p><a id="s04-03"></a></p>
+<h3>S04-03　判断非法出栈序列</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=606">相关讲解入口 P04 10:10</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　1、2、3、4 顺序压栈，允许穿插出栈，输出 3、1、4、2 可行吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不可行。弹出 3 后，2 在 1 上面。继续压入 4 也不能让 1 先于 2 离开。</p>
+<p>相关题　<a href="#e04-04">E04-04</a> · <a href="#v04-03">V04-03</a></p>
+<p><a id="s04-04"></a></p>
+<h3>S04-04　跟踪 push 和 pop</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=836">相关讲解入口 P04 14:00</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　空栈依次压 A、B，弹一次，压 C、D，弹一次。依次弹出谁？最终栈中剩什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>先弹 B，再弹 D。从栈底到栈顶还剩 A、C。</p>
+<p>相关题　<a href="#e04-05">E04-05</a> · <a href="#v04-06">V04-06</a></p>
+<p><a id="s04-05"></a></p>
+<h3>S04-05　两个栈共享空间</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=916">相关讲解入口 P04 15:20</a> · 第 3 章 · 书 p.67 / PDF 第 80 页</p>
+<p><strong>题意</strong>　两个 top 都指向已入栈的栈顶，分别向右、向左增长。何时没有空位？</p>
+<p><strong>解法与核对</strong></p>
+<p>top1 + 1 == top2。两栈相向扩展可以调剂容量，单侧短时增大时不必预先分半。</p>
+<p>相关题　<a href="#e04-06">E04-06</a> · <a href="#v04-04">V04-04</a></p>
+<p><a id="s04-06"></a></p>
+<h3>S04-06　链栈</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1076">相关讲解入口 P04 18:00</a> · 第 3 章 · 书 p.70 / PDF 第 83 页</p>
+<p><strong>题意</strong>　为什么链栈通常不像定长数组栈那样容易上溢？</p>
+<p><strong>解法与核对</strong></p>
+<p>结点按需动态分配，没有固定数组容量的限制。但内存耗尽仍可能分配失败，空栈也不能弹出。</p>
+<p>相关题　<a href="#e04-07">E04-07</a> · <a href="#e04-08">E04-08</a> · <a href="#v04-09">V04-09</a></p>
+<p><a id="s04-07"></a></p>
+<h3>S04-07　队列的定义与进出顺序</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1156">相关讲解入口 P04 19:20</a> · 第 3 章 · 书 p.83 / PDF 第 96 页</p>
+<p><strong>题意</strong>　依次入队 a、b、c，出一个，再入 d、e、f。剩余元素按什么顺序出队？</p>
+<p><strong>解法与核对</strong></p>
+<p>第一次出 a，余下依次为 b、c、d、e、f。入队在队尾，出队在队首。</p>
+<p>相关题　<a href="#e04-09">E04-09</a> · <a href="#e04-10">E04-10</a> · <a href="midterm-and-labs.html#l05">L05</a> · <a href="#v04-06">V04-06</a> · <a href="#v04-08">V04-08</a></p>
+<p><a id="s04-08"></a></p>
+<h3>S04-08　顺序队的两种指针约定</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1366">相关讲解入口 P04 22:50</a> · 第 3 章 · 书 p.84 / PDF 第 97 页</p>
+<p><strong>题意</strong>　按本校教材，普通顺序队初始 front=rear=-1。入 A、入 B、出一次后指针是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>rear 到 1，front 到 0，输出 A，余 B。教材写法是先增 rear 再写入，先增 front 再读取。普通队满为 rear == MaxSize-1。<br />
+C 里 front==rear==0 等价于 (front==rear)==0，两指针相等时反而为假。</p>
+<p>相关题　<a href="#e04-11">E04-11</a> · <a href="midterm-and-labs.html#m05">M05</a></p>
+<p><a id="s04-09"></a></p>
+<h3>S04-09　环形队列</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1586">相关讲解入口 P04 26:30</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　数组长 8，保留一格，front=6、rear=2。现有几个元素？还能放几个？</p>
+<p><strong>解法与核对</strong></p>
+<p>(2−6+8)%8=4 个，最多存 7 个，还能放 3 个。空为 front==rear，满为 (rear+1)%8==front。教材环形队初始两指针均为 0。</p>
+<p>相关题　<a href="extra-c.html#b14">B14</a> · <a href="midterm-and-labs.html#l05">L05</a> · <a href="#v04-05">V04-05</a></p>
+<p><a id="s04-10"></a></p>
+<h3>S04-10　循环队计算题组</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1846">相关讲解入口 P04 30:50</a> · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　数组长 6，留一格，front=2，rear=1，是否已满？</p>
+<p><strong>解法与核对</strong></p>
+<p>(1+1)%6=2，已满。长度 (1−2+6)%6=5。题目若另用计数器，不能沿用留一格的判满法。</p>
+<p>相关题　<a href="#e04-12">E04-12</a> · <a href="#e04-13">E04-13</a> · <a href="#v04-07">V04-07</a></p>
+<p><a id="s04-11"></a></p>
+<h3>S04-11　链队与队首删除</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1926">相关讲解入口 P04 32:10</a> · 第 3 章 · 书 p.89 / PDF 第 102 页</p>
+<p><strong>题意</strong>　带头结点的链队只有一个数据结点，出队后 rear 应指向谁？</p>
+<p><strong>解法与核对</strong></p>
+<p>rear 要重新指向头结点，与 front 相同。若仍指向已释放的原尾结点，下一次入队会出错。</p>
+<p>相关题　<a href="#e04-14">E04-14</a></p>
+<p><a id="s04-12"></a></p>
+<h3>S04-12　片尾练习 · 栈与共享空间</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=4&amp;t=1996">相关讲解入口 P04 33:20</a> · 第 3 章 · 书 p.66 / PDF 第 79 页</p>
+<p><strong>题意</strong>　输入 1 到 n，每个数进出一次。若第一项输出为 n，第二项是什么？假设 n≥2。</p>
+<p><strong>解法与核对</strong></p>
+<p>第一项要弹出 n，之前所有元素必然都已入栈，第二项只能是 n−1。</p>
+<p>相关题　<a href="#v04-01">V04-01</a> · <a href="#v04-02">V04-02</a> · <a href="#v04-04">V04-04</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

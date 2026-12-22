@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>05-串与矩阵压缩 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/3">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 05 讲　串与矩阵压缩</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5">本讲视频</a> · 全长 25:31 · 第 4、6 章 · 串与数组 · 书 p.102–114、139–147</p>
+<p>串部分先区分空串与空格串，再按起点与长度取子串、连接和匹配。BF 每次失配将候选起点右移一位。压缩矩阵先数完整行或列，再加行内或列内的偏移，最后才换算成地址。稀疏矩阵要保留非零项的位置和值。校内 KMP 和矩阵运算有独立补项。</p>
+<p><strong>校内对照</strong>　在可见内容中只核到简单模式匹配，未核到 next 和 nextval 的推导。第 7 版第 108–114 页从 0 编号且 next[0]=-1。稀疏矩阵运算也需回到实验题。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m06">M06</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#l08">L08</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=16">00:20</a></td>
+  <td>空串、空格串与子串</td>
+  <td>判断长度、位置、相等和连续性。</td>
+  <td><a href="#e05-01">E05-01</a> · <a href="#e05-02">E05-02</a> · <a href="#e05-03">E05-03</a> · <a href="#v05-01">V05-01</a> · <a href="#v05-02">V05-02</a> · <a href="#v05-03">V05-03</a> · <a href="#s05-01">S05-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=266">04:30</a></td>
+  <td>串的基本操作</td>
+  <td>求串长、取连续片段并连接。</td>
+  <td><a href="#e05-04">E05-04</a> · <a href="#v05-04">V05-04</a> · <a href="#v05-05">V05-05</a> · <a href="#s05-02">S05-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=486">08:10</a></td>
+  <td>朴素模式匹配 BF</td>
+  <td>求模式第一次出现的位置，模拟失配后的回退。 与期中 KMP 对照时，next 与 nextval 另见校内题。</td>
+  <td><a href="#e05-05">E05-05</a> · <a href="#e05-06">E05-06</a> · <a href="#v05-06">V05-06</a> · <a href="#s05-03">S05-03</a> · <a href="midterm-and-labs.html#m06">M06</a> · <a href="midterm-and-labs.html#l06">L06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=686">11:30</a></td>
+  <td>压缩存储的目的</td>
+  <td>对重复元素、零元素和特殊矩阵选择表示方法。</td>
+  <td><a href="#s05-04">S05-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=746">12:30</a></td>
+  <td>对称矩阵按行压缩</td>
+  <td>用对称性换到已存区域，再计算偏移和地址。</td>
+  <td><a href="#e05-07">E05-07</a> · <a href="#v05-08">V05-08</a> · <a href="#s05-05">S05-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1086">18:10</a></td>
+  <td>三角矩阵的下标</td>
+  <td>推算前几行共存了多少项，分清下标起点和公共常数。</td>
+  <td><a href="#e05-08">E05-08</a> · <a href="#e05-09">E05-09</a> · <a href="#v05-07">V05-07</a> · <a href="#s05-06">S05-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1400">23:24</a></td>
+  <td>稀疏矩阵表示</td>
+  <td>用行、列、值表示非零项，辨别三元组和十字链表。</td>
+  <td><a href="#e05-10">E05-10</a> · <a href="#e05-11">E05-11</a> · <a href="#v05-09">V05-09</a> · <a href="#v05-10">V05-10</a> · <a href="#s05-07">S05-07</a> · <a href="midterm-and-labs.html#l08">L08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1520">25:24</a></td>
+  <td>片尾练习 · 串概念</td>
+  <td>检查串长、相等条件和存储方式。</td>
+  <td><a href="#v05-01">V05-01</a> · <a href="#s05-08">S05-08</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（11 条）</h2>
+<p><a id="e05-01"></a></p>
+<h3>E05-01　子串在主串中的位置</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=132">课堂定位 P05 02:18</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　主串为“China Beijing”，中间有一个空格。按 1 起算，China 和 Beijing 的位置各是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>分别为 1 和 7。China 占前 5 个字符，第 6 个是空格，B 在第 7 位。空串长度为 0，一个空格的串长度为 1。</p>
+<p><strong>检查点</strong>　从子串第一个字符开始报位置。</p>
+<p>相关题　<a href="#s05-01">S05-01</a></p>
+<p><a id="e05-02"></a></p>
+<h3>E05-02　任取若干字符能成为子串吗</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=224">课堂定位 P05 03:50</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　保持原来次序，在串中任意挑出几个字符，能保证组成原串的子串吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不能。子串还要求位置连续。例如从 abc 中跳过 b 得到 ac，它是子序列，却不是连续子串。</p>
+<p><strong>检查点</strong>　回想原来两个位置之间是否跳过了字符。</p>
+<p>相关题　<a href="#s05-01">S05-01</a></p>
+<p><a id="e05-03"></a></p>
+<h3>E05-03　串这种线性表特殊在哪</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=244">课堂定位 P05 04:10</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　区分串与一般线性表时，应看数据元素的类型还是物理存储方式？</p>
+<p><strong>解法与核对</strong></p>
+<p>应看元素类型。串在逻辑上是字符的有限序列。它可以顺序存储，也可采用链式存储。一个结点放多个字符是实现细节。</p>
+<p><strong>检查点</strong>　看题问的是逻辑元素还是链表结点。</p>
+<p>相关题　<a href="#s05-01">S05-01</a></p>
+<p><a id="e05-04"></a></p>
+<h3>E05-04　child 和 cake 的嵌套运算</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=374">课堂定位 P05 06:20</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　令 t=child，s=cake，位置从 1 数。求 t 的串长，再把 s 从第 3 位取 1 个字符与 t 从第 2 位取 2 个字符依次连接。</p>
+<p><strong>解法与核对</strong></p>
+<p>t 长 5。s 的第 3 位是 k，t 的第 2、3 位是 h、i。按题意拼为 khi，长 3。</p>
+<p><strong>检查点</strong>　最后一个参数是长度，先分别算出两段。</p>
+<p>相关题　<a href="#s05-02">S05-02</a></p>
+<p><a id="e05-05"></a></p>
+<h3>E05-05　定位操作的名称</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=489">课堂定位 P05 08:15</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<p><strong>题意</strong>　在主串里找模式串第一次出现的起点，这种操作叫什么？和截取子串有什么不同？</p>
+<p><strong>解法与核对</strong></p>
+<p>模式匹配。模式匹配给定内容找起点，取子串则给定起点和长度找内容。</p>
+<p><strong>检查点</strong>　分清输入已知的是文本还是位置。</p>
+<p>相关题　<a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a> · <a href="#s05-03">S05-03</a></p>
+<p><a id="e05-06"></a></p>
+<h3>E05-06　BF 逐位右移</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=524">课堂定位 P05 08:50</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<p><strong>题意</strong>　用朴素匹配在主串 ababcabcacbab 中寻找 abcac。给出第一次匹配位置和每次对齐比较的字符数。</p>
+<p><strong>解法与核对</strong></p>
+<p>从第 1 位开始各次比较 3、1、5、1、1、5 次，共 16 次。第 6 位开头匹配，C 下标为 5。第 3 位对齐时已匹配 abca，下一位 b 与 c 不同，BF 仍从第 4 位重试。</p>
+<p><strong>检查点</strong>　一轮失败后只把模式起点右移一位。</p>
+<p>相关题　<a href="extra-c.html#b04">B04</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a> · <a href="#s05-03">S05-03</a></p>
+<p><a id="e05-07"></a></p>
+<h3>E05-07　对称矩阵的地址</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=960">课堂定位 P05 16:06</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　10 阶对称矩阵按行存下三角含主对角线，行列从 1 起。首地址为 1，每项占 1 个地址单元。A[7,5] 的地址是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>前 6 行存 1+…+6=21 个，行内跨过 4 个，偏移 25。地址是 1+25=26。对称位置 A[5,7] 读取同一个单元。</p>
+<p><strong>检查点</strong>　题目问地址时，要把起始地址加回来。</p>
+<p>相关题　<a href="#s05-05">S05-05</a> · <a href="P02.html#v02-08">V02-08</a></p>
+<p><a id="e05-08"></a></p>
+<h3>E05-08　上三角按行压缩</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1099">课堂定位 P05 18:25</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　n 阶上三角矩阵（含对角线）按行保存，另一侧共用一个常量。行列从 1 编，数组从 0 编。i≤j 时怎样计算 A[i,j] 的下标？</p>
+<p><strong>解法与核对</strong></p>
+<p>第 i 行前共 n+(n−1)+…+(n−i+2)=(i−1)(2n−i+2)/2 项。本行从列 i 起，另加 j−i。若 i&amp;gt;j 且另存公共常量，可放在下标 n(n+1)/2。</p>
+<p><strong>检查点</strong>　上三角每行长度递减，行内从列 i 开始。</p>
+<p>相关题　<a href="#s05-06">S05-06</a></p>
+<p><a id="e05-09"></a></p>
+<h3>E05-09　下三角对角元的下标</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1288">课堂定位 P05 21:34</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　下三角按行压入一维数组 s，矩阵行列从 1 起，一维数组从 0 起。aᵢᵢ 要放在哪个下标？</p>
+<p><strong>解法与核对</strong></p>
+<p>到第 i 行末尾累计 i(i+1)/2 个，最后一个从 0 编号应减一，所以下标为 i(i+1)/2−1。一般 i≥j 时为 i(i−1)/2+j−1。</p>
+<p><strong>检查点</strong>　用 a₁₁ 在 s[0] 自检。</p>
+<p>相关题　<a href="#s05-06">S05-06</a></p>
+<p><a id="e05-10"></a></p>
+<h3>E05-10　四行四列转三元组</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1424">课堂定位 P05 23:50</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　四行依次为 (4,0,0,0)、(0,0,6,0)、(0,9,0,0)、(0,23,0,0)。按视频从 0 编号，按行写出非零项的三元组。</p>
+<p><strong>解法与核对</strong></p>
+<p>(0,0,4)、(1,2,6)、(2,1,9)、(3,1,23)。每组顺序是行、列、值。若另列元信息，矩阵为 4 行 4 列，非零项共 4 个。</p>
+<p><strong>检查点</strong>　画面从第 0 行和第 0 列开始，换成 1 基时只改前两项。</p>
+<p>相关题　<a href="extra-c.html#b08">B08</a> · <a href="midterm-and-labs.html#l08">L08</a> · <a href="#s05-07">S05-07</a></p>
+<p><a id="e05-11"></a></p>
+<h3>E05-11　稀疏矩阵的两种表示</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1498">课堂定位 P05 25:04</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　当非零项远少于总元素时，课上给出的两种典型压缩表示是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>三元组顺序表和十字链表。前者逐项保存行、列、值，后者让非零元同时进入行链和列链，便于从两个方向访问。</p>
+<p><strong>检查点</strong>　与实验中的转置相连，转置要交换行列。</p>
+<p>相关题　<a href="midterm-and-labs.html#l08">L08</a> · <a href="#s05-07">S05-07</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v05-01"></a></p>
+<h3>V05-01　空串与空格串</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1521">片尾展示 P05 25:23</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　判断“空串由空格组成”是否正确。串能用哪些方式存储？</p>
+<p><strong>解法与核对</strong></p>
+<p>空串没有字符，空格串至少有一个空格，两者不相等。<br />
+该说法错误。可用顺序存储或链式存储。</p>
+<p>相关题　<a href="#s05-01">S05-01</a> · <a href="#s05-08">S05-08</a> · <a href="#v05-03">V05-03</a></p>
+<p><a id="v05-02"></a></p>
+<h3>V05-02　串长</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1521">片尾展示 P05 25:23</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　串的长度统计哪一类字符？空格和重复出现的字符是否计数？</p>
+<p><strong>解法与核对</strong></p>
+<p>计算全部字符，重复字符和空格都计入。</p>
+<p>相关题　<a href="#s05-01">S05-01</a></p>
+<p><a id="v05-03"></a></p>
+<h3>V05-03　串相等的条件</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1521">片尾展示 P05 25:23</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　两个串的长度相同，还需要满足什么条件才能判等？</p>
+<p><strong>解法与核对</strong></p>
+<p>长度相同，并且逐位置的字符完全相同。</p>
+<p>相关题　<a href="#s05-01">S05-01</a> · <a href="#s05-08">S05-08</a> · <a href="#v05-01">V05-01</a></p>
+<p><a id="v05-04"></a></p>
+<h3>V05-04　求串长、取子串并拼接</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1523">片尾展示 P05 25:25</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　s 为“I like coffee and cake”，t 为“a very cute child”。位置从 1 数起，空格也算字符。求 s 的长度，再把 s 从第 3 位起的 15 个字符和 t 从第 12 位起的 6 个字符依次拼接，写出结果。</p>
+<p><strong>解法与核对</strong></p>
+<p>按首字符编号 1 且空格计入，s 长为 22。截取的两段长度分别为 15、6，后段以空格开头。两段之间保留一个空格，共 21 个字符。<br />
+拼接的两段分别为「like coffee and」和「 child」，结果为「like coffee and child」。</p>
+<p>相关题　<a href="#s05-02">S05-02</a></p>
+<p><a id="v05-05"></a></p>
+<h3>V05-05　串与普通线性表插删对象</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1523">片尾展示 P05 25:25</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　比较串与一般线性表，插入、删除时经常把什么作为操作对象？</p>
+<p><strong>解法与核对</strong></p>
+<p>串通常以整段子串为操作对象，线性表基本操作常围绕单个元素。</p>
+<p>相关题　<a href="#s05-02">S05-02</a></p>
+<p><a id="v05-06"></a></p>
+<h3>V05-06　查找子串首次出现位置</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1523">片尾展示 P05 25:25</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<p><strong>题意</strong>　给定主串 p 与子串 q，求 q 在 p 中首次出现位置的操作叫什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>这类任务叫模式匹配，BF、KMP 都能完成。该题只问问题名称。</p>
+<p>相关题　<a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a> · <a href="#s05-03">S05-03</a></p>
+<p><a id="v05-07"></a></p>
+<h3>V05-07　上三角矩阵按列压缩</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1523">片尾展示 P05 25:25</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　n 阶上三角矩阵含对角线，按列连续存入数组 B，a₁₁ 存 B[0]。对 1≤i≤j≤n，求 aᵢⱼ 的数组下标。</p>
+<p><strong>解法与核对</strong></p>
+<p>行列从 1 编号，B 从 0 编号，含对角线。第 j 列前有 j(j−1)/2 项，偏移量再加 i−1。</p>
+<p>相关题　<a href="#s05-06">S05-06</a></p>
+<p><a id="v05-08"></a></p>
+<h3>V05-08　对称矩阵压缩的零基下标</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1525">片尾展示 P05 25:27</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　10 阶对称矩阵按行压缩下三角含对角线，A[0][0] 在 B[0]。A[8][5] 放入 B 的哪一格？</p>
+<p><strong>解法与核对</strong></p>
+<p>行、列和数组均从 0 起，按行存下三角。A[8][5] 的下标为 8×9/2+5=41。</p>
+<p>相关题　<a href="#s05-05">S05-05</a></p>
+<p><a id="v05-09"></a></p>
+<h3>V05-09　稀疏矩阵转置用辅助向量的目的</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1525">片尾展示 P05 25:27</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　对三元组表表示的稀疏矩阵进行快速转置，设置辅助向量的主要目的是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>先统计每一列的非零项数和写入起点，避免重复扫描，以额外空间提高效率。</p>
+<p>相关题　<a href="midterm-and-labs.html#l08">L08</a> · <a href="#s05-07">S05-07</a></p>
+<p><a id="v05-10"></a></p>
+<h3>V05-10　稀疏矩阵的压缩表示</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1525">片尾展示 P05 25:27</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　怎样用顺序表压缩表示稀疏矩阵？每个非零项需要记录哪三项？</p>
+<p><strong>解法与核对</strong></p>
+<p>只存非零项的行、列和值，按序组成三元组表。</p>
+<p>相关题　<a href="midterm-and-labs.html#l08">L08</a> · <a href="#s05-07">S05-07</a></p>
+<h2>配套自测（8 条）</h2>
+<p><a id="s05-01"></a></p>
+<h3>S05-01　空串、空格串与子串</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=16">相关讲解入口 P05 00:20</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　“AC”是“ABCD”的子串吗？空串和含一个空格的串长度分别多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>AC 不是连续片段，所以不是子串。空串长 0，单个空格组成的串长 1。</p>
+<p>相关题　<a href="#e05-01">E05-01</a> · <a href="#e05-02">E05-02</a> · <a href="#e05-03">E05-03</a> · <a href="#v05-01">V05-01</a> · <a href="#v05-02">V05-02</a> · <a href="#v05-03">V05-03</a></p>
+<p><a id="s05-02"></a></p>
+<h3>S05-02　串的基本操作</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=266">相关讲解入口 P05 04:30</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　从 1 编号，取 tiger 的第 2 位起 2 个字符，再拼上 data 的前 2 个字符，得到什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>前段为 ig，后段为 da，结果为 igda。题目若从 0 编号，起点应相应调整。</p>
+<p>相关题　<a href="#e05-04">E05-04</a> · <a href="#v05-04">V05-04</a> · <a href="#v05-05">V05-05</a></p>
+<p><a id="s05-03"></a></p>
+<h3>S05-03　朴素模式匹配 BF</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=486">相关讲解入口 P05 08:10</a> · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<p><strong>题意</strong>　主串 ababc、模式 abc，按 0 起算首次匹配位置是多少？失配时 i、j 如何变化？</p>
+<p><strong>解法与核对</strong></p>
+<p>起点是 2。BF 失配时 i=i-j+1、j=0，从上一候选起点的下一位重试。若问第几个字符，答案为第 3 个。</p>
+<p>相关题　<a href="#e05-05">E05-05</a> · <a href="#e05-06">E05-06</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a> · <a href="#v05-06">V05-06</a></p>
+<p><a id="s05-04"></a></p>
+<h3>S05-04　压缩存储的目的</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=686">相关讲解入口 P05 11:30</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　一个 8 阶对称矩阵有多少个相互独立的位置？</p>
+<p><strong>解法与核对</strong></p>
+<p>含主对角线的一侧三角区即可确定整张表，8×9/2=36 个。</p>
+<p><a id="s05-05"></a></p>
+<h3>S05-05　对称矩阵按行压缩</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=746">相关讲解入口 P05 12:30</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　行列从 1 起，按行存下三角含主对角线，数组从 0 起，A[2,5] 的下标是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>等同于 A[5,2]，前四行共 10 项，再偏移 1，故为 11。若求地址，还要乘元素宽度并加上首地址。</p>
+<p>相关题　<a href="#e05-07">E05-07</a> · <a href="#v05-08">V05-08</a></p>
+<p><a id="s05-06"></a></p>
+<h3>S05-06　三角矩阵的下标</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1086">相关讲解入口 P05 18:10</a> · 第 6 章 · 书 p.139 / PDF 第 152 页</p>
+<p><strong>题意</strong>　行列从 1 起，按行只存下三角含对角线，从数组下标 0 开始。A[4,3] 的下标是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>前三行合计 1+2+3=6 项，再偏移 2，得到 8。若另一半共用常数且需另存，按题设再留一格。</p>
+<p>相关题　<a href="#e05-08">E05-08</a> · <a href="#e05-09">E05-09</a> · <a href="#v05-07">V05-07</a></p>
+<p><a id="s05-07"></a></p>
+<h3>S05-07　稀疏矩阵表示</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1400">相关讲解入口 P05 23:24</a> · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　行列从 1 起，矩阵两行为 (0,5,0)、(2,0,7)。按行列出三元组。</p>
+<p><strong>解法与核对</strong></p>
+<p>依次为 (1,2,5)、(2,1,2)、(2,3,7)。如另需表头，记录 2 行、3 列、3 个非零项。</p>
+<p>相关题　<a href="#e05-10">E05-10</a> · <a href="#e05-11">E05-11</a> · <a href="midterm-and-labs.html#l08">L08</a> · <a href="#v05-09">V05-09</a> · <a href="#v05-10">V05-10</a></p>
+<p><a id="s05-08"></a></p>
+<h3>S05-08　片尾练习 · 串概念</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=5&amp;t=1520">相关讲解入口 P05 25:24</a> · 第 4 章 · 书 p.102 / PDF 第 115 页</p>
+<p><strong>题意</strong>　两串长度相同且含有相同种类的字符，就一定相等吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不一定。例如 ab 和 ba。串相等还要求每一对对应位置的字符均相同。</p>
+<p>相关题　<a href="#v05-01">V05-01</a> · <a href="#v05-03">V05-03</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

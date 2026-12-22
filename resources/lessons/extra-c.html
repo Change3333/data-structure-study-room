@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>教材补充与C练习 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>教材补充和纯 C 练习</h1>
+<p><a href="../../index.html">返回资料入口</a></p>
+<p>以下都是按本校材料另编的题。它们用于补充 KMP、递归、稀疏矩阵运算和算法设计等内容。题号 B12～B18 含纯 C 函数，按题设使用类型和头文件。</p>
+<h2>教材与实验补充</h2>
+<p><a id="b01"></a></p>
+<h3>B01　从失配位置退回哪里</h3>
+<p>围绕教材或校内任务另编 · 第 4 章 · 书 p.108 / PDF 第 121 页</p>
+<p><strong>题意</strong>　用教材的 0 基写法。模式为 ababac，已匹配前 5 个字符 ababa，在模式下标 5 失配。已匹配串最长的相等真前后缀是哪个？下一次 j 取几？</p>
+<p><strong>解法与核对</strong></p>
+<p>ababa 的长度为 4 的真前缀 abab 和真后缀 baba 不等，长度 3 的两端都是 aba。故 next[5]=3，KMP 保持主串下标 i，令 j=3。</p>
+<p><strong>检查点</strong>　只考察模式下标 5 之前的部分，先不要带上 c。</p>
+<p>相关题　<a href="#b02">B02</a> · <a href="#b04">B04</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a></p>
+<p><a id="b02"></a></p>
+<h3>B02　独立推一次 next</h3>
+<p>围绕教材或校内任务另编 · 第 4 章 · 书 p.111 / PDF 第 124 页</p>
+<p><strong>题意</strong>　教材从 0 编号，next[0]=−1。对模式 ababac 逐位写出 next。</p>
+<p><strong>解法与核对</strong></p>
+<p>结果为 [−1,0,0,1,2,3]。对 j=1…5 分别考察 a、ab、aba、abab、ababa 的最长相等真前后缀长度，得到 0、0、1、2、3。</p>
+<p><strong>检查点</strong>　next[j] 用长度为 j 的前缀，不把当前失配字符算进去。</p>
+<p>相关题　<a href="#b01">B01</a> · <a href="#b03">B03</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a></p>
+<p><a id="b03"></a></p>
+<h3>B03　为什么还要 nextval</h3>
+<p>围绕教材或校内任务另编 · 第 4 章 · 书 p.114 / PDF 第 127 页</p>
+<p><strong>题意</strong>　模式 ababac，next 为 [−1,0,0,1,2,3]。沿教材 0 基规则写出 nextval，并说明 j=4 失配为何能继续跳。</p>
+<p><strong>解法与核对</strong></p>
+<p>结果 [−1,0,−1,0,−1,3]。当 t[j] 与 t[next[j]] 相同时，失配字符再比一次仍会失败，改用 nextval[next[j]]。j=4 与 j=2 都是 a，所以直接用 nextval[2]=−1。</p>
+<p><strong>检查点</strong>　先判 next[j] 是否有效，再比较字符。</p>
+<p>相关题　<a href="#b02">B02</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a></p>
+<p><a id="b04"></a></p>
+<h3>B04　把三个失配动作写在一起</h3>
+<p>围绕教材或校内任务另编 · 第 4 章 · 书 p.106 / PDF 第 119 页</p>
+<p><strong>题意</strong>　主串与模式都从 0 编。已知 i=8，j=4 处失配，next[4]=2，nextval[4]=−1。写出 BF、KMP、改进 KMP 刚处理失配后的 (i,j)。</p>
+<p><strong>解法与核对</strong></p>
+<p>BF 为 (5,0)，因为上一候选起点为 8−4=4。KMP 为 (8,2)。改进 KMP 为 (8,−1)，随后执行 j 为 −1 时的共同推进，得到 (9,0)。</p>
+<p><strong>检查点</strong>　区分刚失配与下一轮循环开始时的动作。</p>
+<p>相关题　<a href="#b01">B01</a> · <a href="P05.html#e05-06">E05-06</a> · <a href="midterm-and-labs.html#l06">L06</a> · <a href="midterm-and-labs.html#m06">M06</a></p>
+<p><a id="b05"></a></p>
+<h3>B05　找递归出口和规模变化</h3>
+<p>围绕教材或校内任务另编 · 第 5 章 · 书 p.117 / PDF 第 130 页</p>
+<p><strong>题意</strong>　求 1+…+n，n≥0。用递归 C 函数表达，分析时间、调用栈和 n=0。假定结果不溢出。</p>
+<p><strong>解法与核对</strong></p>
+<p>long long sum_n(int n) {<br />
+if (n == 0) return 0;<br />
+return n + sum_n(n-1);<br />
+}<br />
+每次少 1，最后到 0。常规递归有 n+1 层，时间与辅助栈均为 Θ(n)（讨论 n 增大时）。</p>
+<p><strong>检查点</strong>　写递归时先写最小输入，要保证每轮离它更近。</p>
+<p>相关题　<a href="#b06">B06</a> · <a href="midterm-and-labs.html#l07">L07</a></p>
+<p><a id="b06"></a></p>
+<h3>B06　把四盘拆成三个任务</h3>
+<p>围绕教材或校内任务另编 · 第 5 章 · 书 p.117 / PDF 第 130 页</p>
+<p><strong>题意</strong>　用 A、B、C 三柱，把 4 个盘从 A 移到 C。移动最大盘前后分别解什么子问题，最少几步？</p>
+<p><strong>解法与核对</strong></p>
+<p>先把 3 盘从 A 借 C 移到 B，再把最大盘从 A 移到 C，最后把 3 盘从 B 借 A 移到 C。T(0)=0，T(n)=2T(n−1)+1，T(4)=15。</p>
+<p><strong>检查点</strong>　最大盘只移动一次。它移动前，其他盘只能在辅助柱。</p>
+<p>相关题　<a href="#b05">B05</a> · <a href="#b07">B07</a> · <a href="midterm-and-labs.html#l07">L07</a></p>
+<p><a id="b07"></a></p>
+<h3>B07　把递归调用放进显式栈</h3>
+<p>围绕教材或校内任务另编 · 第 5 章 · 书 p.127 / PDF 第 140 页</p>
+<p><strong>题意</strong>　设一个任务为 (盘数,来源,辅助,目标)。用栈模拟汉诺塔，遇到 n&amp;gt;1 的任务时要按什么顺序压入三个子任务？</p>
+<p><strong>解法与核对</strong></p>
+<p>设 a 为来源、b 为辅助、c 为目标。依次压入 (n−1,b,a,c)、(1,a,b,c)、(n−1,a,c,b)。后压的先处理，所以执行次序正好相反。n=1 直接输出 a→c，n=0 直接跳过。</p>
+<p><strong>检查点</strong>　先写正常的递归顺序，再倒过来压栈。</p>
+<p>相关题　<a href="#b06">B06</a> · <a href="P04.html#e04-08">E04-08</a> · <a href="midterm-and-labs.html#l07">L07</a></p>
+<p><a id="b08"></a></p>
+<h3>B08　三元组转置与重排</h3>
+<p>围绕教材或校内任务另编 · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　2×3 矩阵按 1 起算的行优先三元组是 (1,1,5)、(1,3,2)、(2,1,7)。写出转置后的尺寸和行优先三元组。</p>
+<p><strong>解法与核对</strong></p>
+<p>转置得到 3×2，依次为 (1,1,5)、(1,2,7)、(3,1,2)。先交换行列号，再按新行、新列递增排序。</p>
+<p><strong>检查点</strong>　换坐标后还得恢复行优先顺序。</p>
+<p>相关题　<a href="#b09">B09</a> · <a href="P05.html#e05-10">E05-10</a> · <a href="midterm-and-labs.html#l08">L08</a></p>
+<p><a id="b09"></a></p>
+<h3>B09　相同坐标相加后抵消</h3>
+<p>围绕教材或校内任务另编 · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　两个 2×2 矩阵按 1 起算，A 为 (1,2,3)、(2,1,4)，B 为 (1,1,5)、(1,2,−3)。写 A+B 的三元组。</p>
+<p><strong>解法与核对</strong></p>
+<p>结果 (1,1,5)、(2,1,4)。按行列顺序合并，同位置 3+(−3)=0，结果中不再留这一项。</p>
+<p><strong>检查点</strong>　三元组只保留非零值。</p>
+<p>相关题　<a href="#b08">B08</a> · <a href="#b10">B10</a> · <a href="midterm-and-labs.html#l08">L08</a></p>
+<p><a id="b10"></a></p>
+<h3>B10　右乘对角矩阵</h3>
+<p>围绕教材或校内任务另编 · 第 6 章 · 书 p.142 / PDF 第 155 页</p>
+<p><strong>题意</strong>　A 的两行为 (0,3)、(4,0)，D 的主对角为 2、5。求 AD 与 DA。</p>
+<p><strong>解法与核对</strong></p>
+<p>AD 的两行为 (0,15)、(8,0)，右乘 D 缩放各列。DA 的两行为 (0,6)、(20,0)，左乘 D 缩放各行。</p>
+<p><strong>检查点</strong>　看对角矩阵放在乘号的哪一边。</p>
+<p>相关题　<a href="#b09">B09</a> · <a href="midterm-and-labs.html#l08">L08</a></p>
+<p><a id="b11"></a></p>
+<h3>B11　递归和循环的额外空间</h3>
+<p>围绕教材或校内任务另编 · 第 1 章 · 书 p.20 / PDF 第 33 页</p>
+<p><strong>题意</strong>　一段代码循环扫描 n 项，只用常数个整数。另一种每次只递归到 n−1，每层各保存几个局部量。若不优化递归，两种额外空间分别是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>循环版 Θ(1)，递归版 Θ(n)。每层虽是常数，最深时会同时存在 n 量级的活动记录。通常把已有输入空间单独说明。</p>
+<p><strong>检查点</strong>　先数某一时刻同时存活的对象。</p>
+<p>相关题　<a href="midterm-and-labs.html#l01">L01</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="P01.html#s01-07">S01-07</a></p>
+<h2>纯 C 算法设计</h2>
+<p><a id="b12"></a></p>
+<h3>B12　删除值为 x 的所有结点</h3>
+<p>围绕教材或校内任务另编 · 第 2 章 · 书 p.41 / PDF 第 54 页</p>
+<p><strong>题意</strong>　单链表有非空头结点 h，类型 Node 有 int data 和 Node *next，数据结点均由 malloc 分配。编写 C 函数删除所有等于 x 的结点，说明如何处理连续命中。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">void erase_all(Node *h, int x) {
+    Node *p=h;
+    while (p-&gt;next) {
+        Node *q=p-&gt;next;
+        if (q-&gt;data==x) {
+            p-&gt;next=q-&gt;next;
+            free(q);
+        } else p=q;
+    }
+}
+</code></pre>
+<p>命中后让 p 留在原处继续检查后继。空表、表头连续命中和全删均适用。时间 O(n)，辅助空间 O(1)。需包含 stdlib.h。</p>
+<p><strong>检查点</strong>　把 p 始终留在待查结点之前。删掉一个结点后，新的后继也可能命中。</p>
+<p>相关题　<a href="P03.html#e03-07">E03-07</a> · <a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="P03.html#v03-10">V03-10</a></p>
+<p><a id="b13"></a></p>
+<h3>B13　原地删除顺序表中的 x</h3>
+<p>围绕教材或校内任务另编 · 第 2 章 · 书 p.28 / PDF 第 41 页</p>
+<p><strong>题意</strong>　数组 a 有 n 个有效整数，删除全部 x，保持其余元素相对次序，返回新长度。写出一次扫描的 C 函数。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">int compact(int a[], int n, int x) {
+    int w=0;
+    for (int i=0; i&lt;n; ++i)
+        if (a[i]!=x) a[w++]=a[i];
+    return w;
+}
+</code></pre>
+<p>写指针始终不超过读指针。时间 Θ(n)，辅助空间 Θ(1)。输入 [2,2,3,2,4] 删 2 后新长度为 2，前缀是 [3,4]。</p>
+<p><strong>检查点</strong>　保留下来的元素往左写，每个最多写一次。</p>
+<p>相关题　<a href="midterm-and-labs.html#l02">L02</a> · <a href="P02.html#s02-06">S02-06</a> · <a href="P02.html#v02-09">V02-09</a></p>
+<p><a id="b14"></a></p>
+<h3>B14　循环队入队的边界</h3>
+<p>围绕教材或校内任务另编 · 第 3 章 · 书 p.86 / PDF 第 99 页</p>
+<p><strong>题意</strong>　数组 a 容量 m≥2，front 指向首元素，rear 指向下一空格，留一格。用纯 C 写入队函数，成功返回 1，失败返回 0。rear 通过 int *r 修改，所有指针有效。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">int enqueue(int a[], int m, int front, int *r, int x) {
+    int next=(*r+1)%m;
+    if (next==front) return 0;
+    a[*r]=x;
+    *r=next;
+    return 1;
+}
+</code></pre>
+<p>先算下一位置再判满，满时不改原队。时间和辅助空间均为 O(1)。</p>
+<p><strong>检查点</strong>　按本题约定先写再移动。教材采用的另一种指针指向会改变顺序。</p>
+<p>相关题　<a href="P04.html#e04-11">E04-11</a> · <a href="midterm-and-labs.html#l05">L05</a> · <a href="midterm-and-labs.html#m05">M05</a> · <a href="P04.html#s04-09">S04-09</a></p>
+<p><a id="b15"></a></p>
+<h3>B15　递归数叶子</h3>
+<p>围绕教材或校内任务另编 · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<p><strong>题意</strong>　结点类型 Tree 含左右指针 left、right。写纯 C 函数返回二叉树叶子数，并分析时间和额外空间。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">int leaves(const Tree *t) {
+    if (!t) return 0;
+    if (!t-&gt;left &amp;&amp; !t-&gt;right) return 1;
+    return leaves(t-&gt;left)+leaves(t-&gt;right);
+}
+</code></pre>
+<p>每个结点至多处理一次，时间 O(n)，递归栈 O(h)，最坏退化为 O(n)。</p>
+<p><strong>检查点</strong>　空树和叶子的返回值不同。只有一个孩子的结点不算叶子。</p>
+<p>相关题　<a href="midterm-and-labs.html#l11">L11</a> · <a href="midterm-and-labs.html#m07">M07</a> · <a href="P06.html#s06-09">S06-09</a></p>
+<p><a id="b16"></a></p>
+<h3>B16　邻接矩阵的 DFS</h3>
+<p>围绕教材或校内任务另编 · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　设 N 是正的编译期常量，顶点 0…n−1，n≤N。0/1 矩阵 g 存弧，seen 初始全 0。写 C 函数从合法起点 u 按编号递增访问并输出，到不了的点怎么办？</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">void dfs(int u,int n,int g[][N],int seen[]) {
+    seen[u]=1;
+    printf(&quot;%d &quot;,u);
+    for (int v=0;v&lt;n;++v)
+        if (g[u][v] &amp;&amp; !seen[v]) dfs(v,n,g,seen);
+}
+</code></pre>
+<p>遍历全图时再依次对未访问点调用。矩阵扫描全图 Θ(n²)，访问标记和递归栈合计 O(n)。使用 stdio.h。</p>
+<p><strong>检查点</strong>　先标记再递归。带权图有零权边时需要另写有边判断。</p>
+<p>相关题　<a href="P08.html#e08-18">E08-18</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="P08.html#s08-12">S08-12</a></p>
+<p><a id="b17"></a></p>
+<h3>B17　返回第一个不小于 x 的下标</h3>
+<p>围绕教材或校内任务另编 · 第 9 章 · 书 p.270 / PDF 第 283 页</p>
+<p><strong>题意</strong>　递增或非降序数组 a 有 n 项。用 C 和左闭右开区间求第一个 ≥x 的下标。若没有则返回 n。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">int lower(int a[],int n,int x) {
+    int l=0,r=n;
+    while(l&lt;r) {
+        int m=l+(r-l)/2;
+        if (a[m]&lt;x) l=m+1;
+        else r=m;
+    }
+    return l;
+}
+</code></pre>
+<p>小于 x 时排除中点，否则保留它作为候选。时间 O(log(n+1))，空间 O(1)。[1,3,3,5] 查 3 返回 1。</p>
+<p><strong>检查点</strong>　遇到相等也要继续往左找。</p>
+<p>相关题　<a href="midterm-and-labs.html#l16">L16</a> · <a href="P10.html#s10-06">S10-06</a></p>
+<p><a id="b18"></a></p>
+<h3>B18　写稳定的直接插入排序</h3>
+<p>围绕教材或校内任务另编 · 第 10 章 · 书 p.324 / PDF 第 337 页</p>
+<p><strong>题意</strong>　用纯 C 对 0 基数组 a 的前 n 个整数升序直接插入排序，不使用 0 号哨兵。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">void insert_sort(int a[],int n) {
+    for(int i=1;i&lt;n;++i) {
+        int x=a[i],j=i;
+        while(j&gt;0 &amp;&amp; a[j-1]&gt;x) {
+            a[j]=a[j-1];
+            --j;
+        }
+        a[j]=x;
+    }
+}
+</code></pre>
+<p>先查 j&amp;gt;0 再读 a[j−1]。只在严格大于时搬移，排序稳定。最坏 Θ(n²)，最好 Θ(n)，辅助空间 Θ(1)。</p>
+<p><strong>检查点</strong>　先把待插入值保存在局部变量里，等值不要动。</p>
+<p>相关题　<a href="P11.html#e11-02">E11-02</a> · <a href="P11.html#s11-03">S11-03</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

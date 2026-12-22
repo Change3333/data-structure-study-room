@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+html { color-scheme: light; scroll-padding-top: 72px }
+body { margin: 0 auto; padding: 0 24px; max-width: 980px; color: #203d33; background: #f9faf7; font: 16px/1.85 "Segoe UI","Microsoft Yahei","PingFang SC",sans-serif; overflow-wrap: anywhere }
+main { padding: 24px 0 40px }
+nav { display: flex; flex-wrap: wrap; gap: 9px 22px; background: #f9faf7; position: sticky; top: 0; border-bottom: 1px solid #cfded5; padding: 15px 0; font-size: 14px; z-index: 2 }
+a { color: #135f50; text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { color: #883613 }
+h1,h2,h3 { line-height: 1.43; color: #0f483f; margin: 1em 0 .54em }
+h1 { font-size: clamp(24px,4vw,34px); margin-top: 0 }
+h2 { font-size: 22px; border-top: 1px solid #d6e3d9; padding-top: 17px }
+h3 { font-size: 18px }
+.table-scroll { max-width: 100%; overflow: auto; margin: 12px 0 }
+table { border-collapse: collapse; width: 100%; min-width: 530px; font-size: 14px; line-height: 1.7; background: white }
+td,th { border: 1px solid #d9e1db; padding: 9px 12px; text-align: left }
+th { background: #e7f1ea }
+code,pre { white-space: pre-wrap; font: 14px/1.7 Consolas,monospace; border-radius: 4px; background: #f0f4f0 }
+pre { border: 1px solid #d9e1db; padding: 14px }
+img { max-width: 100%; height: auto }
+footer { border-top: 1px solid #cbd8ce; margin: 16px 0 32px; padding-top: 15px; font-size: 13px }
+p:has(a[id]) { margin: 0 }
+@media print { nav,footer {display:none} body {font-size:11pt;background:white;padding:0} .table-scroll {overflow:visible} h2,h3 {break-after:avoid} tr {break-inside:avoid} }

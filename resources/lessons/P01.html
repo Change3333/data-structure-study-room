@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>01-数据结构和算法 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/1">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 01 讲　数据结构和算法</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1">本讲视频</a> · 全长 20:00 · 第 1 章 · 绪论 · 书 p.3–8、14–15、17–21</p>
+<p>先用一张学生记录拆开元素和数据项，用元素集合与关系说明线性、树形和图的差异。顺序和链式说的是怎么存，同一个逻辑表能有不同存法。算法部分先辨特性和设计目标，再从循环执行次数写出增长阶。内层上界随外层变化就求和，每轮倍增就反求轮数。</p>
+<p><strong>校内对照</strong>　期中把五个特性和四个设计目标分开问。别把健壮性填入算法五个特性。空间复杂度还要按教材第 20 页单独复习。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m01">M01</a> · <a href="midterm-and-labs.html#m02">M02</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="midterm-and-labs.html#l01">L01</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=16">00:20</a></td>
+  <td>数据与数据项</td>
+  <td>用记录区分元素和数据项，认识数据对象。</td>
+  <td><a href="#e01-01">E01-01</a> · <a href="#v01-02">V01-02</a> · <a href="#s01-01">S01-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=166">02:50</a></td>
+  <td>结构的形式表示</td>
+  <td>从二元组中识别数据和关系。</td>
+  <td><a href="#e01-02">E01-02</a> · <a href="#v01-01">V01-01</a> · <a href="#s01-02">S01-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=196">03:20</a></td>
+  <td>逻辑结构与分类</td>
+  <td>区分线性结构和树、图等非线性结构。</td>
+  <td><a href="#e01-03">E01-03</a> · <a href="#e01-04">E01-04</a> · <a href="#v01-04">V01-04</a> · <a href="#v01-05">V01-05</a> · <a href="#v01-06">V01-06</a> · <a href="#v01-08">V01-08</a> · <a href="#s01-03">S01-03</a> · <a href="midterm-and-labs.html#m01">M01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=386">06:30</a></td>
+  <td>存储方式</td>
+  <td>顺序、链式、索引和散列的识别与比较。</td>
+  <td><a href="#e01-05">E01-05</a> · <a href="#e01-06">E01-06</a> · <a href="#v01-03">V01-03</a> · <a href="#v01-07">V01-07</a> · <a href="#s01-04">S01-04</a> · <a href="midterm-and-labs.html#m01">M01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=606">10:10</a></td>
+  <td>算法五个特性</td>
+  <td>把特性与算法设计追求的质量区分开。</td>
+  <td><a href="#e01-07">E01-07</a> · <a href="#v01-09">V01-09</a> · <a href="#s01-05">S01-05</a> · <a href="midterm-and-labs.html#m02">M02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=706">11:50</a></td>
+  <td>算法设计目标</td>
+  <td>辨别正确性、可读性等设计目标。</td>
+  <td><a href="#s01-06">S01-06</a> · <a href="midterm-and-labs.html#m02">M02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=776">13:00</a></td>
+  <td>算法分析与数量级</td>
+  <td>识别主导项，应用复杂度加法、乘法规则。</td>
+  <td><a href="#e01-08">E01-08</a> · <a href="#e01-09">E01-09</a> · <a href="#v01-10">V01-10</a> · <a href="#s01-07">S01-07</a> · <a href="midterm-and-labs.html#m03">M03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=936">15:40</a></td>
+  <td>循环频度</td>
+  <td>三角形嵌套循环与变量倍增循环对照分析。</td>
+  <td><a href="#e01-10">E01-10</a> · <a href="#v01-10">V01-10</a> · <a href="#s01-08">S01-08</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="midterm-and-labs.html#l01">L01</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（10 条）</h2>
+<p><a id="e01-01"></a></p>
+<h3>E01-01　学生记录里的基本单位</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=114">课堂定位 P01 02:00</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　一名学生有姓名、学号等字段。一个元素能含多个数据项吗？如果问“最小单位”和“基本单位”，分别填什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>可以。把一名学生的整条记录视作一个数据元素，记录中的姓名、学号各是一个数据项。基本单位是元素，当前问题下不可再分的最小单位是项。</p>
+<p><strong>检查点</strong>　先圈出“一个人”和“一个字段”。</p>
+<p>相关题　<a href="#s01-01">S01-01</a></p>
+<p><a id="e01-02"></a></p>
+<h3>E01-02　二元组中 R 装什么</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=157">课堂定位 P01 02:43</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　把逻辑结构写成 (D,R)，哪一部分收集元素，哪一部分定义元素间的联系？</p>
+<p><strong>解法与核对</strong></p>
+<p>D 是数据元素的有限集合，R 是这些元素上关系的有限集合。相同 D 可以配不同 R，例如同学可以按队列排，也能按组组织成树。</p>
+<p><strong>检查点</strong>　试想把一队同学重新排队，成员集合变了吗？</p>
+<p>相关题　<a href="#s01-02">S01-02</a></p>
+<p><a id="e01-03"></a></p>
+<h3>E01-03　从四种结构找例外</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=317">课堂定位 P01 05:23</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　把栈、队列、串、二叉树按是否线性分类，找出唯一的异类并说明理由。</p>
+<p><strong>解法与核对</strong></p>
+<p>栈、队列和串都按一个先后序列组织。二叉树允许同一个结点有两个孩子，属于非线性结构。</p>
+<p><strong>检查点</strong>　判断逻辑关系时，先忽略它用哪种存储。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-03">S01-03</a></p>
+<p><a id="e01-04"></a></p>
+<h3>E01-04　按元素联系补全四类</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=354">课堂定位 P01 06:00</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　只表示同属一个整体、一对一、一对多、多对多，分别对应哪一类结构？</p>
+<p><strong>解法与核对</strong></p>
+<p>依次为集合、线性结构、树形结构、图形或网状结构。问“两大类”时再按线性与非线性归类。</p>
+<p><strong>检查点</strong>　“四类”和“两类”的分类标准不同。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-03">S01-03</a></p>
+<p><a id="e01-05"></a></p>
+<h3>E01-05　两种基础存储</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=526">课堂定位 P01 08:52</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　若题目只留两个空，要求填最基本的两种存储方式，该填哪两个？</p>
+<p><strong>解法与核对</strong></p>
+<p>顺序存储、链式存储。前者靠存储位置表示相邻关系，后者用链接表示。若要求教材中的四种方式，还需补索引、散列。</p>
+<p><strong>检查点</strong>　回答之前先看题中有几个空。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-04">S01-04</a></p>
+<p><a id="e01-06"></a></p>
+<h3>E01-06　哪个名字没有限定存储方式</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=559">课堂定位 P01 09:25</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　有序表、链表、顺序队列、哈希表中，哪个词只表明元素的排列特性？</p>
+<p><strong>解法与核对</strong></p>
+<p>有序表。元素可以按关键字有序，同时用数组或链表保存。顺序队列、链表、散列表分别给出了实现方式。</p>
+<p><strong>检查点</strong>　区分“有序”和“顺序存储”。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-04">S01-04</a></p>
+<p><a id="e01-07"></a></p>
+<h3>E01-07　算法特性中混入的目标</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=674">课堂定位 P01 11:20</a> · 第 1 章 · 书 p.14 / PDF 第 27 页</p>
+<p><strong>题意</strong>　可行性、输入、确定性、健壮性里，哪一项属于设计时追求的质量？</p>
+<p><strong>解法与核对</strong></p>
+<p>健壮性。算法的五个基本特性为有穷性、确定性、可行性、输入、输出。输入允许为零个，输出至少一个。</p>
+<p><strong>检查点</strong>　联想期中第二题，把两组词分开背。</p>
+<p>相关题　<a href="midterm-and-labs.html#m02">M02</a> · <a href="#s01-05">S01-05</a></p>
+<p><a id="e01-08"></a></p>
+<h3>E01-08　为什么分析算法</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=814">课堂定位 P01 13:40</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　在验证结构合理性、研究输入输出、评估运行效率、改善可读性几个方向中，复杂度分析主要服务于什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>评估并改进算法的效率。比较输入规模增大时基本操作次数和额外存储量怎样增长，能帮助选择实现。</p>
+<p><strong>检查点</strong>　看题目讨论的是哪种资源。</p>
+<p>相关题　<a href="midterm-and-labs.html#m03">M03</a> · <a href="#s01-07">S01-07</a></p>
+<p><a id="e01-09"></a></p>
+<h3>E01-09　和式保留哪一项</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=845">课堂定位 P01 14:11</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　已知执行频度之和 T(n)=n+4n log₂n，写出增长阶。</p>
+<p><strong>解法与核对</strong></p>
+<p>把公共因子 n 提出来得到 n(1+4 log₂n)。n 足够大时对数项主导，故为 Θ(n log n)，按选择题的写法选 O(n log n)。</p>
+<p><strong>检查点</strong>　先找随 n 增长最快的项，再去常数。</p>
+<p>相关题　<a href="midterm-and-labs.html#m03">M03</a> · <a href="#s01-07">S01-07</a></p>
+<p><a id="e01-10"></a></p>
+<h3>E01-10　三角循环与翻倍循环</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=934">课堂定位 P01 15:40</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　按讲解意图，第一段外层 i 从 2 到 n，每轮内层 j 从 1 到 i−1 做一次赋值。第二段令 i=1，当 i≤n 时反复 i*=2。分别数赋值与翻倍的次数。</p>
+<p><strong>解法与核对</strong></p>
+<p>第一段为 1+2+…+(n−1)=n(n−1)/2，时间 Θ(n²)。第二段做 k 次后 i=2ᵏ，首次 2ᵏ&amp;gt;n 时停止，正整数 n 下做 ⌊log₂n⌋+1 次，时间 Θ(log n)。手写 C 时用大括号把外层的多条语句包起来。画面只有缩进，照字面抄写会改变嵌套关系。</p>
+<p><strong>检查点</strong>　取 n=4 检查，应得到 6 次和 3 次。</p>
+<p>相关题　<a href="midterm-and-labs.html#l01">L01</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="#s01-08">S01-08</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v01-01"></a></p>
+<h3>V01-01　结构二元组中的集合</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1190">片尾展示 P01 19:52</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　逻辑结构写作 (K,R)，R 是 K 上的关系集合。K 里收集的对象是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>第一个集合装数据元素，第二个集合描述关系。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-02">S01-02</a></p>
+<p><a id="v01-02"></a></p>
+<h3>V01-02　数据元素与最小单位</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1190">片尾展示 P01 19:52</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　判定“数据元素是数据中最小的单位”是否正确，并给出两个单位的名称。</p>
+<p><strong>解法与核对</strong></p>
+<p>数据元素是基本单位，数据项是不可再分的最小单位，注意题中“最小”二字。<br />
+原断言错误。</p>
+<p>相关题　<a href="#s01-01">S01-01</a></p>
+<p><a id="v01-03"></a></p>
+<h3>V01-03　存储时保留什么</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1190">片尾展示 P01 19:52</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　保存数据时，除了单个元素的值，还需要保存哪一类信息才能恢复原结构？</p>
+<p><strong>解法与核对</strong></p>
+<p>除元素值外，还要能表示元素之间的关系。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-04">S01-04</a></p>
+<p><a id="v01-04"></a></p>
+<h3>V01-04　逻辑结构的两大类</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1190">片尾展示 P01 19:52</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　按线性关系与否，逻辑结构分成哪两大类？</p>
+<p><strong>解法与核对</strong></p>
+<p>按是否为线性关系，可分为线性和非线性。问四种具体结构时列集合、线性表、树和图。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-03">S01-03</a></p>
+<p><a id="v01-05"></a></p>
+<h3>V01-05　树形关系</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1193">片尾展示 P01 19:55</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　若将结构细分为四种，树中双亲和孩子体现哪种对应关系？</p>
+<p><strong>解法与核对</strong></p>
+<p>一个双亲可以有多个孩子，属于一对多。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-03">S01-03</a></p>
+<p><a id="v01-06"></a></p>
+<h3>V01-06　有向图的分类</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1193">片尾展示 P01 19:55</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　图的每条边都有方向，能否仍判为非线性结构？</p>
+<p><strong>解法与核对</strong></p>
+<p>图属于非线性结构。边带方向不影响这一分类。<br />
+可以。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-03">S01-03</a></p>
+<p><a id="v01-07"></a></p>
+<h3>V01-07　识别逻辑结构</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1193">片尾展示 P01 19:55</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　顺序表、哈希表、有序表、单链表这四个名称中，哪个只强调元素间的逻辑关系？</p>
+<p><strong>解法与核对</strong></p>
+<p>有序表强调逻辑上的顺序，顺序表和单链表强调存储实现。<br />
+选有序表。</p>
+<p>相关题　<a href="midterm-and-labs.html#m01">M01</a> · <a href="#s01-04">S01-04</a></p>
+<p><a id="v01-08"></a></p>
+<h3>V01-08　题干与选项错配</h3>
+<p>片尾错配题号，隔离留存 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1193">片尾展示 P01 19:55</a> · 第 1 章 · 书 p.17 / PDF 第 30 页 · <strong>仅存档</strong></p>
+<blockquote>
+<p>题干错配</p>
+</blockquote>
+<p><strong>题意</strong>　原题要求对逻辑结构分类，备选却是时间函数。供辨错保留，不能从这组备选中选出逻辑类别。</p>
+<p><strong>解法与核对</strong></p>
+<p>题干问逻辑分类，选项却全是 T(n) 表达式。保留题号供定位，不给选择答案。可另练比较主导项。</p>
+<p>相关题　<a href="#s01-03">S01-03</a></p>
+<p><a id="v01-09"></a></p>
+<h3>V01-09　算法特性填空</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1195">片尾展示 P01 19:57</a> · 第 1 章 · 书 p.14 / PDF 第 27 页</p>
+<p><strong>题意</strong>　五个算法特性中已给可行性、输入、输出，补上另外两项。</p>
+<p><strong>解法与核对</strong></p>
+<p>补齐有穷性和确定性，再核对可行性、输入和输出。</p>
+<p>相关题　<a href="midterm-and-labs.html#m02">M02</a> · <a href="#s01-05">S01-05</a></p>
+<p><a id="v01-10"></a></p>
+<h3>V01-10　三段程序的时间复杂度</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=1195">片尾展示 P01 19:57</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　分别估算三段代码的时间。① i 从 0 到 m，内层 j 从 0 到 n−1，每次写一格。② y 从 0 开始，当 (y+1)²≤n 时加一。③ i 从 1 开始，i≤n 时乘 3。</p>
+<p><strong>解法与核对</strong></p>
+<p>按画面循环边界，第一段执行 (m+1)n 次，第二段递增到 ⌊√n⌋，第三段每轮乘 3。正整数规模下分别为 Θ(mn)、Θ(√n)、Θ(log n)。<br />
+第三段精确循环次数为 ⌊log₃n⌋+1（n≥1）。</p>
+<p>相关题　<a href="midterm-and-labs.html#l01">L01</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="#s01-07">S01-07</a> · <a href="#s01-08">S01-08</a></p>
+<h2>配套自测（8 条）</h2>
+<p><a id="s01-01"></a></p>
+<h3>S01-01　数据与数据项</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=16">相关讲解入口 P01 00:20</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　一条学生记录有学号、姓名和成绩，哪一个是元素？</p>
+<p><strong>解法与核对</strong></p>
+<p>整条学生记录是数据元素。学号、姓名和成绩分别是数据项。</p>
+<p>相关题　<a href="#e01-01">E01-01</a> · <a href="#v01-02">V01-02</a></p>
+<p><a id="s01-02"></a></p>
+<h3>S01-02　结构的形式表示</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=166">相关讲解入口 P01 02:50</a> · 第 1 章 · 书 p.3 / PDF 第 16 页</p>
+<p><strong>题意</strong>　D 是学生集合，R 表示同桌关系。把同桌换掉，哪些部分改变？</p>
+<p><strong>解法与核对</strong></p>
+<p>学生不变时 D 不变，R 可变。关系和数据集合要分别描述。</p>
+<p>相关题　<a href="#e01-02">E01-02</a> · <a href="#v01-01">V01-01</a></p>
+<p><a id="s01-03"></a></p>
+<h3>S01-03　逻辑结构与分类</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=196">相关讲解入口 P01 03:20</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　排队、院系层级、公路网分别适合用什么结构？</p>
+<p><strong>解法与核对</strong></p>
+<p>排队可用线性结构，院系层级可用树，公路网可用图。另有仅强调同属一个整体的集合结构。</p>
+<p>相关题　<a href="#e01-03">E01-03</a> · <a href="#e01-04">E01-04</a> · <a href="midterm-and-labs.html#m01">M01</a> · <a href="#v01-04">V01-04</a> · <a href="#v01-05">V01-05</a> · <a href="#v01-06">V01-06</a> · <a href="#v01-08">V01-08</a></p>
+<p><a id="s01-04"></a></p>
+<h3>S01-04　存储方式</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=386">相关讲解入口 P01 06:30</a> · 第 1 章 · 书 p.6 / PDF 第 19 页</p>
+<p><strong>题意</strong>　逻辑相邻的结点一定在内存里相邻吗？如何区分两种基础存储？</p>
+<p><strong>解法与核对</strong></p>
+<p>不一定。顺序存储用位置相邻反映次序，链式存储依赖结点中的链接。索引用索引表，散列用关键字求地址。</p>
+<p>相关题　<a href="#e01-05">E01-05</a> · <a href="#e01-06">E01-06</a> · <a href="midterm-and-labs.html#m01">M01</a> · <a href="#v01-03">V01-03</a> · <a href="#v01-07">V01-07</a></p>
+<p><a id="s01-05"></a></p>
+<h3>S01-05　算法五个特性</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=606">相关讲解入口 P01 10:10</a> · 第 1 章 · 书 p.14 / PDF 第 27 页</p>
+<p><strong>题意</strong>　不接收外部输入、输出常数的有限步骤能否构成算法？写出五个特性。</p>
+<p><strong>解法与核对</strong></p>
+<p>可以。算法具有有穷性、确定性、可行性、输入和输出。输入可以为零个，输出至少一个。</p>
+<p>相关题　<a href="#e01-07">E01-07</a> · <a href="midterm-and-labs.html#m02">M02</a> · <a href="#v01-09">V01-09</a></p>
+<p><a id="s01-06"></a></p>
+<h3>S01-06　算法设计目标</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=706">相关讲解入口 P01 11:50</a> · 第 1 章 · 书 p.14 / PDF 第 27 页</p>
+<p><strong>题意</strong>　遇到非法下标时能返回错误并保持原表不变，体现哪个目标？四个目标是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>体现健壮性。教材列出正确性、可读性、健壮性、高效率与低存储量需求。最后两项资源要求合为一个目标。</p>
+<p>相关题　<a href="midterm-and-labs.html#m02">M02</a></p>
+<p><a id="s01-07"></a></p>
+<h3>S01-07　算法分析与数量级</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=776">相关讲解入口 P01 13:00</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　T(n) = 2n² + 3n log₂n + 100，增长阶是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>主导项为 n²，故为 Θ(n²)。顺次执行的片段加总，独立重复执行同等规模的内层工作才可直接相乘。</p>
+<p>相关题　<a href="extra-c.html#b11">B11</a> · <a href="#e01-08">E01-08</a> · <a href="#e01-09">E01-09</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="#v01-10">V01-10</a></p>
+<p><a id="s01-08"></a></p>
+<h3>S01-08　循环频度</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=1&amp;t=936">相关讲解入口 P01 15:40</a> · 第 1 章 · 书 p.17 / PDF 第 30 页</p>
+<p><strong>题意</strong>　外层 i 从 1 到 n，每次内层做 i 次。另有 x=1，每轮翻倍，直到 x&amp;gt;n。两段各是什么量级？</p>
+<p><strong>解法与核对</strong></p>
+<p>前者共 n(n+1)/2 次，为 Θ(n²)。后者对正整数 n 做 ⌊log₂n⌋+1 次，为 Θ(log n)。两段若顺次执行，总时间由前者主导。</p>
+<p>相关题　<a href="#e01-10">E01-10</a> · <a href="midterm-and-labs.html#l01">L01</a> · <a href="midterm-and-labs.html#m03">M03</a> · <a href="#v01-10">V01-10</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>03-链表 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/2">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 03 讲　链表</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3">本讲视频</a> · 全长 22:21 · 第 2 章 · 链式存储 · 书 p.38–54</p>
+<p>先分清头指针、头结点和首元结点。沿链找第 i 项或其前驱属于查找开销，找到后改几根指针是另一部分。单链后插先接旧后继，摘除要保留待释放结点。双链还要恢复反向链接。循环链表的终点通常看是否回到头部。</p>
+<p><strong>校内对照</strong>　代码中的 p 要指向有效结点。摘链只改变链接，如果题目要求完整删除，先保存被删结点，核对后继存在，最后释放动态申请的空间。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m04">M04</a> · <a href="midterm-and-labs.html#l03">L03</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=16">00:20</a></td>
+  <td>头指针、头结点和首元结点</td>
+  <td>比较有无头结点的图，说明设置头结点的作用。</td>
+  <td><a href="#e03-01">E03-01</a> · <a href="#e03-02">E03-02</a> · <a href="#v03-01">V03-01</a> · <a href="#s03-01">S03-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=216">03:40</a></td>
+  <td>按位序查找</td>
+  <td>从头结点或首元结点出发，判断所需步数。</td>
+  <td><a href="#e03-03">E03-03</a> · <a href="#v03-04">V03-04</a> · <a href="#v03-07">V03-07</a> · <a href="#s03-02">S03-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=506">08:30</a></td>
+  <td>按值查找与平均比较次数</td>
+  <td>找关键字，分析等概率成功查找代价。</td>
+  <td><a href="#e03-04">E03-04</a> · <a href="#s03-03">S03-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=606">10:10</a></td>
+  <td>单链表插入</td>
+  <td>在前驱和原后继之间接入新结点，判断语句次序。</td>
+  <td><a href="#e03-05">E03-05</a> · <a href="#e03-06">E03-06</a> · <a href="#v03-05">V03-05</a> · <a href="#s03-04">S03-04</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="midterm-and-labs.html#l03">L03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=846">14:10</a></td>
+  <td>单链表删除</td>
+  <td>跳过后继结点并恢复链。</td>
+  <td><a href="#e03-07">E03-07</a> · <a href="#v03-09">V03-09</a> · <a href="#v03-10">V03-10</a> · <a href="#s03-05">S03-05</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="midterm-and-labs.html#l03">L03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=926">15:30</a></td>
+  <td>双链表</td>
+  <td>前驱域和后继域，双向插入与删除。</td>
+  <td><a href="#e03-08">E03-08</a> · <a href="#e03-09">E03-09</a> · <a href="#e03-10">E03-10</a> · <a href="#v03-03">V03-03</a> · <a href="#s03-06">S03-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1146">19:10</a></td>
+  <td>循环链表判空</td>
+  <td>识别尾结点回指，判断带头结点的循环链表是否为空。</td>
+  <td><a href="#e03-11">E03-11</a> · <a href="#e03-12">E03-12</a> · <a href="#v03-08">V03-08</a> · <a href="#s03-07">S03-07</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1256">21:00</a></td>
+  <td>存储方式取舍</td>
+  <td>比较顺序与链式存储在不同任务中的代价。</td>
+  <td><a href="#e03-13">E03-13</a> · <a href="#v03-02">V03-02</a> · <a href="#v03-06">V03-06</a> · <a href="#s03-08">S03-08</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（13 条）</h2>
+<p><a id="e03-01"></a></p>
+<h3>E03-01　链式存储的地址</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=146">课堂定位 P03 02:32</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　采用链式存储时，能否断言相邻元素的地址一定连续，或一定分散？</p>
+<p><strong>解法与核对</strong></p>
+<p>两种断言都不对。结点通过指针关联，地址可以碰巧连续，也允许不连续。</p>
+<p><strong>检查点</strong>　区分“不要求连续”和“绝不连续”。</p>
+<p>相关题　<a href="#s03-01">S03-01</a></p>
+<p><a id="e03-02"></a></p>
+<h3>E03-02　多放一个头结点有什么用</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=182">课堂定位 P03 03:08</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　对单链表加一个头结点，为什么能简化操作？用在表头插入解释。</p>
+<p><strong>解法与核对</strong></p>
+<p>原首元结点也有了前驱。首位插入可直接在头结点后接入新结点，和其他位置使用同一套代码。空表中头结点仍在，数据元素数却为 0。</p>
+<p><strong>检查点</strong>　先画出空的带头单链表。</p>
+<p>相关题　<a href="#s03-01">S03-01</a></p>
+<p><a id="e03-03"></a></p>
+<h3>E03-03　按位序沿链查找</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=214">课堂定位 P03 03:40</a> · 第 2 章 · 书 p.39 / PDF 第 52 页</p>
+<p><strong>题意</strong>　带头结点的单链表 L，从哪儿开始走才能得到第 i 个数据结点？怎样处理非法位序？</p>
+<p><strong>解法与核对</strong></p>
+<p>把头结点看成第 0 个。若 i&amp;lt;1 则拒绝取数据。令 p=L，每次沿 next 走一步并加计数，到第 i 步返回 p。若提前遇到 NULL 则此位不存在。插入算法查前驱时可另约定 GetElem(L,0) 返回表头。</p>
+<p><strong>检查点</strong>　别把头结点的值当成第一个数据。</p>
+<p>相关题　<a href="#s03-02">S03-02</a></p>
+<p><a id="e03-04"></a></p>
+<h3>E03-04　按值查找平均比较数</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=508">课堂定位 P03 08:34</a> · 第 2 章 · 书 p.39 / PDF 第 52 页</p>
+<p><strong>题意</strong>　有 n 个数据结点，目标等可能位于任一位置。从表头按顺序往后找，成功平均需要比较几次？</p>
+<p><strong>解法与核对</strong></p>
+<p>第 i 个需要比较 i 次。平均值 (1+…+n)/n=(n+1)/2。未命中则遍历 n 个数据结点。</p>
+<p><strong>检查点</strong>　题目限定成功，分母用 n。</p>
+<p>相关题　<a href="#s03-03">S03-03</a></p>
+<p><a id="e03-05"></a></p>
+<h3>E03-05　只有前驱 p 时如何后插</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=604">课堂定位 P03 10:10</a> · 第 2 章 · 书 p.40 / PDF 第 53 页</p>
+<p><strong>题意</strong>　在单链表中，手中只有有效的 p 和待插入的新结点 s。写出把 s 接到 p 后面的两行 C 代码。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">s-&gt;next = p-&gt;next;
+p-&gt;next = s;
+</code></pre>
+<p>先把旧后继交给 s。若反过来，第二句读到的新 p-&amp;gt;next 已是 s，可能让 s 指向自身。</p>
+<p><strong>检查点</strong>　在纸上标出改第一根箭头后，还能从哪儿找到旧后继。</p>
+<p>相关题　<a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#s03-04">S03-04</a></p>
+<p><a id="e03-06"></a></p>
+<h3>E03-06　当题里同时给出 q 和 p</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=752">课堂定位 P03 12:38</a> · 第 2 章 · 书 p.40 / PDF 第 53 页</p>
+<p><strong>题意</strong>　q 是 p 的直接前驱，想在 q 与 p 之间插入 s。写两句指针操作。与只持有前驱相比，有什么不同？</p>
+<p><strong>解法与核对</strong></p>
+<p>要得到 q→s→p，可写 q-&amp;gt;next=s; s-&amp;gt;next=p;。先写 s-&amp;gt;next=p 也可以，因为变量 p 已经保留了原后继地址。这里的 p 是后继，和期中题给的角色不同。</p>
+<p><strong>检查点</strong>　按 q→p 的方向画，别按变量名字排顺序。</p>
+<p>相关题　<a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#s03-04">S03-04</a></p>
+<p><a id="e03-07"></a></p>
+<h3>E03-07　删除 a 后面的 b</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=844">课堂定位 P03 14:10</a> · 第 2 章 · 书 p.41 / PDF 第 54 页</p>
+<p><strong>题意</strong>　当前 a→b→c，p 指向 a，结点由 malloc 分配。写出安全删除 b 的步骤。</p>
+<p><strong>解法与核对</strong></p>
+<p>先确认 p 和 p-&amp;gt;next 有效。若需要返回 b 的值，在释放前保存。</p>
+<pre><code class="language-c">Node *q = p-&gt;next;
+p-&gt;next = q-&gt;next;
+free(q);
+</code></pre>
+<p><strong>检查点</strong>　先摘链再释放。只改 next 会漏掉回收。</p>
+<p>相关题　<a href="extra-c.html#b12">B12</a> · <a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#s03-05">S03-05</a></p>
+<p><a id="e03-08"></a></p>
+<h3>E03-08　双链表的两个指针域</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=973">课堂定位 P03 16:19</a> · 第 2 章 · 书 p.48 / PDF 第 61 页</p>
+<p><strong>题意</strong>　双链表的 prior 和 next 分别存放什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>prior 指向直接前驱，next 指向直接后继。非循环表的首尾要根据是否带头结点处理空链接。</p>
+<p><strong>检查点</strong>　从结点向前和向后各画一根箭头。</p>
+<p>相关题　<a href="#s03-06">S03-06</a></p>
+<p><a id="e03-09"></a></p>
+<h3>E03-09　双链表后插的四根箭头</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=994">课堂定位 P03 16:40</a> · 第 2 章 · 书 p.48 / PDF 第 61 页</p>
+<p><strong>题意</strong>　非循环双链表中，把 s 插到 p 和原后继之间。写出前后两组链接，兼顾尾插。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">Node *q = p-&gt;next;
+s-&gt;prior = p; s-&gt;next = q;
+if (q) q-&gt;prior = s;
+p-&gt;next = s;
+</code></pre>
+<p>若表另有尾指针，尾插时还要把它改为 s。</p>
+<p><strong>检查点</strong>　从左向右读一次 next，再反向读一次 prior。</p>
+<p>相关题　<a href="#s03-06">S03-06</a></p>
+<p><a id="e03-10"></a></p>
+<h3>E03-10　双链删除与单链的差别</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1096">课堂定位 P03 18:22</a> · 第 2 章 · 书 p.48 / PDF 第 61 页</p>
+<p><strong>题意</strong>　已知 p 的后继 q 存在，删掉双链表中的 q，哪条反向链接也要修正？</p>
+<p><strong>解法与核对</strong></p>
+<p>令 r=q-&amp;gt;next，写 p-&amp;gt;next=r; 若 r 有效还要 r-&amp;gt;prior=p; 再按分配方式释放 q。若删尾且维护尾指针，让尾指针回到 p。</p>
+<p><strong>检查点</strong>　新后继必须能沿 prior 回到 p。</p>
+<p>相关题　<a href="#s03-06">S03-06</a></p>
+<p><a id="e03-11"></a></p>
+<h3>E03-11　循环链表末尾的后继</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1198">课堂定位 P03 20:04</a> · 第 2 章 · 书 p.52 / PDF 第 65 页</p>
+<p><strong>题意</strong>　判断循环链表中每个结点是否都有后继。带头结点的循环链表里，最后一个数据结点的 next 指向哪里？</p>
+<p><strong>解法与核对</strong></p>
+<p>按循环链接理解，每个结点都有后继，最后一项链接到头结点。遍历终点应检查是否回到头结点。</p>
+<p><strong>检查点</strong>　区分底层指针的下一跳和逻辑上最后一个数据元素。</p>
+<p>相关题　<a href="#s03-07">S03-07</a></p>
+<p><a id="e03-12"></a></p>
+<h3>E03-12　循环双链表判空</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1226">课堂定位 P03 20:32</a> · 第 2 章 · 书 p.52 / PDF 第 65 页</p>
+<p><strong>题意</strong>　带头结点 head 的循环双链表为空，head 的两个指针分别指向谁？哪个条件可单独判空？</p>
+<p><strong>解法与核对</strong></p>
+<p>head-&amp;gt;next 和 head-&amp;gt;prior 都指回 head。可用 head-&amp;gt;next==head，按此约定 head-&amp;gt;prior==head 也成立。普通非循环单链表才常用 head-&amp;gt;next==NULL。</p>
+<p><strong>检查点</strong>　循着 next 走一圈，空表应一步回到起点。</p>
+<p>相关题　<a href="#s03-07">S03-07</a></p>
+<p><a id="e03-13"></a></p>
+<h3>E03-13　频繁插删怎么选存储</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1264">课堂定位 P03 21:10</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　经常变更表中元素，能否说顺序表或链表永远更好？课内选择题倾向哪一种？</p>
+<p><strong>解法与核对</strong></p>
+<p>已知操作位置及必要的前驱时，链式存储只需改少数链接，适合频繁插删。若每次都需从头定位，查找仍要 O(n)。顺序表按位访问快，末尾操作也可能很便宜。</p>
+<p><strong>检查点</strong>　把“找位置”和“改链接”两笔时间分开算。</p>
+<p>相关题　<a href="#s03-08">S03-08</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v03-01"></a></p>
+<h3>V03-01　链式结点能否连续</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1332">片尾展示 P03 22:14</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　链式线性表的物理地址必须连续、一定分散，还是两者都可能？</p>
+<p><strong>解法与核对</strong></p>
+<p>物理地址可以连续也可以分散，逻辑次序由指针决定。</p>
+<p>相关题　<a href="#s03-01">S03-01</a></p>
+<p><a id="v03-02"></a></p>
+<h3>V03-02　两种存储的适用条件</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1332">片尾展示 P03 22:14</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　因顺序表一般插删要移动元素，能断言它在任何场景都不如链表吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>查第 i 项、插删是否已知前驱、是否连续分配等条件共同决定，不能断言哪一种总是更优。</p>
+<p>相关题　<a href="#s03-08">S03-08</a></p>
+<p><a id="v03-03"></a></p>
+<h3>V03-03　双链表前插填空</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1332">片尾展示 P03 22:14</a> · 第 2 章 · 书 p.48 / PDF 第 61 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>文字缺漏</p>
+</blockquote>
+<p><strong>题意</strong>　按可见代码还原语义。已知双链表的 p 有前驱，欲在其前插入 s。补全 s-&amp;gt;next=p，s-&amp;gt;prior=①，②=s，p-&amp;gt;prior=s 中的两处。</p>
+<p><strong>解法与核对</strong></p>
+<p>题干文字有缺漏，按已有语句推断为在 p 前插 s。若 p 有前驱，则两空可用 p-&amp;gt;prior 和 p-&amp;gt;prior-&amp;gt;next。先连接 s 再改 p 的前驱。</p>
+<p>相关题　<a href="#s03-06">S03-06</a></p>
+<p><a id="v03-04"></a></p>
+<h3>V03-04　链表能否随机访问</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1332">片尾展示 P03 22:14</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　在免搬移、动态分配、按位直接随机访问几个性质中，一般链表不具备哪个？</p>
+<p><strong>解法与核对</strong></p>
+<p>一般链表查第 i 项需要沿链走，无法直接由起始地址算出其位置。</p>
+<p>相关题　<a href="#s03-02">S03-02</a></p>
+<p><a id="v03-05"></a></p>
+<h3>V03-05　单链表在 q、p 之间插入</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1334">片尾展示 P03 22:16</a> · 第 2 章 · 书 p.40 / PDF 第 53 页</p>
+<p><strong>题意</strong>　单链表 q→p，两个指针均已单独给出。怎样在中间放入 s？先改 q 的 next 是否一定丢链？</p>
+<p><strong>解法与核对</strong></p>
+<p>已知 q 为 p 的前驱且 p 单独保存，可先 s-&amp;gt;next=p，再 q-&amp;gt;next=s。按选项若先改 q-&amp;gt;next，仍可直接使用 p。</p>
+<p>相关题　<a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#s03-04">S03-04</a></p>
+<p><a id="v03-06"></a></p>
+<h3>V03-06　元素类型与存储方式</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1334">片尾展示 P03 22:16</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　能否用“每个结点只能存简单数据还是可存复合类型”区分顺序表和链表？</p>
+<p><strong>解法与核对</strong></p>
+<p>顺序表、链表都能存结构体，不能由存储方式推断元素是简单或复合类型。<br />
+不能。</p>
+<p>相关题　<a href="#s03-08">S03-08</a></p>
+<p><a id="v03-07"></a></p>
+<h3>V03-07　两条单链表首尾相接</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1334">片尾展示 P03 22:16</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　两条非循环单链表只给头指针，A 长 n，B 长 m。把 A 整条接到 B 后面的主要耗时随谁增长？</p>
+<p><strong>解法与核对</strong></p>
+<p>只给头指针，把 A 接到长度 m 的 B 后，先走到 B 尾，耗时 O(m)。若已持有尾指针可直接连接。<br />
+若有头结点，连接时跳过 A 的头结点，避免把表头当作数据。</p>
+<p>相关题　<a href="#s03-02">S03-02</a></p>
+<p><a id="v03-08"></a></p>
+<h3>V03-08　频繁在首尾插入</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1334">片尾展示 P03 22:16</a> · 第 2 章 · 书 p.52 / PDF 第 65 页</p>
+<p><strong>题意</strong>　同一线性表经常在首尾两端插入。只保留一个指针时怎样组织单链表，才能快速碰到两端？</p>
+<p><strong>解法与核对</strong></p>
+<p>尾指针表示的单循环链表既可直接定位尾部，也能经尾链接到表头。</p>
+<p>相关题　<a href="#s03-07">S03-07</a></p>
+<p><a id="v03-09"></a></p>
+<h3>V03-09　删除结点后会否自动搬移</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1334">片尾展示 P03 22:16</a> · 第 2 章 · 书 p.41 / PDF 第 54 页</p>
+<p><strong>题意</strong>　链表删除方便的原因是系统会把后面的存储单元自动前移吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>链表靠重接指针完成删除，后续结点不必移动。动态分配结点需要妥善释放。<br />
+不会自动搬移。</p>
+<p>相关题　<a href="midterm-and-labs.html#l03">L03</a> · <a href="#s03-05">S03-05</a></p>
+<p><a id="v03-10"></a></p>
+<h3>V03-10　有序链表去重与释放</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1335">片尾展示 P03 22:17</a> · 第 2 章 · 书 p.41 / PDF 第 54 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>代码需修正</p>
+</blockquote>
+<p><strong>题意</strong>　题面出现“顺序表”而代码使用 link。按带头结点的有序单链表理解，怎样连续删除重复值，仅保留每组首项并回收多余结点？</p>
+<p><strong>解法与核对</strong></p>
+<p>题面文字和 link 指针代码有出入。按保留每组首个结点的意图，应当先保存当前值，连续跳过并释放相等后继，最后将保留结点的 link 接到第一个不同值。原代码框架本身需要修正。<br />
+可用以下 C 片段检查思路。假设带头结点 la 有效，结点由 malloc 等分配。</p>
+<pre><code class="language-c">ListNode *p = la-&gt;link;
+while (p &amp;&amp; p-&gt;link) {
+    ListNode *q = p-&gt;link;
+    if (p-&gt;data == q-&gt;data) {
+        p-&gt;link = q-&gt;link;
+        free(q);
+    } else {
+        p = q;
+    }
+}
+</code></pre>
+<p>相关题　<a href="extra-c.html#b12">B12</a> · <a href="midterm-and-labs.html#l03">L03</a> · <a href="#s03-05">S03-05</a></p>
+<h2>配套自测（8 条）</h2>
+<p><a id="s03-01"></a></p>
+<h3>S03-01　头指针、头结点和首元结点</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=16">相关讲解入口 P03 00:20</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　带头结点的单链表为空时，L 一定为 NULL 吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>有效的头结点仍在，判空看 L-&amp;gt;next == NULL。头结点不计入表长，能统一首元和其他位置的插删操作。</p>
+<p>相关题　<a href="#e03-01">E03-01</a> · <a href="#e03-02">E03-02</a> · <a href="#v03-01">V03-01</a></p>
+<p><a id="s03-02"></a></p>
+<h3>S03-02　按位序查找</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=216">相关讲解入口 P03 03:40</a> · 第 2 章 · 书 p.39 / PDF 第 52 页</p>
+<p><strong>题意</strong>　头结点位序记为 0，找第 3 个数据结点要沿 next 走几次？</p>
+<p><strong>解法与核对</strong></p>
+<p>从头结点走 3 次，从首元结点走 2 次。每次向后走之前都要检查当前指针有效。</p>
+<p>相关题　<a href="#e03-03">E03-03</a> · <a href="#v03-04">V03-04</a> · <a href="#v03-07">V03-07</a></p>
+<p><a id="s03-03"></a></p>
+<h3>S03-03　按值查找与平均比较次数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=506">相关讲解入口 P03 08:30</a> · 第 2 章 · 书 p.39 / PDF 第 52 页</p>
+<p><strong>题意</strong>　含 9 个互异元素的无序单链表，等概率成功查找平均比较几次？</p>
+<p><strong>解法与核对</strong></p>
+<p>按从表头到表尾的次序，比较次数为 1 至 9，平均 (1+9)/2=5 次，不把头结点算作关键字比较。</p>
+<p>相关题　<a href="#e03-04">E03-04</a></p>
+<p><a id="s03-04"></a></p>
+<h3>S03-04　单链表插入</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=606">相关讲解入口 P03 10:10</a> · 第 2 章 · 书 p.40 / PDF 第 53 页</p>
+<p><strong>题意</strong>　p 的后继为 q，现将独立的新结点 s 插到 p 后。用两行指针赋值完成。</p>
+<p><strong>解法与核对</strong></p>
+<pre><code class="language-c">s-&gt;next = p-&gt;next;
+p-&gt;next = s;
+</code></pre>
+<p>第一句保留通往 q 的链接。若简单倒过来写，s 会指向自己，原链可能丢失。</p>
+<p>相关题　<a href="#e03-05">E03-05</a> · <a href="#e03-06">E03-06</a> · <a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#v03-05">V03-05</a></p>
+<p><a id="s03-05"></a></p>
+<h3>S03-05　单链表删除</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=846">相关讲解入口 P03 14:10</a> · 第 2 章 · 书 p.41 / PDF 第 54 页</p>
+<p><strong>题意</strong>　已知 p 和它的后继都有效，用一句写出摘链操作，再说明如何防止泄漏。</p>
+<p><strong>解法与核对</strong></p>
+<p>摘链可写 p-&amp;gt;next = p-&amp;gt;next-&amp;gt;next;<br />
+若需释放，用 q = p-&amp;gt;next 保存原后继，再令 p-&amp;gt;next = q-&amp;gt;next，最后 free(q)，前提是 q 由 malloc 等分配。</p>
+<p>相关题　<a href="#e03-07">E03-07</a> · <a href="midterm-and-labs.html#l03">L03</a> · <a href="midterm-and-labs.html#m04">M04</a> · <a href="#v03-09">V03-09</a> · <a href="#v03-10">V03-10</a></p>
+<p><a id="s03-06"></a></p>
+<h3>S03-06　双链表</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=926">相关讲解入口 P03 15:30</a> · 第 2 章 · 书 p.48 / PDF 第 61 页</p>
+<p><strong>题意</strong>　在相邻的 p 和 q 间插入 s，应让哪四条指针成立？</p>
+<p><strong>解法与核对</strong></p>
+<p>先 s-&amp;gt;prior=p，s-&amp;gt;next=q，再 p-&amp;gt;next=s，q-&amp;gt;prior=s。这里假定 p、q 都存在。删除中间结点时两侧也要重新互指。</p>
+<p>相关题　<a href="#e03-08">E03-08</a> · <a href="#e03-09">E03-09</a> · <a href="#e03-10">E03-10</a> · <a href="#v03-03">V03-03</a></p>
+<p><a id="s03-07"></a></p>
+<h3>S03-07　循环链表判空</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1146">相关讲解入口 P03 19:10</a> · 第 2 章 · 书 p.52 / PDF 第 65 页</p>
+<p><strong>题意</strong>　带头结点 h 的双向循环链表为空时，h 的两个指针指向谁？</p>
+<p><strong>解法与核对</strong></p>
+<p>均指向 h 本身。可用 h-&amp;gt;next == h 判空。遍历时回到 h 停止，不能等到 NULL。</p>
+<p>相关题　<a href="#e03-11">E03-11</a> · <a href="#e03-12">E03-12</a> · <a href="#v03-08">V03-08</a></p>
+<p><a id="s03-08"></a></p>
+<h3>S03-08　存储方式取舍</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=3&amp;t=1256">相关讲解入口 P03 21:00</a> · 第 2 章 · 书 p.38 / PDF 第 51 页</p>
+<p><strong>题意</strong>　任务一频繁按序号读取。任务二已知前驱，经常在其后插删。如何选？</p>
+<p><strong>解法与核对</strong></p>
+<p>前者优先顺序表，后者适合单链表。已知前驱时单链表局部改链 O(1)，若需要先定位则仍可能花 O(n)。</p>
+<p>相关题　<a href="#e03-13">E03-13</a> · <a href="#v03-02">V03-02</a> · <a href="#v03-06">V03-06</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

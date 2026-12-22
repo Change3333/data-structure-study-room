@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>09-图的应用 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/7">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 09 讲　图的应用</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9">本讲视频</a> · 全长 40:26 · 第 8 章 · 生成树、最短路径与有向无环图 · 书 p.240–253、259–266</p>
+<p>Prim 每次选跨出当前树的最轻边，Kruskal 按总边表排序并跳过成环边。Dijkstra 保存源点至各点的累计距离和前驱。AOV 用入度为零的顶点安排先后，AOE 对事件时间正推取最大、逆推取最小，最后用活动时差找出所有关键路径。</p>
+<p><strong>校内对照</strong>　本校实验的 Prim 用无向图，Dijkstra 用有向图。视频还讲拓扑排序和关键路径，是否列入本次期末范围等老师确认。Floyd 可另查教材第 254 页起。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#l14">L14</a> · <a href="midterm-and-labs.html#l15">L15</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=26">00:30</a></td>
+  <td>最小生成树与唯一性</td>
+  <td>区分连通性、无环、边数和总权值。</td>
+  <td><a href="#v09-01">V09-01</a> · <a href="#s09-01">S09-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=46">00:50</a></td>
+  <td>Prim 逐点扩展</td>
+  <td>记录每个未选顶点接入当前树的最小边权。</td>
+  <td><a href="#e09-01">E09-01</a> · <a href="#v09-02">V09-02</a> · <a href="#s09-02">S09-02</a> · <a href="midterm-and-labs.html#l14">L14</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=326">05:30</a></td>
+  <td>Kruskal 逐边合并</td>
+  <td>全局按权值排序，用是否形成回路决定取舍。</td>
+  <td><a href="#e09-02">E09-02</a> · <a href="#v09-03">V09-03</a> · <a href="#s09-03">S09-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=536">09:00</a></td>
+  <td>Dijkstra 单源最短路径</td>
+  <td>从源点初始化，每轮确定当前最近的未确定顶点并尝试改短距离。</td>
+  <td><a href="#e09-03">E09-03</a> · <a href="#v09-04">V09-04</a> · <a href="#s09-04">S09-04</a> · <a href="midterm-and-labs.html#l15">L15</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1096">18:20</a></td>
+  <td>路径还原和适用条件</td>
+  <td>从距离表和前驱表还原路线，辨别与 Prim 更新规则的差异。</td>
+  <td><a href="#e09-04">E09-04</a> · <a href="#s09-05">S09-05</a> · <a href="midterm-and-labs.html#l15">L15</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1146">19:10</a></td>
+  <td>AOV 网和拓扑排序</td>
+  <td>以顶点代表活动，按依赖关系找可行次序。</td>
+  <td><a href="#e09-05">E09-05</a> · <a href="#v09-05">V09-05</a> · <a href="#s09-06">S09-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1226">20:30</a></td>
+  <td>按入度判断有向环</td>
+  <td>重复取入度为零的点，删除相关出弧并更新入度。</td>
+  <td><a href="#v09-06">V09-06</a> · <a href="#s09-07">S09-07</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1396">23:20</a></td>
+  <td>AOE 网和关键路径</td>
+  <td>以边表示活动，工期由从源点到汇点的最长路径决定。</td>
+  <td><a href="#e09-06">E09-06</a> · <a href="#v09-07">V09-07</a> · <a href="#v09-08">V09-08</a> · <a href="#s09-08">S09-08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1486">24:50</a></td>
+  <td>事件最早发生时间 ve</td>
+  <td>按拓扑顺序对所有前驱的到达时间取最大。</td>
+  <td><a href="#e09-07">E09-07</a> · <a href="#v09-09">V09-09</a> · <a href="#s09-09">S09-09</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1596">26:40</a></td>
+  <td>事件最迟发生时间 vl</td>
+  <td>由汇点出发逆拓扑，按后继允许的时间取最小。</td>
+  <td><a href="#e09-08">E09-08</a> · <a href="#v09-09">V09-09</a> · <a href="#s09-10">S09-10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1676">28:00</a></td>
+  <td>活动开始时间与时差</td>
+  <td>对活动 u→v 计算最早 e、最迟 l 和时差 l−e。</td>
+  <td><a href="#e09-09">E09-09</a> · <a href="#v09-09">V09-09</a> · <a href="#s09-11">S09-11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1726">28:50</a></td>
+  <td>完整 AOE 网计算</td>
+  <td>综合例题从事件时间算到关键路径。</td>
+  <td><a href="#e09-07">E09-07</a> · <a href="#e09-08">E09-08</a> · <a href="#e09-09">E09-09</a> · <a href="#e09-10">E09-10</a> · <a href="#v09-09">V09-09</a> · <a href="#s09-12">S09-12</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（10 条）</h2>
+<p><a id="e09-01"></a></p>
+<h3>E09-01　Prim 从 1 号点扩展</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=44">课堂定位 P09 00:50</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<p><strong>题意</strong>　无向图的边用“端点对(权)”记，12(6)、13(1)、14(5)、23(5)、25(3)、34(5)、35(6)、36(4)、46(2)、56(6)。从 1 出发按 Prim 算法写出选边顺序和权值总和。</p>
+<p><strong>解法与核对</strong></p>
+<p>先选 13(1)，再从 {1,3} 到外部的边中选 36(4)。随后选 64(2)、32(5)、25(3)。顶点加入次序 1、3、6、4、2、5，总权 1+4+2+5+3=15。</p>
+<p><strong>检查点</strong>　每一步只考虑一端已在树中、另一端尚在树外的边。</p>
+<p>相关题　<a href="#e09-02">E09-02</a> · <a href="midterm-and-labs.html#l14">L14</a> · <a href="#s09-02">S09-02</a> · <a href="P08.html#v08-07">V08-07</a></p>
+<p><a id="e09-02"></a></p>
+<h3>E09-02　Kruskal 的第五条边</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=322">课堂定位 P09 05:28</a> · 第 8 章 · 书 p.243 / PDF 第 256 页</p>
+<p><strong>题意</strong>　无向图的边用“端点对(权)”记，12(6)、13(1)、14(5)、23(5)、25(3)、34(5)、35(6)、36(4)、46(2)、56(6)。改用 Kruskal 算法。前三条边选完时所有顶点都已经出现，能停吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不能。选 13(1)、46(2)、25(3) 后仍有三个分量。接着选 36(4)，权为 5 的边中 14、34 均会闭环，取 23(5)。恰有 6−1 条边且全部连通，总权 15。</p>
+<p><strong>检查点</strong>　检查连通分量数和已选边数，不能只查顶点是否都出现过。</p>
+<p>相关题　<a href="#e09-01">E09-01</a> · <a href="#s09-03">S09-03</a> · <a href="P08.html#v08-07">V08-07</a></p>
+<p><a id="e09-03"></a></p>
+<h3>E09-03　Dijkstra 从 v₁ 更新距离</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=534">课堂定位 P09 09:00</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<p><strong>题意</strong>　无向边为 12(3)、13(7)、14(5)、23(2)、25(6)、34(3)、35(3)、46(2)、47(8)、57(2)、67(2)，括号内为权。求 1 到所有顶点的最短距离，距离相同先选小编号。</p>
+<p><strong>解法与核对</strong></p>
+<p>初始 [0,3,7,5,∞,∞,∞]。取 2 后，3 改成 5，5 改成 9。取 3 后，5 改成 8。取 4 后，6、7 改成 7、13。取 6 后，7 改成 9。再取 5、7，最终 [0,3,5,5,8,7,9]。</p>
+<p><strong>检查点</strong>　新候选是已定的源点距离加一条边权。适用条件是边权非负。</p>
+<p>相关题　<a href="#e09-04">E09-04</a> · <a href="midterm-and-labs.html#l15">L15</a> · <a href="#s09-04">S09-04</a></p>
+<p><a id="e09-04"></a></p>
+<h3>E09-04　距离相同与回溯路径</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=834">课堂定位 P09 14:00</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<p><strong>题意</strong>　无向边为 12(3)、13(7)、14(5)、23(2)、25(6)、34(3)、35(3)、46(2)、47(8)、57(2)、67(2)，括号内为权。从 1 出发，顶点 3 与 4 的候选距离一度同为 5。可以任选吗？给出到 5、6、7 的最短路。</p>
+<p><strong>解法与核对</strong></p>
+<p>可任选当前未确定点中距离最小者。5 经 1→2→3→5，长 8。6 经 1→4→6，长 7。7 经 1→4→6→7，长 9。经 5 到 7 要 10，不能覆盖已有更优结果。</p>
+<p><strong>检查点</strong>　每次距离变短时同步记录前驱，从终点反向串起路径。</p>
+<p>相关题　<a href="#e09-03">E09-03</a> · <a href="midterm-and-labs.html#l15">L15</a> · <a href="#s09-05">S09-05</a></p>
+<p><a id="e09-05"></a></p>
+<h3>E09-05　六个活动的拓扑序列</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1209">课堂定位 P09 20:15</a> · 第 8 章 · 书 p.259 / PDF 第 272 页</p>
+<p><strong>题意</strong>　给有向边 1→2、5→2、5→6、2→3、3→4、6→4。写出一种合法拓扑序列，并说明为什么结果可以不唯一。</p>
+<p><strong>解法与核对</strong></p>
+<p>起初 1、5 的入度为 0。依次去掉 1、5 后，可选 2 或 6。按讲解先选 2、3，再选 6、4，得到 152364。也可为 516234。检查所有有向边都从序列靠前位置指向后方。</p>
+<p><strong>检查点</strong>　只有剩余顶点非空且再也找不到零入度点，才说明有环。</p>
+<p>相关题　<a href="#s09-06">S09-06</a></p>
+<p><a id="e09-06"></a></p>
+<h3>E09-06　关键路径为什么求最长</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1441">课堂定位 P09 24:07</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　工程用 AOE 网表示，顶点和弧分别是什么？决定总工期的是哪类路径？</p>
+<p><strong>解法与核对</strong></p>
+<p>顶点是事件，弧是活动，弧权为持续时间。并行前置活动必须全部完成才能继续，源到汇总耗时最长的路径决定最短工期。关键路径可以有多条。</p>
+<p><strong>检查点</strong>　AOV 的顶点才直接代表活动。</p>
+<p>相关题　<a href="#s09-08">S09-08</a> · <a href="#v09-08">V09-08</a></p>
+<p><a id="e09-07"></a></p>
+<h3>E09-07　六事件工程先求 ve</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1724">课堂定位 P09 28:50</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　活动 a₁ 至 a₈ 依次为 1→2(3)、1→3(2)、2→4(2)、2→5(3)、3→4(4)、3→6(3)、4→6(2)、5→6(1)，括号内是工期。各事件的最早时间和最短工期是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>按拓扑序正推。ve₁=0，ve₂=3，ve₃=2，ve₄=max(3+2,2+4)=6，ve₅=3+3=6，ve₆=max(2+3,6+2,6+1)=8。结果 [0,3,2,6,6,8]，工期 8。</p>
+<p><strong>检查点</strong>　合流点要等最慢的前置任务完成。</p>
+<p>相关题　<a href="#e09-08">E09-08</a> · <a href="#e09-09">E09-09</a> · <a href="#e09-10">E09-10</a> · <a href="#s09-09">S09-09</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="e09-08"></a></p>
+<h3>E09-08　从汇点倒推 vl</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1909">课堂定位 P09 31:55</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　活动 a₁ 至 a₈ 依次为 1→2(3)、1→3(2)、2→4(2)、2→5(3)、3→4(4)、3→6(3)、4→6(2)、5→6(1)，括号内是工期。总工期已知为 8。逆序求事件最迟发生时间，重点算 2、3。</p>
+<p><strong>解法与核对</strong></p>
+<p>从 vl₆=8 开始。vl₅=7，vl₄=6，vl₃=min(6−4,8−3)=2，vl₂=min(6−2,7−3)=4，vl₁=min(4−3,2−2)=0。最终 [0,4,2,6,7,8]。</p>
+<p><strong>检查点</strong>　倒推用后继的最迟时间减活动耗时，在所有限制里取最小。</p>
+<p>相关题　<a href="#e09-07">E09-07</a> · <a href="#e09-09">E09-09</a> · <a href="#e09-10">E09-10</a> · <a href="#s09-10">S09-10</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="e09-09"></a></p>
+<h3>E09-09　由事件推每条活动的时差</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2100">课堂定位 P09 35:06</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　活动 a₁ 至 a₈ 依次为 1→2(3)、1→3(2)、2→4(2)、2→5(3)、3→4(4)、3→6(3)、4→6(2)、5→6(1)，括号内是工期。已得 ve=[0,3,2,6,6,8]、vl=[0,4,2,6,7,8]。求各活动的最早、最迟开工时间与时差。</p>
+<p><strong>解法与核对</strong></p>
+<p>对 i→j，用 e=veᵢ，l=vlⱼ−工期，d=l−e。按 a₁…a₈ 的顺序，e=[0,0,3,3,2,2,6,6]，l=[1,0,4,4,2,5,6,7]，d=[1,0,1,1,0,3,0,1]。</p>
+<p><strong>检查点</strong>　e 和 l 的下标是一条边，ve 和 vl 的下标是一个点。</p>
+<p>相关题　<a href="#e09-07">E09-07</a> · <a href="#e09-08">E09-08</a> · <a href="#e09-10">E09-10</a> · <a href="#s09-11">S09-11</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="e09-10"></a></p>
+<h3>E09-10　零时差活动连成关键路径</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2349">课堂定位 P09 39:15</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　活动 a₁ 至 a₈ 依次为 1→2(3)、1→3(2)、2→4(2)、2→5(3)、3→4(4)、3→6(3)、4→6(2)、5→6(1)，括号内是工期。找出关键活动、关键路径和工期，并用路径长度核对。</p>
+<p><strong>解法与核对</strong></p>
+<p>时差为零的是 a₂、a₅、a₇。依次为 1→3、3→4、4→6，构成 1→3→4→6。工期 2+4+2=8，与汇点最早发生时间一致。</p>
+<p><strong>检查点</strong>　零时差活动要按箭头相接，不能只把关键事件列成无序集合。</p>
+<p>相关题　<a href="#e09-07">E09-07</a> · <a href="#e09-08">E09-08</a> · <a href="#e09-09">E09-09</a> · <a href="#s09-12">S09-12</a> · <a href="#v09-09">V09-09</a></p>
+<h2>片尾练习按原题号整理（9 条）</h2>
+<p><a id="v09-01"></a></p>
+<h3>V09-01　最小生成树是否唯一</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2415">片尾展示 P09 40:17</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<p><strong>题意</strong>　带权无向连通图一定有最小生成树吗？它是否必然唯一？</p>
+<p><strong>解法与核对</strong></p>
+<p>带权无向连通图一定有最小生成树，可能唯一也可能有多棵。所有边权互异时一定唯一。</p>
+<p>相关题　<a href="midterm-and-labs.html#l14">L14</a> · <a href="#s09-01">S09-01</a></p>
+<p><a id="v09-02"></a></p>
+<h3>V09-02　Prim 从指定点开始选边</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2415">片尾展示 P09 40:17</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<blockquote>
+<p>按位置重编号</p>
+</blockquote>
+<p><strong>题意</strong>　以 a 表示顶部，b、c、d、e、f 依次为左上、左下、底、右下、右上。无向边为 ab(1)、ad(2)、bc(3)、cd(4)、de(5)、ac(6)、df(7)、ef(8)、bf(9)、ce(10)、af(11)。从 a 用 Prim 构造最小生成树。</p>
+<p><strong>解法与核对</strong></p>
+<p>按左图从 a 扩展，一次选跨越已选与未选两边的最轻边。所选权依次为 1、2、3、5、7，合计 18。<br />
+采用上述重编号，选边 ab、ad、bc、de、df。cd 在 c 加入后已经位于树内。</p>
+<p>相关题　<a href="midterm-and-labs.html#l14">L14</a> · <a href="#s09-02">S09-02</a></p>
+<p><a id="v09-03"></a></p>
+<h3>V09-03　Kruskal 按步骤画生成树</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2415">片尾展示 P09 40:17</a> · 第 8 章 · 书 p.243 / PDF 第 256 页</p>
+<p><strong>题意</strong>　顶点 a～h。无向边为 ab(4)、ac(3)、bc(5)、bd(5)、be(9)、cd(5)、ch(5)、de(7)、df(6)、dg(5)、dh(4)、ef(3)、fg(2)、gh(6)。用 Kruskal 逐次记下加入的边和最终总权。</p>
+<p><strong>解法与核对</strong></p>
+<p>按右图的全体边权从小到大扫描。每次只合并两个不同连通分量，8 个顶点需 7 条边。等权边可按不同次序尝试。<br />
+一种可行解是 fg(2)、ac(3)、ef(3)、ab(4)、dh(4)、bd(5)、dg(5)，总权 26。到 4 为止有 {e,f,g}、{a,b,c}、{d,h} 三块，还需两条权 5 的跨块边。</p>
+<p>相关题　<a href="#s09-03">S09-03</a></p>
+<p><a id="v09-04"></a></p>
+<h3>V09-04　Dijkstra 标号与路径还原</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2417">片尾展示 P09 40:19</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<p><strong>题意</strong>　无向图的边为 12(6)、13(3)、24(2)、26(6)、34(2)、35(5)、37(8)、45(1)、48(6)、57(1)、68(3)、78(3)。用 Dijkstra 从 1 求到各点的最短距离和路线。</p>
+<p><strong>解法与核对</strong></p>
+<p>从源点出发先标记直连的两条边，候选距离为 6、3。先确定距离为 3 的点，再把到 v₄ 的距离改为 5。每次改短都记录前驱，最后从目标倒推。<br />
+按 1～8 的终值为 [0,6,3,5,6,12,7,10]。到 2、3 直达，到 4 经 3，到 5 经 3、4，到 6 经 2，到 7 经 3、4、5，到 8 经 3、4、5、7。到 8 经 4 直接走权 6 只能得到 11。</p>
+<p>相关题　<a href="midterm-and-labs.html#l15">L15</a> · <a href="#s09-04">S09-04</a></p>
+<p><a id="v09-05"></a></p>
+<h3>V09-05　辨认可行的拓扑序列</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2417">片尾展示 P09 40:19</a> · 第 8 章 · 书 p.259 / PDF 第 272 页</p>
+<p><strong>题意</strong>　AOV 网有弧 1→2、1→3、2→3、2→4、3→4。写出全部合法拓扑次序。</p>
+<p><strong>解法与核对</strong></p>
+<p>图上有 1→2、2→3、3→4 这一整条约束链，因而次序只能是 1、2、3、4。</p>
+<p>相关题　<a href="#s09-06">S09-06</a></p>
+<p><a id="v09-06"></a></p>
+<h3>V09-06　有向图判环</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2418">片尾展示 P09 40:20</a> · 第 8 章 · 书 p.259 / PDF 第 272 页</p>
+<blockquote>
+<p>判环条件</p>
+</blockquote>
+<p><strong>题意</strong>　怎样利用拓扑排序判断有向图是否有环？若改用 DFS 需要什么标记？</p>
+<p><strong>解法与核对</strong></p>
+<p>拓扑排序若未能输出全部顶点则有环。用带递归栈标记的 DFS 也能判环，单一的已访问标记不够。</p>
+<p>相关题　<a href="#s09-07">S09-07</a></p>
+<p><a id="v09-07"></a></p>
+<h3>V09-07　关键活动提前与工期</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2418">片尾展示 P09 40:20</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　“只要任意一个关键活动提前完成，整个工程就一定能提前完成”是否成立？解释多条关键路径的情形。</p>
+<p><strong>解法与核对</strong></p>
+<p>若存在多条关键路径，只缩短其中一条上的活动，其他同长路径可能仍限制总工期。</p>
+<p>相关题　<a href="#s09-08">S09-08</a></p>
+<p><a id="v09-08"></a></p>
+<h3>V09-08　同时缩短哪些活动</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2418">片尾展示 P09 40:20</a> · 第 8 章 · 书 p.261 / PDF 第 274 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>按重建权值计算</p>
+</blockquote>
+<p><strong>题意</strong>　按片尾图重建练习。活动 a～h 依次记作 1→2(3)、1→3(4)、2→4(9)、3→2(4)、2→5(6)、3→5(10)、4→6(6)、5→6(9)。若同时缩短两项，c 和 e、d 和 e、f 和 d、f 和 h 四组中，哪组能确保工期缩短？</p>
+<p><strong>解法与核对</strong></p>
+<p>把源到汇的所有最长路径列出来，检查选项里的两项是否覆盖每条最长路径。只要有一条最长路径原样保留，工期就不会缩短。 同时留意其他路径是否变成新的关键路径。<br />
+按这版数据，三条关键路径是 bdcg、bdeh、bfh，都是 23。应缩短 f、d，三条都被覆盖。图中 a、b 等小字较模糊，权值为本地练习约定，只按列出的数据验算。</p>
+<p><strong>检查点</strong>　图像数字不够清晰，已显式给出练习数据，不作为确定的原题答案。</p>
+<p>相关题　<a href="#e09-06">E09-06</a> · <a href="#s09-08">S09-08</a></p>
+<p><a id="v09-09"></a></p>
+<h3>V09-09　由三元组画 AOE 网并求关键活动</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=2420">片尾展示 P09 40:22</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　AOE 网给出三元组（源、终、耗时）为 (1,2,1)、(1,3,3)、(2,4,4)、(2,5,10)、(3,5,3)、(4,6,6)、(5,7,6)、(5,8,7)、(6,8,5)、(7,8,6)。画网并求所有事件的 ve、vl，按给定顺序求活动 e、l，再列关键活动、路径和工期。</p>
+<p><strong>解法与核对</strong></p>
+<p>按 1 至 8 编号，ve 为 (0,1,3,5,11,11,17,23)，vl 为 (0,1,8,12,11,18,17,23)。按图中三元组顺序，活动 e 为 (0,0,1,1,3,5,11,11,11,17)，l 为 (0,5,8,1,8,12,11,16,18,17)。关键路径 1→2→5→7→8，工期 23。<br />
+关键活动按给定编号为第 1、4、7、10 项。</p>
+<p>相关题　<a href="#e09-07">E09-07</a> · <a href="#e09-08">E09-08</a> · <a href="#e09-09">E09-09</a> · <a href="#e09-10">E09-10</a> · <a href="#s09-09">S09-09</a> · <a href="#s09-10">S09-10</a> · <a href="#s09-11">S09-11</a> · <a href="#s09-12">S09-12</a></p>
+<h2>配套自测（12 条）</h2>
+<p><a id="s09-01"></a></p>
+<h3>S09-01　最小生成树与唯一性</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=26">相关讲解入口 P09 00:30</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<p><strong>题意</strong>　一个 6 个顶点的无向连通图，任一生成树有几条边？若存在同权边，最小生成树一定不唯一吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>5 条。权值相同只意味着可能有选择，例如图本身就是一棵树，哪怕同权也只有这一棵生成树。</p>
+<p>相关题　<a href="#v09-01">V09-01</a></p>
+<p><a id="s09-02"></a></p>
+<h3>S09-02　Prim 逐点扩展</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=46">相关讲解入口 P09 00:50</a> · 第 8 章 · 书 p.240 / PDF 第 253 页</p>
+<p><strong>题意</strong>　无向边 AB=4、AC=2、BC=1、BD=3、CD=6。以 A 起步，按次序选哪些边？</p>
+<p><strong>解法与核对</strong></p>
+<p>先 AC(2)，再 CB(1)，最后 BD(3)，权和为 6。每步只看一端在树内另一端在树外的边。</p>
+<p>相关题　<a href="#e09-01">E09-01</a> · <a href="midterm-and-labs.html#l14">L14</a> · <a href="#v09-02">V09-02</a></p>
+<p><a id="s09-03"></a></p>
+<h3>S09-03　Kruskal 逐边合并</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=326">相关讲解入口 P09 05:30</a> · 第 8 章 · 书 p.243 / PDF 第 256 页</p>
+<p><strong>题意</strong>　无向边 AB=1、BC=2、AC=3、CD=5、AD=6。选边的过程中第一次跳过哪条边？</p>
+<p><strong>解法与核对</strong></p>
+<p>先选 AB、BC，跳过 AC，因为 A、C 已连通，再选 CD。三条边权和为 8。</p>
+<p>相关题　<a href="#e09-02">E09-02</a> · <a href="#v09-03">V09-03</a></p>
+<p><a id="s09-04"></a></p>
+<h3>S09-04　Dijkstra 单源最短路径</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=536">相关讲解入口 P09 09:00</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<p><strong>题意</strong>　有向弧 A→B=7、A→C=2、C→B=1、B→D=2、C→D=8。从 A 到各点的最短距离是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>按 A、B、C、D 为 0、3、2、5。先确定 C 后将 B 由 7 改为 3，D 变为 10。再经 B 把 D 改为 5。</p>
+<p>相关题　<a href="#e09-03">E09-03</a> · <a href="midterm-and-labs.html#l15">L15</a> · <a href="#v09-04">V09-04</a></p>
+<p><a id="s09-05"></a></p>
+<h3>S09-05　路径还原和适用条件</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1096">相关讲解入口 P09 18:20</a> · 第 8 章 · 书 p.249 / PDF 第 262 页</p>
+<p><strong>题意</strong>　若 D 的前驱是 B，B 的前驱是 C，C 的前驱是 A，怎样还原从 A 到 D 的路径？Dijkstra 的常用前提是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>从 D 倒推 B、C、A，反向得 A→C→B→D。标准 Dijkstra 需要非负边权，更新比较 dist[u]+w(u,v)。Prim 更新看单条接入边的权。</p>
+<p>相关题　<a href="#e09-04">E09-04</a> · <a href="midterm-and-labs.html#l15">L15</a></p>
+<p><a id="s09-06"></a></p>
+<h3>S09-06　AOV 网和拓扑排序</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1146">相关讲解入口 P09 19:10</a> · 第 8 章 · 书 p.259 / PDF 第 272 页</p>
+<p><strong>题意</strong>　有 A→C、B→C、C→D。写出所有合法的拓扑序。</p>
+<p><strong>解法与核对</strong></p>
+<p>A B C D 或 B A C D。A、B 都要先于 C，D 必须在 C 后面。</p>
+<p>相关题　<a href="#e09-05">E09-05</a> · <a href="#v09-05">V09-05</a></p>
+<p><a id="s09-07"></a></p>
+<h3>S09-07　按入度判断有向环</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1226">相关讲解入口 P09 20:30</a> · 第 8 章 · 书 p.259 / PDF 第 272 页</p>
+<p><strong>题意</strong>　若图为 A→B、B→C、C→B，执行拓扑排序会发生什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>先输出 A，B 和 C 仍互为前驱，无法继续。输出数少于顶点数，说明有环。</p>
+<p>相关题　<a href="#v09-06">V09-06</a></p>
+<p><a id="s09-08"></a></p>
+<h3>S09-08　AOE 网和关键路径</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1396">相关讲解入口 P09 23:20</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　两条并行路径耗时分别 7 天、9 天，两条都结束才能交付。工期多少？把 7 天那条缩到 5 天有用吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>工期 9 天。只缩短较短路线不改变工期。若有多条同长关键路径，必须让每条原关键路径都变短。</p>
+<p>相关题　<a href="#e09-06">E09-06</a> · <a href="#v09-07">V09-07</a> · <a href="#v09-08">V09-08</a></p>
+<p><a id="s09-09"></a></p>
+<h3>S09-09　事件最早发生时间 ve</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1486">相关讲解入口 P09 24:50</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　事件 X 有两个前驱，最早时刻分别为 3、5，至 X 的活动用时分别为 4、1。X 最早何时发生？</p>
+<p><strong>解法与核对</strong></p>
+<p>ve(X)=max(3+4,5+1)=7。所有前置活动均完成后才可发生。</p>
+<p>相关题　<a href="#e09-07">E09-07</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="s09-10"></a></p>
+<h3>S09-10　事件最迟发生时间 vl</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1596">相关讲解入口 P09 26:40</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　X 的两个后继最迟时刻分别为 12、14，出边历时分别为 3、6。X 最迟何时发生？</p>
+<p><strong>解法与核对</strong></p>
+<p>vl(X)=min(12−3,14−6)=8。两条后续活动都不能被耽误。</p>
+<p>相关题　<a href="#e09-08">E09-08</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="s09-11"></a></p>
+<h3>S09-11　活动开始时间与时差</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1676">相关讲解入口 P09 28:00</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　ve(u)=4，vl(v)=10，边长 5。该活动是否关键？</p>
+<p><strong>解法与核对</strong></p>
+<p>e=4，l=10−5=5，时差 1，故非关键。时差为 0 才是关键活动。</p>
+<p>相关题　<a href="#e09-09">E09-09</a> · <a href="#v09-09">V09-09</a></p>
+<p><a id="s09-12"></a></p>
+<h3>S09-12　完整 AOE 网计算</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=9&amp;t=1726">相关讲解入口 P09 28:50</a> · 第 8 章 · 书 p.261 / PDF 第 274 页</p>
+<p><strong>题意</strong>　S→A 用 3，S→B 用 2，A→T 用 4，B→T 用 6。按 S、A、B、T 写 ve、vl 和关键路径。</p>
+<p><strong>解法与核对</strong></p>
+<p>ve=(0,3,2,8)，vl=(0,4,2,8)。S→B、B→T 的时差均为 0，关键路径 S→B→T，总历时 8。</p>
+<p>相关题　<a href="#e09-10">E09-10</a> · <a href="#v09-09">V09-09</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

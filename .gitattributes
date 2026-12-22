@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.jpg binary
+*.png binary
+*.m4a binary
+*.tsv -text
+*.c -text
+data/pack.js linguist-generated=true
+resources/** linguist-vendored=true

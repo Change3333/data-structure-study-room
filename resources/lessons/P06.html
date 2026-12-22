@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>06-树和二叉树（一） · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/4">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 06 讲　树和二叉树（一）</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6">本讲视频</a> · 全长 47:53 · 第 7 章 · 树、二叉树与遍历 · 书 p.157–166、169–190、193–195</p>
+<p>先用树的边数等于总结点数减一推叶子公式。完全二叉树要先确定层序从 0 还是 1 编号。三种深度遍历的差异在于什么时候访问根，层序使用队列。用先序首项或后序末项定根，再到中序中切分左右子树，最后重算另一种序列自检。</p>
+<p><strong>校内对照</strong>　期中第七题是一般树的括号表示，孩子不止两个。第八题是二叉树，左右位置不能互换。计算层数时这里按根在第 1 层，路径长则按边数。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m07">M07</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="midterm-and-labs.html#m09">M09</a> · <a href="midterm-and-labs.html#l09">L09</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#l11">L11</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=16">00:20</a></td>
+  <td>树与结点的关系</td>
+  <td>从空树和非空树入手，判断根、双亲、兄弟与祖先。</td>
+  <td><a href="#e06-01">E06-01</a> · <a href="#v06-03">V06-03</a> · <a href="#s06-01">S06-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=186">03:10</a></td>
+  <td>度、叶子、层次和高度</td>
+  <td>由树图读取结点度、树的度和路径。</td>
+  <td><a href="#e06-02">E06-02</a> · <a href="#s06-02">S06-02</a> · <a href="midterm-and-labs.html#m07">M07</a> · <a href="midterm-and-labs.html#l11">L11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=456">07:40</a></td>
+  <td>m 次树的上界</td>
+  <td>每层至多有多少结点，多层如何求和。</td>
+  <td><a href="#e06-03">E06-03</a> · <a href="#s06-03">S06-03</a> · <a href="midterm-and-labs.html#m09">M09</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=646">10:50</a></td>
+  <td>按度数求叶子数</td>
+  <td>用边数等于总度数，消去结点总数。</td>
+  <td><a href="#e06-04">E06-04</a> · <a href="#e06-05">E06-05</a> · <a href="#v06-01">V06-01</a> · <a href="#v06-02">V06-02</a> · <a href="#s06-04">S06-04</a> · <a href="midterm-and-labs.html#m09">M09</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=756">12:40</a></td>
+  <td>满二叉树与完全二叉树</td>
+  <td>区分有序的左右子树、满二叉树和从左连续的最后一层。</td>
+  <td><a href="#e06-06">E06-06</a> · <a href="#v06-05">V06-05</a> · <a href="#v06-06">V06-06</a> · <a href="#s06-05">S06-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1056">17:40</a></td>
+  <td>二叉树的叶子数</td>
+  <td>用 n₀=n₂+1 计算度为 0 或 2 的结点数。</td>
+  <td><a href="#e06-07">E06-07</a> · <a href="#e06-08">E06-08</a> · <a href="#v06-04">V06-04</a> · <a href="#s06-06">S06-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1206">20:10</a></td>
+  <td>完全二叉树的层序编号</td>
+  <td>由编号求双亲、孩子和高度。</td>
+  <td><a href="#e06-09">E06-09</a> · <a href="#v06-07">V06-07</a> · <a href="#s06-07">S06-07</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1406">23:30</a></td>
+  <td>二叉树的顺序与链式存储</td>
+  <td>比较数组的空位与二叉链表中非空、空指针的个数。</td>
+  <td><a href="#e06-10">E06-10</a> · <a href="#e06-11">E06-11</a> · <a href="#s06-08">S06-08</a> · <a href="midterm-and-labs.html#l09">L09</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1705">28:29</a></td>
+  <td>先序、中序和后序</td>
+  <td>每次递归都依据访问根的时机确定次序。</td>
+  <td><a href="#e06-12">E06-12</a> · <a href="#v06-08">V06-08</a> · <a href="#s06-09">S06-09</a> · <a href="midterm-and-labs.html#l10">L10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2205">36:49</a></td>
+  <td>层次遍历和队列</td>
+  <td>从根向下逐层访问，用队列保存待处理结点。</td>
+  <td><a href="#e06-13">E06-13</a> · <a href="#s06-10">S06-10</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#l11">L11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2365">39:29</a></td>
+  <td>先序和中序还原二叉树</td>
+  <td>取先序首项为根，在中序中划分左右子树，再写后序。</td>
+  <td><a href="#e06-14">E06-14</a> · <a href="#v06-10">V06-10</a> · <a href="#s06-11">S06-11</a> · <a href="midterm-and-labs.html#m08">M08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2575">42:59</a></td>
+  <td>中序和后序还原二叉树</td>
+  <td>取后序末项为根，由中序计算左子树大小。</td>
+  <td><a href="#e06-15">E06-15</a> · <a href="#v06-09">V06-09</a> · <a href="#s06-12">S06-12</a> · <a href="midterm-and-labs.html#m08">M08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2855">47:39</a></td>
+  <td>遍历序列能否唯一确定树</td>
+  <td>讨论给定先序、后序时，只有一个孩子的结点会引出什么问题。</td>
+  <td><a href="#e06-16">E06-16</a> · <a href="P07.html#v07-06">V07-06</a> · <a href="#s06-13">S06-13</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（16 条）</h2>
+<p><a id="e06-01"></a></p>
+<h3>E06-01　从前驱和后继认出树</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=156">课堂定位 P06 02:42</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<p><strong>题意</strong>　在栈、队列、树和一般图中，哪一类符合“至多一个直接前驱，可以有多个直接后继”？</p>
+<p><strong>解法与核对</strong></p>
+<p>树。非空树的根无双亲，其余每个结点恰有一个双亲，孩子可以有多个。</p>
+<p><strong>检查点</strong>　读到“每个结点”时单独检查根。</p>
+<p>相关题　<a href="#s06-01">S06-01</a></p>
+<p><a id="e06-02"></a></p>
+<h3>E06-02　在一棵树上同时数度和层次</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=187">课堂定位 P06 03:13</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<p><strong>题意</strong>　按讲解图写作 A(B(E(K,L),F),C(G),D(H(M),I,J))。根在第 1 层。求树的度、高度、叶子和从 A 到 M 的路径长度。</p>
+<p><strong>解法与核对</strong></p>
+<p>A 和 D 各有 3 个孩子，树的度为 3。最深到第 4 层。叶为 K、L、F、G、M、I、J，共 7 个。A→D→H→M 经过 3 条边，路径长度为 3。</p>
+<p><strong>检查点</strong>　度数孩子，层次数结点所在层，路径长度数边。</p>
+<p>相关题　<a href="midterm-and-labs.html#l11">L11</a> · <a href="midterm-and-labs.html#m07">M07</a> · <a href="#s06-02">S06-02</a></p>
+<p><a id="e06-03"></a></p>
+<h3>E06-03　m 次树的分层上界</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=454">课堂定位 P06 07:40</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　每个结点最多 m 个孩子，根在第 1 层。第 i 层、前 h 层最多分别有多少结点？若 m=1 呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>各层上界为 1、m、m²…，第 i 层至多 mⁱ⁻¹ 个。m&amp;gt;1 时前 h 层上界为 (mʰ−1)/(m−1)。m=1 时每层至多 1 个，总计至多 h 个。</p>
+<p><strong>检查点</strong>　先列前三层，检查指数从 0 开始。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-03">S06-03</a></p>
+<p><a id="e06-04"></a></p>
+<h3>E06-04　所有结点度数之和</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=611">课堂定位 P06 10:17</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　一棵非空有根树含 n 个结点。若度按孩子个数定义，把所有度相加是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>n−1。每个非根结点恰好作为某个结点的孩子一次，每条父子边也只计一次。</p>
+<p><strong>检查点</strong>　若把树当无向图求总度，会得到另一种计数。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-04">S06-04</a></p>
+<p><a id="e06-05"></a></p>
+<h3>E06-05　度为 3 的树有几个叶子</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=640">课堂定位 P06 10:46</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　一棵树的度为 3，度为 1、2、3 的结点各有 2 个，求度为 0 的个数。</p>
+<p><strong>解法与核对</strong></p>
+<p>设叶子数 x，则 n=x+6。度数和为 1×2+2×2+3×2=12=n−1，所以 n=13，x=7。也可用 n₀=1+n₂+2n₃ 验算。</p>
+<p><strong>检查点</strong>　先写“结点数”等式和“边数”等式。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-04">S06-04</a></p>
+<p><a id="e06-06"></a></p>
+<h3>E06-06　满与完全的区别</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=886">课堂定位 P06 14:52</a> · 第 7 章 · 书 p.164 / PDF 第 177 页</p>
+<p><strong>题意</strong>　从满二叉树的最后一层最右侧开始依次删去若干结点，所得树仍有哪种性质？若只剩一个孩子，它能在右侧吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>按层从左填满，中间没有空位，仍为完全二叉树。若有度为 1 的结点，最多一个，且只可能有左孩子。教材的满二叉树要求每层均达到最大结点数。</p>
+<p><strong>检查点</strong>　不能仅凭每个结点有 0 或 2 个孩子就判为满。</p>
+<p>相关题　<a href="#s06-05">S06-05</a></p>
+<p><a id="e06-07"></a></p>
+<h3>E06-07　叶子为什么总多一个</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1054">课堂定位 P06 17:40</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　对非空二叉树，用度为 0、1、2 的结点数 n₀、n₁、n₂ 推出叶子数关系。</p>
+<p><strong>解法与核对</strong></p>
+<p>n=n₀+n₁+n₂，n−1=n₁+2n₂。相减抵消 n₁，得 n₀=n₂+1。空树不能套这个式子。</p>
+<p><strong>检查点</strong>　分别从结点和父子边两条线来数。</p>
+<p>相关题　<a href="#s06-06">S06-06</a></p>
+<p><a id="e06-08"></a></p>
+<h3>E06-08　67 个结点且没有单孩子</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1307">课堂定位 P06 21:53</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　二叉树共 67 个结点，各结点的度只能取 0 或 2。度为 2 的结点有多少个？</p>
+<p><strong>解法与核对</strong></p>
+<p>n₁=0，n₀+n₂=67。再用 n₀=n₂+1，得到 2n₂+1=67，n₂=33，叶子为 34 个。</p>
+<p><strong>检查点</strong>　先删去方程中明确为零的那一类。</p>
+<p>相关题　<a href="#s06-06">S06-06</a></p>
+<p><a id="e06-09"></a></p>
+<h3>E06-09　49 号结点的双亲</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1362">课堂定位 P06 22:48</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　100 个结点的完全二叉树从根开始按层从左到右编号，根为 1 号。49 号的双亲是哪一个？</p>
+<p><strong>解法与核对</strong></p>
+<p>⌊49/2⌋=24。反推 24 号的左右孩子是 48、49。该树共 ⌊log₂100⌋+1=7 层。若题设以 0 为根，双亲下标改用 ⌊(i−1)/2⌋。</p>
+<p><strong>检查点</strong>　先圈出起始编号。</p>
+<p>相关题　<a href="#s06-07">S06-07</a></p>
+<p><a id="e06-10"></a></p>
+<h3>E06-10　顺序存二叉树为什么留空位</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1419">课堂定位 P06 23:45</a> · 第 7 章 · 书 p.169 / PDF 第 182 页</p>
+<p><strong>题意</strong>　根 1 的左右孩子为 2、3，2 只有右孩子 4，3 只有右孩子 5，4 只有左孩子 6。根的完全编号为 1，结点编号 i 存在 a[i−1]。用 0 表空位，写到最后一个非空项。</p>
+<p><strong>解法与核对</strong></p>
+<p>先补齐空位，值为 1、2、3、4、5、6 的结点分别占完全编号 1、2、3、5、7、10。数组从 a[0] 起为 [1,2,3,0,4,0,5,0,0,6]，后面继续补空位也可以。不要把结点值和所占位置的编号混用。</p>
+<p><strong>检查点</strong>　先画空位，再去掉结点编号和数组下标之间的 1。</p>
+<p>相关题　<a href="midterm-and-labs.html#l09">L09</a> · <a href="#s06-08">S06-08</a></p>
+<p><a id="e06-11"></a></p>
+<h3>E06-11　二叉链表的空与非空指针</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1631">课堂定位 P06 27:17</a> · 第 7 章 · 书 p.169 / PDF 第 182 页</p>
+<p><strong>题意</strong>　判断“n 个结点的非空二叉链表中有 n−1 个非空孩子指针域”。空指针域又有多少？只算结点内的左右孩子域。</p>
+<p><strong>解法与核对</strong></p>
+<p>成立。每条边对应一个非空孩子指针，非空数 n−1。总域数 2n，空域数为 2n−(n−1)=n+1。图中若有 6 个结点就是 5 个非空、7 个空。</p>
+<p><strong>检查点</strong>　外部的根指针不参与计数。</p>
+<p>相关题　<a href="midterm-and-labs.html#l09">L09</a> · <a href="#s06-08">S06-08</a></p>
+<p><a id="e06-12"></a></p>
+<h3>E06-12　同一棵六结点树的三种遍历</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1763">课堂定位 P06 29:29</a> · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<p><strong>题意</strong>　根为 1，左右孩子是 2 和 3。2 只有右孩子 4，4 只有左孩子 6，3 只有右孩子 5。分别写先、中、后序。</p>
+<p><strong>解法与核对</strong></p>
+<p>先序 1 2 4 6 3 5。中序 2 6 4 1 3 5。后序 6 4 2 5 3 1。观察左子树 2(,4(6,))，三种顺序分别为 246、264、642。</p>
+<p><strong>检查点</strong>　先序约 29:29，中序约 31:40，后序约 34:29。只移动“访问根”的时机。</p>
+<p>相关题　<a href="midterm-and-labs.html#l10">L10</a> · <a href="#s06-09">S06-09</a></p>
+<p><a id="e06-13"></a></p>
+<h3>E06-13　把 12 个结点排入队列</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2204">课堂定位 P06 36:50</a> · 第 7 章 · 书 p.187 / PDF 第 200 页</p>
+<p><strong>题意</strong>　完全二叉树按层从 1 编号到 12。层次遍历时根先入队，每次出队再将其左右孩子依次入队。1、2、3 各处理完后的队列和最后的输出是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>先后为 [2,3]、[3,4,5]、[4,5,6,7]。随后从 4、5、6 加入 8、9、10、11、12。最终输出 1 到 12。6 没有编号 13 的右孩子。</p>
+<p><strong>检查点</strong>　每次只在队尾追加真实孩子。</p>
+<p>相关题　<a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#l11">L11</a> · <a href="#s06-10">S06-10</a></p>
+<p><a id="e06-14"></a></p>
+<h3>E06-14　先序 ABCDEF 与中序 CBAEDF</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2363">课堂定位 P06 39:29</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　同一棵树的不同结点标记互异。先序为 ABCDEF，中序为 CBAEDF。求后序，写出第一次分割。</p>
+<p><strong>解法与核对</strong></p>
+<p>先序首项 A 是根。在中序中切成 CB / A / EDF，左边先序 BC，右边先序 DEF。左子树 B 只有左孩子 C。右子树 D 的左右孩子为 E、F。后序为 CB + EFD + A，即 CBEFDA。</p>
+<p><strong>检查点</strong>　中序的左右片段长度决定先序两段各有多长。</p>
+<p>相关题　<a href="midterm-and-labs.html#m08">M08</a> · <a href="#s06-11">S06-11</a></p>
+<p><a id="e06-15"></a></p>
+<h3>E06-15　中序 ABCDEFG 与后序 BDCAFGE</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2573">课堂定位 P06 42:59</a> · 第 7 章 · 书 p.195 / PDF 第 208 页</p>
+<p><strong>题意</strong>　中序 ABCDEFG，后序 BDCAFGE。根的左子树有多少个结点？再试着还原整棵树。</p>
+<p><strong>解法与核对</strong></p>
+<p>后序末项 E 是根。中序切成 ABCD / E / FG，故左子树有 4 个结点。左后序 BDCA，根为 A，A 的右孩子为 C，C 的孩子为 B、D。右后序 FG 对应 G 的左孩子 F。写作 E(A(,C(B,D)),G(F,))。</p>
+<p><strong>检查点</strong>　只问左子树大小就可以停在第一次分割。</p>
+<p>相关题　<a href="midterm-and-labs.html#m08">M08</a> · <a href="#s06-12">S06-12</a> · <a href="#v06-09">V06-09</a></p>
+<p><a id="e06-16"></a></p>
+<h3>E06-16　哪些遍历对能唯一恢复</h3>
+<p>课堂概念辨析 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2838">课堂定位 P06 47:24</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　结点互异，看到先序配中序、中序配后序、先序配后序三种组合，哪些一般足以确定一棵二叉树？</p>
+<p><strong>解法与核对</strong></p>
+<p>前两种可唯一确定合法的树。只有先序和后序时，先序 AB、后序 BA 可以来自 A 只有左孩子 B 或只有右孩子 B 两种情况。</p>
+<p><strong>检查点</strong>　尝试只画两个结点的反例。</p>
+<p>相关题　<a href="#s06-13">S06-13</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v06-01"></a></p>
+<h3>V06-01　从已知度分布反求未知数</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2863">片尾展示 P06 47:45</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　一棵树的度是 4，度为 0、1、2、3 的结点分别有 8、4、2、1 个。度为 4 的有几个？</p>
+<p><strong>解法与核对</strong></p>
+<p>用 8=1+2+2×1+3n₄ 得 n₄=1。度为 1 的结点数会消去。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-04">S06-04</a></p>
+<p><a id="v06-02"></a></p>
+<h3>V06-02　m 叉树的叶子通式</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2863">片尾展示 P06 47:45</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　非空 m 叉树中度为 i 的结点数为 nᵢ，已知 i=1…m 的数据，求叶子数的一般式。</p>
+<p><strong>解法与核对</strong></p>
+<p>非空树满足 n₀=1+Σ(i−1)nᵢ，求和从 i=2 到 m。推导出发点是边数等于所有结点度之和。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-04">S06-04</a></p>
+<p><a id="v06-03"></a></p>
+<h3>V06-03　树形结构适用场景</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2863">片尾展示 P06 47:45</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<p><strong>题意</strong>　哪类元素关系最适合用树来表达？</p>
+<p><strong>解法与核对</strong></p>
+<p>分支和层级关系可由树表示。</p>
+<p>相关题　<a href="midterm-and-labs.html#m07">M07</a> · <a href="#s06-01">S06-01</a></p>
+<p><a id="v06-04"></a></p>
+<h3>V06-04　无单孩子时由叶子求总数</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2863">片尾展示 P06 47:45</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　一棵二叉树只有度为 0 或 2 的结点。已知叶子有 n 个，求结点总数。</p>
+<p><strong>解法与核对</strong></p>
+<p>叶子 n 个，度 2 的有 n−1 个，结点总数 2n−1。</p>
+<p>相关题　<a href="midterm-and-labs.html#l11">L11</a> · <a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-06">S06-06</a></p>
+<p><a id="v06-05"></a></p>
+<h3>V06-05　完全二叉树的规模界</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2865">片尾展示 P06 47:47</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　根为第 1 层、深度为 h 的完全二叉树，最少和最多各有多少个结点？</p>
+<p><strong>解法与核对</strong></p>
+<p>根在第 1 层，高 h≥1 时，前 h−1 层全满，末层至少 1 个，故 2^(h−1)≤n≤2^h−1。</p>
+<p>相关题　<a href="midterm-and-labs.html#m09">M09</a> · <a href="#s06-05">S06-05</a></p>
+<p><a id="v06-06"></a></p>
+<h3>V06-06　一般二叉树的高度界</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2865">片尾展示 P06 47:47</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　有 1025 个结点的一般二叉树，根在第 1 层，求高度的可能范围。</p>
+<p><strong>解法与核对</strong></p>
+<p>1025 个结点至少 11 层，最深可排成 1025 层的单链。题目没有限定完全二叉树。</p>
+<p>相关题　<a href="#s06-05">S06-05</a></p>
+<p><a id="v06-07"></a></p>
+<h3>V06-07　从 0 编号求孩子</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2865">片尾展示 P06 47:47</a> · 第 7 章 · 书 p.169 / PDF 第 182 页</p>
+<p><strong>题意</strong>　含 10 个结点的完全二叉树按层序存入下标 0～9 的数组，下标 3 的左孩子在哪里？</p>
+<p><strong>解法与核对</strong></p>
+<p>数组从 0 起，左孩子下标 2i+1，右孩子下标 2i+2。i=3 时左孩子为 7。</p>
+<p>相关题　<a href="#s06-07">S06-07</a></p>
+<p><a id="v06-08"></a></p>
+<h3>V06-08　看图写三种遍历</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2865">片尾展示 P06 47:47</a> · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<p><strong>题意</strong>　按“根(左,右)”读二叉树 A(B(,C(D,E)),F(,G(,H)))。写出后序、中序和先序。</p>
+<p><strong>解法与核对</strong></p>
+<p>按题图，先序 ABCDEFGH，中序 BDCEAFGH，后序 DECBHGFA。留意 B 和 F 的单个孩子均画在右侧。</p>
+<p>相关题　<a href="midterm-and-labs.html#l09">L09</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#l11">L11</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="#s06-09">S06-09</a></p>
+<p><a id="v06-09"></a></p>
+<h3>V06-09　后序和中序推先序</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2867">片尾展示 P06 47:49</a> · 第 7 章 · 书 p.195 / PDF 第 208 页</p>
+<p><strong>题意</strong>　二叉树后序为 dabec，中序为 debac，结点互异。求先序。</p>
+<p><strong>解法与核对</strong></p>
+<p>后序末项 c 是根。中序将剩余结点划到左侧，继续分解得到先序 cedba。<br />
+结构为 c(e(d,b(,a)),)。</p>
+<p>相关题　<a href="#e06-15">E06-15</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="#s06-12">S06-12</a></p>
+<p><a id="v06-10"></a></p>
+<h3>V06-10　先序和中序画树、求后序</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2867">片尾展示 P06 47:49</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　已知先序 ABDCEF、中序 DBAECF，画出二叉树并给出后序。</p>
+<p><strong>解法与核对</strong></p>
+<p>以 A 为根，左树 B 有左孩子 D，右树 C 有左孩子 E 和右孩子 F，后序 DBEFCA。<br />
+括号式为 A(B(D,),C(E,F))。</p>
+<p>相关题　<a href="midterm-and-labs.html#l09">L09</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="#s06-11">S06-11</a></p>
+<h2>配套自测（13 条）</h2>
+<p><a id="s06-01"></a></p>
+<h3>S06-01　树与结点的关系</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=16">相关讲解入口 P06 00:20</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<p><strong>题意</strong>　一棵非空树中，除根外每个结点有几个直接前驱？一共有 n 个结点时有几条边？</p>
+<p><strong>解法与核对</strong></p>
+<p>每个非根结点恰有一个双亲，每条边对应一个非根结点，共 n−1 条边。</p>
+<p>相关题　<a href="#e06-01">E06-01</a> · <a href="#v06-03">V06-03</a></p>
+<p><a id="s06-02"></a></p>
+<h3>S06-02　度、叶子、层次和高度</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=186">相关讲解入口 P06 03:10</a> · 第 7 章 · 书 p.157 / PDF 第 170 页</p>
+<p><strong>题意</strong>　给定 A(B(E,F),C,D(G))，根在第 1 层。树的度、高度和所有叶子是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>A 有 3 个孩子，是各结点中最多的。度为 3，高度为 3，叶子为 E、F、C、G。A 到 E 的路径长是 2。</p>
+<p>相关题　<a href="#e06-02">E06-02</a> · <a href="midterm-and-labs.html#l11">L11</a> · <a href="midterm-and-labs.html#m07">M07</a></p>
+<p><a id="s06-03"></a></p>
+<h3>S06-03　m 次树的上界</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=456">相关讲解入口 P06 07:40</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　每个结点至多有 3 个孩子，高为 4 的树，第 4 层至多多少个结点？整棵树呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>第 4 层至多 3³=27 个，共至多 1+3+9+27=40 个。一般上界为 m^(i−1) 和 (m^h−1)/(m−1)，后一式要求 m&amp;gt;1，m=1 时至多 h 个。</p>
+<p>相关题　<a href="#e06-03">E06-03</a> · <a href="midterm-and-labs.html#m09">M09</a></p>
+<p><a id="s06-04"></a></p>
+<h3>S06-04　按度数求叶子数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=646">相关讲解入口 P06 10:50</a> · 第 7 章 · 书 p.158 / PDF 第 171 页</p>
+<p><strong>题意</strong>　非空树中度为 1、2、3 的结点各有 3、4、2 个，无更高度的结点。有多少叶子？</p>
+<p><strong>解法与核对</strong></p>
+<p>边数为 3+8+6=17，共 18 个结点，叶子 18−3−4−2=9。也可用 n₀=1+n₂+2n₃+…+(m−1)nₘ。</p>
+<p>相关题　<a href="#e06-04">E06-04</a> · <a href="#e06-05">E06-05</a> · <a href="midterm-and-labs.html#m09">M09</a> · <a href="#v06-01">V06-01</a> · <a href="#v06-02">V06-02</a></p>
+<p><a id="s06-05"></a></p>
+<h3>S06-05　满二叉树与完全二叉树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=756">相关讲解入口 P06 12:40</a> · 第 7 章 · 书 p.164 / PDF 第 177 页</p>
+<p><strong>题意</strong>　只有根和一个右孩子的二叉树是完全二叉树吗？若改成左孩子呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>仅有右孩子时，最后一层左边留了空位，不完全。仅有左孩子时完全。按教材定义，这两个例子都不是满二叉树。</p>
+<p>相关题　<a href="#e06-06">E06-06</a> · <a href="#v06-05">V06-05</a> · <a href="#v06-06">V06-06</a></p>
+<p><a id="s06-06"></a></p>
+<h3>S06-06　二叉树的叶子数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1056">相关讲解入口 P06 17:40</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　一棵非空二叉树有 41 个结点，其中 6 个只有一个孩子。叶子有几个？</p>
+<p><strong>解法与核对</strong></p>
+<p>n₀+n₂=35，n₀=n₂+1，得 n₂=17、n₀=18。度为 1 的结点不影响两者之差。</p>
+<p>相关题　<a href="#e06-07">E06-07</a> · <a href="#e06-08">E06-08</a> · <a href="#v06-04">V06-04</a></p>
+<p><a id="s06-07"></a></p>
+<h3>S06-07　完全二叉树的层序编号</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1206">相关讲解入口 P06 20:10</a> · 第 7 章 · 书 p.165 / PDF 第 178 页</p>
+<p><strong>题意</strong>　70 个结点按层从 1 编号。第 35 号结点的双亲和孩子各是谁？全树有几层？</p>
+<p><strong>解法与核对</strong></p>
+<p>双亲为 ⌊35/2⌋=17，左孩子 70，右孩子编号 71 已越界。因为 64≤70&amp;lt;128，共 7 层。</p>
+<p>相关题　<a href="#e06-09">E06-09</a> · <a href="#v06-07">V06-07</a></p>
+<p><a id="s06-08"></a></p>
+<h3>S06-08　二叉树的顺序与链式存储</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1406">相关讲解入口 P06 23:30</a> · 第 7 章 · 书 p.169 / PDF 第 182 页</p>
+<p><strong>题意</strong>　9 个结点采用普通二叉链表，每个结点左右指针各一，有多少空指针？</p>
+<p><strong>解法与核对</strong></p>
+<p>共有 18 个孩子指针域。其中 8 个连到非根结点，剩 10 个空域。一般为 2n−(n−1)=n+1，不计外部根指针。</p>
+<p>相关题　<a href="#e06-10">E06-10</a> · <a href="#e06-11">E06-11</a> · <a href="midterm-and-labs.html#l09">L09</a></p>
+<p><a id="s06-09"></a></p>
+<h3>S06-09　先序、中序和后序</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=1705">相关讲解入口 P06 28:29</a> · 第 7 章 · 书 p.176 / PDF 第 189 页</p>
+<p><strong>题意</strong>　对 A(B(,D),C(E,)) 写出先序、中序和后序。</p>
+<p><strong>解法与核对</strong></p>
+<p>先序 ABDCE，中序 BDAEC，后序 DBECA。先序根在前，中序在左右子树之间，后序根在末。</p>
+<p>相关题　<a href="extra-c.html#b15">B15</a> · <a href="#e06-12">E06-12</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="#v06-08">V06-08</a></p>
+<p><a id="s06-10"></a></p>
+<h3>S06-10　层次遍历和队列</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2205">相关讲解入口 P06 36:49</a> · 第 7 章 · 书 p.187 / PDF 第 200 页</p>
+<p><strong>题意</strong>　写出层次遍历的关键步骤。A(B(,D),C(E,))按层访问结果是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>若根非空先入队。只要队列非空，就出队访问一个结点，再将其非空左、右孩子依次入队。结果为 ABCDE。</p>
+<p>相关题　<a href="#e06-13">E06-13</a> · <a href="midterm-and-labs.html#l10">L10</a> · <a href="midterm-and-labs.html#l11">L11</a></p>
+<p><a id="s06-11"></a></p>
+<h3>S06-11　先序和中序还原二叉树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2365">相关讲解入口 P06 39:29</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　结点互异。先序 ABDECF，中序 DBEACF，后序是什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>根 A，中序分为 DBE 与 CF。左树以 B 为根，左右为 D、E。右树 C 只有右孩子 F。后序为 DEBFCA。</p>
+<p>相关题　<a href="#e06-14">E06-14</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="#v06-10">V06-10</a></p>
+<p><a id="s06-12"></a></p>
+<h3>S06-12　中序和后序还原二叉树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2575">相关讲解入口 P06 42:59</a> · 第 7 章 · 书 p.195 / PDF 第 208 页</p>
+<p><strong>题意</strong>　结点互异。中序 DBACFE，后序 DBFECA，写出先序和左子树大小。</p>
+<p><strong>解法与核对</strong></p>
+<p>根 A，左侧 DB 共 2 个，右侧 CFE。左根 B 有左孩子 D，右根 C 有右孩子 E，E 的左孩子为 F。先序 ABDCEF。</p>
+<p>相关题　<a href="#e06-15">E06-15</a> · <a href="midterm-and-labs.html#m08">M08</a> · <a href="#v06-09">V06-09</a></p>
+<p><a id="s06-13"></a></p>
+<h3>S06-13　遍历序列能否唯一确定树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=6&amp;t=2855">相关讲解入口 P06 47:39</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　先序 AB、后序 BA，能否唯一确定二叉树？</p>
+<p><strong>解法与核对</strong></p>
+<p>不能。B 可以在 A 的左侧，也可以在右侧。若所有标识互异，中序搭配先序或后序即可唯一重建有效的二叉树。</p>
+<p>相关题　<a href="#e06-16">E06-16</a> · <a href="P07.html#v07-06">V07-06</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

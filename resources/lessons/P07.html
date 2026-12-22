@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>07-树和二叉树（二） · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/5">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 07 讲　树和二叉树（二）</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7">本讲视频</a> · 全长 32:06 · 第 7、9 章 · 森林、哈夫曼树、二叉排序树 · 书 p.166–169、200–204、277–284</p>
+<p>普通树和森林采用左孩子右兄弟表示。左边向下找首个孩子，右边横向找兄弟。二叉排序树用中序检查递增性，删除时分别处理零、一、两个孩子。哈夫曼部分每轮合并两个最小权，再把和放回候选集合。合并权之和可与各叶权乘深度的和相互核验。</p>
+<p><strong>校内对照</strong>　期中第十题要求按频率求 WPL。权值用原题小数，不要直接写成乘 100 后的整数。相同权值的处理和左右标号应遵守题设。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#m10">M10</a> · <a href="midterm-and-labs.html#l17">L17</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=16">00:20</a></td>
+  <td>一般树的三种表示</td>
+  <td>区分双亲、孩子、孩子兄弟三种表示法。</td>
+  <td><a href="#v07-04">V07-04</a> · <a href="#s07-01">S07-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=76">01:20</a></td>
+  <td>树转换成二叉树</td>
+  <td>左指针指向第一个孩子，右指针指向下一个兄弟。</td>
+  <td><a href="#e07-01">E07-01</a> · <a href="#e07-02">E07-02</a> · <a href="#v07-01">V07-01</a> · <a href="#s07-02">S07-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=166">02:50</a></td>
+  <td>森林转换与逆转换</td>
+  <td>多棵树的根通过右指针相连，辨认右子树的范围。</td>
+  <td><a href="#e07-03">E07-03</a> · <a href="#e07-04">E07-04</a> · <a href="#e07-05">E07-05</a> · <a href="#v07-02">V07-02</a> · <a href="#v07-03">V07-03</a> · <a href="#v07-06">V07-06</a> · <a href="#s07-03">S07-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=495">08:19</a></td>
+  <td>树、森林与二叉树遍历的对应</td>
+  <td>用孩子兄弟法理解一般树的先根、后根遍历及森林的两种遍历。</td>
+  <td><a href="#e07-06">E07-06</a> · <a href="#e07-07">E07-07</a> · <a href="#v07-05">V07-05</a> · <a href="#s07-04">S07-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=835">13:59</a></td>
+  <td>二叉排序树 BST</td>
+  <td>识别左右子树的大小约束和中序有序性。</td>
+  <td><a href="#e07-08">E07-08</a> · <a href="#s07-05">S07-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=935">15:39</a></td>
+  <td>二叉排序树插入和查找</td>
+  <td>按关键字逐层比较，把新值放在查找失败的空位。</td>
+  <td><a href="#e07-09">E07-09</a> · <a href="#e07-10">E07-10</a> · <a href="#e07-11">E07-11</a> · <a href="#s07-06">S07-06</a> · <a href="midterm-and-labs.html#l17">L17</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1155">19:19</a></td>
+  <td>二叉排序树删除结点</td>
+  <td>分别处理无孩子、单孩子和双孩子的结点。</td>
+  <td><a href="#e07-12">E07-12</a> · <a href="#e07-13">E07-13</a> · <a href="#v07-08">V07-08</a> · <a href="#v07-09">V07-09</a> · <a href="#s07-07">S07-07</a> · <a href="midterm-and-labs.html#l17">L17</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1330">22:14</a></td>
+  <td>带权路径长度 WPL</td>
+  <td>辨别叶权、根到叶子的边数和加权求和。</td>
+  <td><a href="#e07-14">E07-14</a> · <a href="#e07-15">E07-15</a> · <a href="#e07-16">E07-16</a> · <a href="#e07-17">E07-17</a> · <a href="#s07-08">S07-08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1420">23:44</a></td>
+  <td>哈夫曼建树</td>
+  <td>反复合并最小的两个权，将新权重新加入候选集。</td>
+  <td><a href="#e07-14">E07-14</a> · <a href="#v07-07">V07-07</a> · <a href="#s07-09">S07-09</a> · <a href="midterm-and-labs.html#m10">M10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1660">27:44</a></td>
+  <td>前缀编码</td>
+  <td>沿根到叶路径写出每个字符的编码。</td>
+  <td><a href="#e07-15">E07-15</a> · <a href="#v07-07">V07-07</a> · <a href="#s07-10">S07-10</a> · <a href="midterm-and-labs.html#m10">M10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1800">30:04</a></td>
+  <td>译码</td>
+  <td>从根逐位行走，遇叶子输出字符并回根。</td>
+  <td><a href="#e07-16">E07-16</a> · <a href="#s07-11">S07-11</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1890">31:34</a></td>
+  <td>WPL 的两种验算</td>
+  <td>对同一棵哈夫曼树用叶权和合并权分别计算。</td>
+  <td><a href="#e07-17">E07-17</a> · <a href="#v07-07">V07-07</a> · <a href="#s07-12">S07-12</a> · <a href="midterm-and-labs.html#m10">M10</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（17 条）</h2>
+<p><a id="e07-01"></a></p>
+<h3>E07-01　一般树转成左孩子右兄弟</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=62">课堂定位 P07 01:08</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　给一般树 A(B(E,F),C,D(G))，同级按从左到右排列。改成孩子兄弟表示，写出所有非空左右链接。</p>
+<p><strong>解法与核对</strong></p>
+<p>左链接为 A→B、B→E、D→G。右链接为 B→C、C→D、E→F。每个父结点只保留到第一个孩子的链接，用右链串联同组兄弟。</p>
+<p><strong>检查点</strong>　先把每组兄弟连成链，再看父结点指向谁。</p>
+<p>相关题　<a href="#s07-02">S07-02</a></p>
+<p><a id="e07-02"></a></p>
+<h3>E07-02　单树的根有右子树吗</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=137">课堂定位 P07 02:23</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　判断单棵一般树按孩子兄弟法转换后，其二叉树根的右子树是否必为空。</p>
+<p><strong>解法与核对</strong></p>
+<p>必为空。二叉树右指针表示下一个兄弟。单棵树的根没有兄弟，森林有多棵树时才会把其他根挂到右链。</p>
+<p><strong>检查点</strong>　切记题目说的是单树还是森林。</p>
+<p>相关题　<a href="#s07-02">S07-02</a></p>
+<p><a id="e07-03"></a></p>
+<h3>E07-03　三棵树合成一棵二叉树</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=166">课堂定位 P07 02:52</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　森林依次为 A(B,C,D)、E(F)、G(H,I)。转换后根的右链是什么？列出所有左、右链接。</p>
+<p><strong>解法与核对</strong></p>
+<p>根的右链为 A→E→G。左链接 A→B、E→F、G→H，右链接还有 B→C、C→D、H→I。合计 8 条边对应 9 个结点。</p>
+<p><strong>检查点</strong>　森林的各个根也当作同级兄弟。</p>
+<p>相关题　<a href="#s07-03">S07-03</a> · <a href="#v07-06">V07-06</a></p>
+<p><a id="e07-04"></a></p>
+<h3>E07-04　右子树有多少个结点</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=276">课堂定位 P07 04:42</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　三棵树各含 M₁、M₂、M₃ 个结点。森林转换为二叉树后，根的右子树有几个结点？</p>
+<p><strong>解法与核对</strong></p>
+<p>为 M₂+M₃。第一棵树的根成为总根，第一棵的剩余 M₁−1 个结点在左边。右孩子是第二棵树的根，它的右链还牵着第三棵树。</p>
+<p><strong>检查点</strong>　用 1+(M₁−1)+(M₂+M₃) 核对总数。</p>
+<p>相关题　<a href="#s07-03">S07-03</a></p>
+<p><a id="e07-05"></a></p>
+<h3>E07-05　沿右链还原森林</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=363">课堂定位 P07 06:09</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　给二叉树的全部非空左链接 A→B、B→D、C→F、E→H、G→J，右链接 A→C、C→G、G→K、B→E、E→I。反推有几棵树，各怎么写？</p>
+<p><strong>解法与核对</strong></p>
+<p>沿总根的右链读出 A、C、G、K 四棵树。A 的孩子链是 B、E、I，B 的孩子为 D，E 的孩子为 H。还原为 A(B(D),E(H),I)、C(F)、G(J)、K。</p>
+<p><strong>检查点</strong>　左边向下找第一个孩子，右边横向收齐兄弟。</p>
+<p>相关题　<a href="#s07-03">S07-03</a></p>
+<p><a id="e07-06"></a></p>
+<h3>E07-06　一般树的后根对应什么</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=514">课堂定位 P07 08:40</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　一般树 A(B(E,F),C,D(G)) 的先根、后根序列是什么？它们对应转换后二叉树的哪两种遍历？</p>
+<p><strong>解法与核对</strong></p>
+<p>先根 ABEFCDG，对应二叉树先序。后根 EFBCGDA，对应二叉树中序。二叉树中序在访问一个结点之前已处理完它的所有孩子，然后才转向它的兄弟。</p>
+<p><strong>检查点</strong>　一般树的“后根”容易被直接对成二叉树“后序”。</p>
+<p>相关题　<a href="#s07-04">S07-04</a></p>
+<p><a id="e07-07"></a></p>
+<h3>E07-07　森林的两条遍历序列</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=689">课堂定位 P07 11:35</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　森林从左到右分别为 A(B,C,D)、E(F)、G(H,I)。按讲中的先序和中序遍历森林。</p>
+<p><strong>解法与核对</strong></p>
+<p>先序 ABCDEFGHI。中序 BCDAFEHIG。可以把每棵一般树的先根序列依次接起来，再把每棵的后根序列依次接起来。</p>
+<p><strong>检查点</strong>　每次处理完当前整棵一般树再进下一棵。</p>
+<p>相关题　<a href="#s07-04">S07-04</a></p>
+<p><a id="e07-08"></a></p>
+<h3>E07-08　中序遍历排序树</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=879">课堂定位 P07 14:45</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　二叉排序树根为 6，左子树 2(1,4(3,5))，右子树 8(7,10(9,11))。中序输出的顺序有什么特点？</p>
+<p><strong>解法与核对</strong></p>
+<p>输出 1、2、3、4、5、6、7、8、9、10、11。互异关键字下，左子树所有值小于根，右子树所有值大于根，递归按左、根、右访问即为升序。</p>
+<p><strong>检查点</strong>　检查整棵左右子树的值域，不能只看两个孩子。</p>
+<p>相关题　<a href="#s07-05">S07-05</a></p>
+<p><a id="e07-09"></a></p>
+<h3>E07-09　依次插入 28 和 58</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=944">课堂定位 P07 15:50</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　初始二叉排序树为 54(20(,40),66(,79))。先插 28 再插 58，写出比较路径和插入位置。</p>
+<p><strong>解法与核对</strong></p>
+<p>28 依次与 54、20、40 比较，走左、右、左，成为 40 的左孩子。58 依次与 54、66 比较，走右、左，成为 66 的左孩子。</p>
+<p><strong>检查点</strong>　每一步只和当前结点比较。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-06">S07-06</a></p>
+<p><a id="e07-10"></a></p>
+<h3>E07-10　新结点一定是叶子吗</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1042">课堂定位 P07 17:28</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　在普通二叉排序树中，用常规查找插入法加入一个不存在的新关键字。它在插入完成的那一刻一定是叶子吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>是。查找到空链接才创建结点，新结点的左右孩子初始均为空。以后别的插入可以让它成为分支结点。</p>
+<p><strong>检查点</strong>　题目限定普通插入，平衡调整另作讨论。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-06">S07-06</a></p>
+<p><a id="e07-11"></a></p>
+<h3>E07-11　从空树建二叉排序树</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1070">课堂定位 P07 17:56</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　依次插入 45、24、53、12，写出二叉排序树，并用中序核验。</p>
+<p><strong>解法与核对</strong></p>
+<p>45 为根，24 在左，53 在右，12 在 24 的左侧。写作 45(24(12,),53)，中序 12、24、45、53。</p>
+<p><strong>检查点</strong>　根由第一个输入值决定。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-06">S07-06</a></p>
+<p><a id="e07-12"></a></p>
+<h3>E07-12　只有一个孩子时删 45</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1185">课堂定位 P07 19:51</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　二叉排序树中 17 的右孩子是 45，45 仅有左孩子 23。删除 45 应改哪条边？</p>
+<p><strong>解法与核对</strong></p>
+<p>让 17 的右链接直接指向 23，再释放 45。23 仍大于 17，且落在原子树的取值范围内。叶子是没有孩子可接回的特例。</p>
+<p><strong>检查点</strong>　孩子接到被删结点原来所在的一侧。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-07">S07-07</a></p>
+<p><a id="e07-13"></a></p>
+<h3>E07-13　两个孩子时删 78</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1242">课堂定位 P07 20:48</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　在 53 的右侧有 78，78 的左孩子为 65，右子树为 100(87(,95),)。按中序后继法删除 78，87 和 95 怎么安排？</p>
+<p><strong>解法与核对</strong></p>
+<p>右子树沿左链到底，后继为 87。用 87 的关键字及相应数据替代 78，再删除原来的 87。其唯一右孩子 95 接到 100 的左侧。结果右子树为 87(65,100(95,))。</p>
+<p><strong>检查点</strong>　不要只复制后继的值，原位置还要摘链。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-07">S07-07</a></p>
+<p><a id="e07-14"></a></p>
+<h3>E07-14　五字符哈夫曼建树</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1418">课堂定位 P07 23:44</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　a、b、c、d、e 的频次为 4、7、5、2、9。每次左子树权值较小，写出四次合并过程。</p>
+<p><strong>解法与核对</strong></p>
+<p>2+4=6。重新排序后 5+6=11。再合并 7+9=16，最后 11+16=27。树为 ((c,(d,a)),(b,e))。</p>
+<p><strong>检查点</strong>　新产生的权值每次都要放回候选集合。</p>
+<p>相关题　<a href="#e07-15">E07-15</a> · <a href="#e07-16">E07-16</a> · <a href="#e07-17">E07-17</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#s07-09">S07-09</a> · <a href="#v07-07">V07-07</a></p>
+<p><a id="e07-15"></a></p>
+<h3>E07-15　按树写前缀编码</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1649">课堂定位 P07 27:35</a> · 第 7 章 · 书 p.203 / PDF 第 216 页</p>
+<p><strong>题意</strong>　频次 a=4、b=7、c=5、d=2、e=9，按小权在左构造哈夫曼树。左边写 0、右边写 1。给出各字符码字。</p>
+<p><strong>解法与核对</strong></p>
+<p>树形为 ((c,(d,a)),(b,e))。从根到叶读得 a=011，b=10，c=00，d=010，e=11。一个码字不会是另一个的前缀。</p>
+<p><strong>检查点</strong>　码字从根往下读，叶子反向回溯时要倒序。</p>
+<p>相关题　<a href="#e07-14">E07-14</a> · <a href="#e07-16">E07-16</a> · <a href="#e07-17">E07-17</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#s07-10">S07-10</a> · <a href="#v07-07">V07-07</a></p>
+<p><a id="e07-16"></a></p>
+<h3>E07-16　从比特串还原电文</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1739">课堂定位 P07 29:05</a> · 第 7 章 · 书 p.203 / PDF 第 216 页</p>
+<p><strong>题意</strong>　已知 a=011、b=10、c=00、d=010、e=11。将 11000111000101011 分段并译成字符。</p>
+<p><strong>解法与核对</strong></p>
+<p>分为 11 / 00 / 011 / 10 / 00 / 10 / 10 / 11，得到 ecabcbbe。到一个叶子就输出一个字符，再从根开始。最后正好结束在叶子。</p>
+<p><strong>检查点</strong>　有的码长是 2，有的是 3，不能定长切分。</p>
+<p>相关题　<a href="#e07-14">E07-14</a> · <a href="#e07-15">E07-15</a> · <a href="#e07-17">E07-17</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#s07-11">S07-11</a> · <a href="#v07-07">V07-07</a></p>
+<p><a id="e07-17"></a></p>
+<h3>E07-17　两条路验算 WPL</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1806">课堂定位 P07 30:12</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　a、b、c、d、e 的频次依次为 4、7、5、2、9。求最短带权路径长度，并用合并记录复核。</p>
+<p><strong>解法与核对</strong></p>
+<p>按叶深得 4×3+7×2+5×2+2×3+9×2=60。按合并权重得 6+11+16+27=60。若问平均编码长度则为 60/27。</p>
+<p><strong>检查点</strong>　从根到叶数边，根的深度从 0 算。</p>
+<p>相关题　<a href="#e07-14">E07-14</a> · <a href="#e07-15">E07-15</a> · <a href="#e07-16">E07-16</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#s07-12">S07-12</a> · <a href="#v07-07">V07-07</a></p>
+<h2>片尾练习按原题号整理（9 条）</h2>
+<p><a id="v07-01"></a></p>
+<h3>V07-01　树转二叉树时根的右指针</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1916">片尾展示 P07 31:58</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　一棵有序树用左孩子右兄弟法转换，二叉树的根一定没有右孩子吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>一棵树的根没有右兄弟，所以右指针为空。森林含多棵树时另论。</p>
+<p>相关题　<a href="#s07-02">S07-02</a></p>
+<p><a id="v07-02"></a></p>
+<h3>V07-02　从二叉树恢复森林</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1916">片尾展示 P07 31:58</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<blockquote>
+<p>末端字母按 M 录入</p>
+</blockquote>
+<p><strong>题意</strong>　按左孩子右兄弟法，将二叉树 A(B(D(G,H(J,K)),E),C(,F(,I(M,)))) 还原成森林。</p>
+<p><strong>解法与核对</strong></p>
+<p>从 A 沿右链依次取 A、C、F、I 为各树的根。A 的孩子为 B、E，B 的孩子是 D、H、K。沿左指针找第一个孩子，其余沿右链找。<br />
+完整森林依次为 A(B(D(G),H(J),K),E)、C、F、I(M)。图中 I 的左孩子按 M 读。</p>
+<p>相关题　<a href="#s07-03">S07-03</a></p>
+<p><a id="v07-03"></a></p>
+<h3>V07-03　第一棵树的规模</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1916">片尾展示 P07 31:58</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　森林对应的二叉树有 m 个结点，其中根的右子树有 n 个结点。原森林第一棵树有多少个结点？</p>
+<p><strong>解法与核对</strong></p>
+<p>总数为 m，二叉树根的右子树有 n 个结点，故第一棵树有 m−n 个，包含根。</p>
+<p>相关题　<a href="#s07-03">S07-03</a></p>
+<p><a id="v07-04"></a></p>
+<h3>V07-04　一般树的存储形式</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1918">片尾展示 P07 32:00</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　双亲、孩子链表、孩子兄弟、按完全二叉树编号的数组中，哪些是本讲介绍的一般树表示法？</p>
+<p><strong>解法与核对</strong></p>
+<p>按本讲分类是双亲、孩子链表和孩子兄弟表示。不要把完全二叉树的层序数组编号规则直接搬来。</p>
+<p>相关题　<a href="#s07-01">S07-01</a></p>
+<p><a id="v07-05"></a></p>
+<h3>V07-05　一般树后根与二叉树遍历的对应</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1918">片尾展示 P07 32:00</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　有序树转换成左孩子右兄弟二叉树，树的后根遍历与二叉树的哪种遍历等价？</p>
+<p><strong>解法与核对</strong></p>
+<p>在左孩子、右兄弟表示中，后根次序等于转换后二叉树的中序。</p>
+<p>相关题　<a href="#s07-04">S07-04</a></p>
+<p><a id="v07-06"></a></p>
+<h3>V07-06　层序和中序重建后还原森林</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1918">片尾展示 P07 32:00</a> · 第 7 章 · 书 p.193 / PDF 第 206 页</p>
+<p><strong>题意</strong>　二叉树层序为 ABECFGDHI，中序为 BCDAFEHIG，结点互异。重建二叉树，再按左孩子右兄弟法写出原森林。</p>
+<p><strong>解法与核对</strong></p>
+<p>层序首项是根，对中序划出的两侧，分别过滤层序并保持相对次序。按画面数据，森林可写作 A(B,C,D)、E(F)、G(H,I)。<br />
+二叉树为 A(B(,C(,D)),E(F,G(H(,I),)))。</p>
+<p>相关题　<a href="#e07-03">E07-03</a> · <a href="P06.html#s06-13">S06-13</a> · <a href="#s07-03">S07-03</a></p>
+<p><a id="v07-07"></a></p>
+<h3>V07-07　七个字符建哈夫曼树、编码和 WPL</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1918">片尾展示 P07 32:00</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<blockquote>
+<p>与期中不同</p>
+</blockquote>
+<p><strong>题意</strong>　字符 a～g 的频率依次为 0.07、0.19、0.06、0.34、0.03、0.21、0.10，构造哈夫曼树。小权在左，左 0 右 1，求各字符编码和 WPL。</p>
+<p><strong>解法与核对</strong></p>
+<p>用百分数整数化，合并权依次为 9、16、26、40、60、100，所以 WPL=2.51。按小权在左、左 0 右 1，按 a 到 g 得 1010、00、10111、11、10110、01、100。期中是八字符，数据不同。</p>
+<p>相关题　<a href="#e07-14">E07-14</a> · <a href="#e07-15">E07-15</a> · <a href="#e07-16">E07-16</a> · <a href="#e07-17">E07-17</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#s07-09">S07-09</a> · <a href="#s07-10">S07-10</a> · <a href="#s07-12">S07-12</a></p>
+<p><a id="v07-08"></a></p>
+<h3>V07-08　二叉排序树构造与删除 76</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1919">片尾展示 P07 32:01</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　从空树依次插入 60、27、76、66、80、22、70、62，得到二叉排序树。画出删除 76 前后的树，注明采用的替代法。</p>
+<p><strong>解法与核对</strong></p>
+<p>按输入建立根为 60 的树，76 有两个孩子。可由中序前驱 70 或后继 80 替代，随后删除替代值原来的结点，检查中序有序。<br />
+初始为 60(27(22,),76(66(62,70),80))。用前驱后为 60(27(22,),70(66(62,),80))，用后继后为 60(27(22,),80(66(62,70),))。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-07">S07-07</a> · <a href="#v07-09">V07-09</a></p>
+<p><a id="v07-09"></a></p>
+<h3>V07-09　二叉排序树连续插删</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1919">片尾展示 P07 32:01</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　初始二叉排序树为 8(4(,5),25(13,))，依次插入 2、删除 13、插入 34、插入 26、删除 4、删除 8。每次删除双孩子结点均取前驱，画出各步。</p>
+<p><strong>解法与核对</strong></p>
+<p>每次在上一次结果上操作。若两次删除双孩子结点都采用前驱，最后根是 5，中序为 2、5、25、26、34。<br />
+左树先变 4(2,5)，右树去 13 后为 25，插入 34 后为 25(,34)，再变 25(,34(26,))。删 4 后是 8(2(,5),25(,34(26,)))，删 8 后为 5(2,25(,34(26,)))。</p>
+<p>相关题　<a href="midterm-and-labs.html#l17">L17</a> · <a href="#s07-07">S07-07</a> · <a href="#v07-08">V07-08</a></p>
+<h2>配套自测（12 条）</h2>
+<p><a id="s07-01"></a></p>
+<h3>S07-01　一般树的三种表示</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=16">相关讲解入口 P07 00:20</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　从任意结点出发常要直接找到它的父结点，哪种表示最方便？</p>
+<p><strong>解法与核对</strong></p>
+<p>双亲表示法。每个位置存一项双亲下标，查双亲可直接取，查全部孩子通常需要另行搜索。</p>
+<p>相关题　<a href="#v07-04">V07-04</a></p>
+<p><a id="s07-02"></a></p>
+<h3>S07-02　树转换成二叉树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=76">相关讲解入口 P07 01:20</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　一般树 A(B,C,D) 转为二叉树后，A 的左、右孩子是谁？B 到 D 怎样走？</p>
+<p><strong>解法与核对</strong></p>
+<p>A 的左孩子是 B，右孩子为空。B 的右孩子为 C，C 的右孩子为 D。转换后 A 的其余孩子通过兄弟链相连。</p>
+<p>相关题　<a href="#e07-01">E07-01</a> · <a href="#e07-02">E07-02</a> · <a href="#v07-01">V07-01</a></p>
+<p><a id="s07-03"></a></p>
+<h3>S07-03　森林转换与逆转换</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=166">相关讲解入口 P07 02:50</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　森林含三棵树，分别有 4、3、6 个结点。转换后第一个根的右子树有几个结点？</p>
+<p><strong>解法与核对</strong></p>
+<p>右子树包含后两棵树，共 3+6=9 个。左子树包含第一棵树除根以外的 3 个结点。逆转换时按兄弟链拆分。</p>
+<p>相关题　<a href="#e07-03">E07-03</a> · <a href="#e07-04">E07-04</a> · <a href="#e07-05">E07-05</a> · <a href="#v07-02">V07-02</a> · <a href="#v07-03">V07-03</a> · <a href="#v07-06">V07-06</a></p>
+<p><a id="s07-04"></a></p>
+<h3>S07-04　树、森林与二叉树遍历的对应</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=495">相关讲解入口 P07 08:19</a> · 第 7 章 · 书 p.166 / PDF 第 179 页</p>
+<p><strong>题意</strong>　有序树 A(B(D),C) 的先根、后根分别是什么？对应二叉树的哪两种遍历？</p>
+<p><strong>解法与核对</strong></p>
+<p>先根 ABDC 对应二叉树先序，后根 DBCA 对应二叉树中序。森林的先序、中序也分别对应其二叉树的先序、中序。</p>
+<p>相关题　<a href="#e07-06">E07-06</a> · <a href="#e07-07">E07-07</a> · <a href="#v07-05">V07-05</a></p>
+<p><a id="s07-05"></a></p>
+<h3>S07-05　二叉排序树 BST</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=835">相关讲解入口 P07 13:59</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　根 8，左孩子 4，4 的右孩子是 10。每条父子边看似符合大小关系，这棵树是 BST 吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>不是。10 虽然大于 4，却位于 8 的左子树中。关键字互异时左子树所有值均小于根，右子树所有值均大于根，中序严格递增。</p>
+<p>相关题　<a href="#e07-08">E07-08</a></p>
+<p><a id="s07-06"></a></p>
+<h3>S07-06　二叉排序树插入和查找</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=935">相关讲解入口 P07 15:39</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　依次插入 8、3、11、6、4。查找 4 经过哪些结点？4 插入时是谁的孩子？</p>
+<p><strong>解法与核对</strong></p>
+<p>经过 8→3→6→4，4 是 6 的左孩子。普通 BST 插入互异新值时，新结点先成为叶子。</p>
+<p>相关题　<a href="#e07-09">E07-09</a> · <a href="#e07-10">E07-10</a> · <a href="#e07-11">E07-11</a> · <a href="midterm-and-labs.html#l17">L17</a></p>
+<p><a id="s07-07"></a></p>
+<h3>S07-07　二叉排序树删除结点</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1155">相关讲解入口 P07 19:19</a> · 第 9 章 · 书 p.277 / PDF 第 290 页</p>
+<p><strong>题意</strong>　BST 的根是 8，左子树最大值为 6，右子树最小值为 10。删除根时可怎么做？</p>
+<p><strong>解法与核对</strong></p>
+<p>可用中序前驱 6 或后继 10 替换根的值，再删除对应的原结点。叶子直接摘除，单孩子结点由孩子接替。若题目指定策略须照做。</p>
+<p>相关题　<a href="#e07-12">E07-12</a> · <a href="#e07-13">E07-13</a> · <a href="midterm-and-labs.html#l17">L17</a> · <a href="#v07-08">V07-08</a> · <a href="#v07-09">V07-09</a></p>
+<p><a id="s07-08"></a></p>
+<h3>S07-08　带权路径长度 WPL</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1330">相关讲解入口 P07 22:14</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　三片叶子的权为 5、3、2，对应深度按边数计为 1、2、2。求 WPL。</p>
+<p><strong>解法与核对</strong></p>
+<p>5×1+3×2+2×2=15。若题图把根标作第 1 层，计算时各叶层数要减 1。</p>
+<p><a id="s07-09"></a></p>
+<h3>S07-09　哈夫曼建树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1420">相关讲解入口 P07 23:44</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　按权 2、3、7、8 建树，各轮合并的权和是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>2+3=5，5+7=12，8+12=20。总共 3 次合并，7 个结点，根的权为 20。</p>
+<p>相关题　<a href="#e07-14">E07-14</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#v07-07">V07-07</a></p>
+<p><a id="s07-10"></a></p>
+<h3>S07-10　前缀编码</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1660">相关讲解入口 P07 27:44</a> · 第 7 章 · 书 p.203 / PDF 第 216 页</p>
+<p><strong>题意</strong>　字符 A、B、C、D 权为 2、3、7、8。每次小权放左，左 0 右 1，写出编码。</p>
+<p><strong>解法与核对</strong></p>
+<p>D 为 0，C 为 11，A 为 100，B 为 101。只有叶子代表字符，任何一个码字都不是另一个的前缀。</p>
+<p>相关题　<a href="#e07-15">E07-15</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#v07-07">V07-07</a></p>
+<p><a id="s07-11"></a></p>
+<h3>S07-11　译码</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1800">相关讲解入口 P07 30:04</a> · 第 7 章 · 书 p.203 / PDF 第 216 页</p>
+<p><strong>题意</strong>　给定 D=0、C=11、A=100、B=101。译出 100011101。</p>
+<p><strong>解法与核对</strong></p>
+<p>拆为 100 | 0 | 11 | 101，即 ADCB。如果结束时停在非根内部结点，最后一个码字不完整。</p>
+<p>相关题　<a href="#e07-16">E07-16</a></p>
+<p><a id="s07-12"></a></p>
+<h3>S07-12　WPL 的两种验算</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=7&amp;t=1890">相关讲解入口 P07 31:34</a> · 第 7 章 · 书 p.200 / PDF 第 213 页</p>
+<p><strong>题意</strong>　权 2、3、7、8 若分别对应码长 3、3、2、1，WPL 和平均码长各是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>WPL=2×3+3×3+7×2+8×1=37，等于 5+12+20。平均码长为 37/20=1.85 位。</p>
+<p>相关题　<a href="#e07-17">E07-17</a> · <a href="midterm-and-labs.html#m10">M10</a> · <a href="#v07-07">V07-07</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>

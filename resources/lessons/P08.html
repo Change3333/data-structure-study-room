@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>08-图的存储与遍历 · 数据结构期末复习室</title><link rel="stylesheet" href="../../src/reader.css"></head>
+<body><nav><a href="../../index.html#unit/6">← 回到复习室</a><a href="../../index.html#bank">检索题库</a><a href="../../index.html#plan/all">19 天总表</a></nav>
+<main><h1>第 08 讲　图的存储与遍历</h1>
+<p><a href="../../index.html">返回资料入口</a> · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8">本讲视频</a> · 全长 40:22 · 第 8 章 · 图的基本算法 · 书 p.211–225</p>
+<p>顶点、方向、边权和访问顺序要分别记录。无向矩阵对称，有向矩阵按行看发出、按列看进入。邻接表只为存在的边建表项。BFS 用队列按层扩展，DFS 沿未访问邻点深入并回退。若未指定邻接顺序，先写出采用的顺序再给序列。</p>
+<p><strong>校内对照</strong>　视频约 17:26 的六顶点图用 1 至 6 编号。若把各编号都减 1，它与实验图的其余 9 条弧相同，但实验图还多了 0→3（权 7）。不要照抄矩阵。</p>
+<p>对应校内资料　<a href="midterm-and-labs.html#l12">L12</a> · <a href="midterm-and-labs.html#l13">L13</a></p>
+<h2>按讲解顺序找题</h2>
+<p>时间是书签。E 是课中整理，V 是片尾题意，S 是另编自测。题目自带数据，点击题号可在本地查看推导。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+  <th>位置</th>
+  <th>内容</th>
+  <th>解题线索</th>
+  <th>题号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=16">00:20</a></td>
+  <td>顶点、边与图的类型</td>
+  <td>区分无向、有向、简单图和带权图。</td>
+  <td><a href="#s08-01">S08-01</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=146">02:30</a></td>
+  <td>完全图的边数</td>
+  <td>分别计算无自环简单图和完全有向图的最大边数。</td>
+  <td><a href="#e08-01">E08-01</a> · <a href="#v08-01">V08-01</a> · <a href="#s08-02">S08-02</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=216">03:40</a></td>
+  <td>路径、连通性和生成树</td>
+  <td>子图、强连通、有向可达性和无向连通图。</td>
+  <td><a href="#e08-03">E08-03</a> · <a href="#v08-03">V08-03</a> · <a href="#s08-03">S08-03</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=376">06:20</a></td>
+  <td>度数与边数</td>
+  <td>由各度数求边数，辨认入度、出度之和。</td>
+  <td><a href="#e08-02">E08-02</a> · <a href="#e08-05">E08-05</a> · <a href="#v08-02">V08-02</a> · <a href="#s08-04">S08-04</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=566">09:30</a></td>
+  <td>可能连通与保证连通</td>
+  <td>区分某个连通简单图最少边数和任意图必连通的边数。</td>
+  <td><a href="#e08-04">E08-04</a> · <a href="#s08-05">S08-05</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=696">11:40</a></td>
+  <td>邻接矩阵</td>
+  <td>比较无向和有向的 0/1 矩阵，观察行、列和对称性。</td>
+  <td><a href="#e08-06">E08-06</a> · <a href="#e08-07">E08-07</a> · <a href="#e08-09">E08-09</a> · <a href="#e08-11">E08-11</a> · <a href="#v08-06">V08-06</a> · <a href="#v08-10">V08-10</a> · <a href="#s08-06">S08-06</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1036">17:20</a></td>
+  <td>带权矩阵与不存在的边</td>
+  <td>辨认无穷大与实际权值，按出弧填每行。</td>
+  <td><a href="#e08-08">E08-08</a> · <a href="#v08-07">V08-07</a> · <a href="#s08-07">S08-07</a> · <a href="midterm-and-labs.html#l12">L12</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1116">18:40</a></td>
+  <td>从矩阵读取度数</td>
+  <td>带权图数有效弧，不能把权值和当作度。</td>
+  <td><a href="#e08-10">E08-10</a> · <a href="#s08-08">S08-08</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1246">20:50</a></td>
+  <td>邻接表和空间代价</td>
+  <td>顶点头表和边结点的存放方式，比较稀疏图存储空间。</td>
+  <td><a href="#e08-12">E08-12</a> · <a href="#e08-13">E08-13</a> · <a href="#e08-14">E08-14</a> · <a href="#v08-04">V08-04</a> · <a href="#v08-05">V08-05</a> · <a href="#v08-10">V08-10</a> · <a href="#s08-09">S08-09</a> · <a href="midterm-and-labs.html#l12">L12</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1606">26:50</a></td>
+  <td>有向图的入度代价</td>
+  <td>由出边邻接表统计入度，辨析何时要扫描整张表。</td>
+  <td><a href="#e08-15">E08-15</a> · <a href="#s08-10">S08-10</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1716">28:40</a></td>
+  <td>广度优先 BFS</td>
+  <td>队列逐层访问，判别可能的访问序列。</td>
+  <td><a href="#e08-16">E08-16</a> · <a href="#v08-10">V08-10</a> · <a href="#s08-11">S08-11</a> · <a href="midterm-and-labs.html#l13">L13</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1986">33:10</a></td>
+  <td>深度优先 DFS</td>
+  <td>沿未访问邻居深入，再回退到仍有分支的结点。</td>
+  <td><a href="#e08-17">E08-17</a> · <a href="#e08-18">E08-18</a> · <a href="#v08-09">V08-09</a> · <a href="#v08-10">V08-10</a> · <a href="#s08-12">S08-12</a> · <a href="midterm-and-labs.html#l13">L13</a></td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2336">39:00</a></td>
+  <td>一次遍历能否访问所有顶点</td>
+  <td>从一次访问的可达集合判断无向连通性。</td>
+  <td><a href="#e08-19">E08-19</a> · <a href="#v08-08">V08-08</a> · <a href="#s08-13">S08-13</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>课中例题与演算（19 条）</h2>
+<p><a id="e08-01"></a></p>
+<h3>E08-01　完全图的边数</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=144">课堂定位 P08 02:30</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　n 个顶点，不含自环与重边。无向完全图有多少条边？有向完全图若每一对不同顶点之间两个方向都连，弧数是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>无向图每点可连 n−1 个邻点，一条边被两端各数一次，所以是 n(n−1)/2。有向图每个有序对算一条弧，共 n(n−1)。</p>
+<p><strong>检查点</strong>　先看允许几个方向。</p>
+<p>相关题　<a href="#s08-02">S08-02</a></p>
+<p><a id="e08-02"></a></p>
+<h3>E08-02　五点图手数总度</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=374">课堂定位 P08 06:20</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　无向边为 12、14、23、25、34、35，数字对表示两端。分别列出五个顶点的度，用总和检查边数。</p>
+<p><strong>解法与核对</strong></p>
+<p>顶点 1 至 5 的度依次是 2、3、3、2、2。共 12，恰好是边数 6 的两倍。</p>
+<p><strong>检查点</strong>　每条无向边在两个端点各记一次。</p>
+<p>相关题　<a href="#s08-04">S08-04</a></p>
+<p><a id="e08-03"></a></p>
+<h3>E08-03　路径长度和边权之和</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=519">课堂定位 P08 08:45</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　有向图中 1→2 权 3、1→3 权 4、3→4 权 1、4→1 权 2。走 1→3→4→1，经过几条边？权值和是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>经过 3 条弧，权值和 4+1+2=7。起终点相同，形成一条回路。</p>
+<p><strong>检查点</strong>　长度按边数还是按权值看清题设。</p>
+<p>相关题　<a href="#s08-03">S08-03</a></p>
+<p><a id="e08-04"></a></p>
+<h3>E08-04　6 个点连通要几条边</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=559">课堂定位 P08 09:25</a> · 第 8 章 · 书 p.211 / PDF 第 224 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>“至少”与“保证”的区别</p>
+</blockquote>
+<p><strong>题意</strong>　课堂选项为 5、6、7、8。6 个顶点的简单无向图，连通时至少几条边？如果题目强调“只凭边数就能保证任意这样的图连通”，答案是否变化？</p>
+<p><strong>解法与核对</strong></p>
+<p>按课堂选项的意图，能构造连通图的最小值是 5，一棵树即可。若要求无论怎么连都连通，5 个点组成完全图再加一个孤点可有 10 条边且不连通，故需 11 条。后者不在原选项中，原题“确保”一词有歧义。</p>
+<p><strong>检查点</strong>　读清“可能连通”和“一定连通”。保证值按简单无向图讨论。</p>
+<p>相关题　<a href="#s08-05">S08-05</a></p>
+<p><a id="e08-05"></a></p>
+<h3>E08-05　总度数是边数的几倍</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=618">课堂定位 P08 10:24</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　给定边数 e，所有顶点的度数之和是多少？如果有向图只计入度呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>无向图总度数 2e。对有向图，入度之和和出度之和分别为 e，合起来也是 2e。</p>
+<p><strong>检查点</strong>　一条弧产生一次出度、一次入度。</p>
+<p>相关题　<a href="#s08-04">S08-04</a></p>
+<p><a id="e08-06"></a></p>
+<h3>E08-06　无向邻接矩阵的对称性</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=701">课堂定位 P08 11:47</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　无向边为 12、14、23、25、34、35。用 1 表示相邻，按 1 到 5 写矩阵。</p>
+<p><strong>解法与核对</strong></p>
+<p>各行依次为 01010、10101、01011、10100、01100。主对角为 0，矩阵对称，第 3 行有 3 个 1。</p>
+<p><strong>检查点</strong>　先在上三角填每条边，再沿主对角线镜像。</p>
+<p>相关题　<a href="#s08-06">S08-06</a></p>
+<p><a id="e08-07"></a></p>
+<h3>E08-07　四个点的有向邻接矩阵</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=874">课堂定位 P08 14:40</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　顶点按 1、2、3、4 排，弧为 1→2、1→3、3→4、4→1。用 1 表示存在，写出邻接矩阵。</p>
+<p><strong>解法与核对</strong></p>
+<p>各行依次为 [0,1,1,0]、[0,0,0,0]、[0,0,0,1]、[1,0,0,0]。顶点 2 无出弧，行全为零，但它有入弧。</p>
+<p><strong>检查点</strong>　用起点定位行，终点定位列。</p>
+<p>相关题　<a href="#s08-06">S08-06</a></p>
+<p><a id="e08-08"></a></p>
+<h3>E08-08　六顶点带权图填表</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=954">课堂定位 P08 16:00</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　按 1 到 6 排。弧与权为 1→2(5)、2→3(4)、3→1(8)、3→6(9)、4→3(5)、4→6(6)、5→4(5)、6→1(3)、6→5(1)。以 ∞ 记无弧，填第 3、6 行，再数顶点 1 的入度。</p>
+<p><strong>解法与核对</strong></p>
+<p>第 3 行 [8,∞,∞,∞,∞,9]，第 6 行 [3,∞,∞,∞,1,∞]。第 1 列中第 3、6 行有弧，入度 2。完整矩阵各行有限项个数为 1、1、2、2、1、2，合计 9 条弧。</p>
+<p><strong>检查点</strong>　这张图的无弧对角元也用 ∞。初始化最短路时自己到自己的距离取 0。 校内 L12 有 10 条弧，不能套用这 9 条。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="midterm-and-labs.html#l15">L15</a> · <a href="#s08-07">S08-07</a></p>
+<p><a id="e08-09"></a></p>
+<h3>E08-09　连通图矩阵最少几个非零项</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1054">课堂定位 P08 17:40</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　n 个顶点的简单无向连通图，以 0、1 邻接矩阵保存，主对角为 0。最少有几个非零元素？</p>
+<p><strong>解法与核对</strong></p>
+<p>连通至少需要 n−1 条边，矩阵关于主对角线对称，每条边对应两个 1。最少 2(n−1) 个。</p>
+<p><strong>检查点</strong>　本题无向、无自环，用 0 表示没有边。</p>
+<p>相关题　<a href="#s08-06">S08-06</a></p>
+<p><a id="e08-10"></a></p>
+<h3>E08-10　带权图从行还是列读入度</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1109">课堂定位 P08 18:35</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　带权有向图的 A[i,j] 表示 i→j 的权。怎样求顶点 i 的入度？能直接把权值相加吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>查看第 i 列，数确实代表入弧的单元。权之和不能代表边数。视频用权全为 1 的图演示，若允许零权边，应按无边标记判断。对角线上为自身距离预置的 0 不计为弧。</p>
+<p><strong>检查点</strong>　把问题改写成“谁指向 i”。</p>
+<p>相关题　<a href="#s08-08">S08-08</a></p>
+<p><a id="e08-11"></a></p>
+<h3>E08-11　未压缩矩阵的空间</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1210">课堂定位 P08 20:16</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　判断普通邻接矩阵所需的主要空间是否只由顶点数决定，与边数无关。</p>
+<p><strong>解法与核对</strong></p>
+<p>正确。n 个顶点固定开 n×n 个单元，空间 Θ(n²)。不管边多边少，格数不变。</p>
+<p><strong>检查点</strong>　问题已经排除压缩存储。</p>
+<p>相关题　<a href="#s08-06">S08-06</a></p>
+<p><a id="e08-12"></a></p>
+<h3>E08-12　无向图列出邻接表</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1289">课堂定位 P08 21:35</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　无向边 12、15、25、24、23、34、45。按邻点编号递增写出各单链表，边表项一共多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>1 对应 [2,5]，2 对应 [1,3,4,5]，3 对应 [2,4]，4 对应 [2,3,5]，5 对应 [1,2,4]。共 14 项。视频采用的邻接次序可以不同，关系相同即可。</p>
+<p><strong>检查点</strong>　无向边要在两条链中都出现。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="#s08-09">S08-09</a></p>
+<p><a id="e08-13"></a></p>
+<h3>E08-13　五点有向图写出边表</h3>
+<p>课堂演算改成问答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1394">课堂定位 P08 23:20</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　有 1→2、1→5、2→3、4→2、4→3、5→4、5→2 这些弧。按给出顺序尾插，写出各顶点的出边表。</p>
+<p><strong>解法与核对</strong></p>
+<p>1 对应 [2,5]，2 对应 [3]，3 对应空表，4 对应 [2,3]，5 对应 [4,2]。有 7 个弧结点。若按头插构造，同一行的邻点顺序会反转。</p>
+<p><strong>检查点</strong>　只把终点放进起点的表。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="#s08-09">S08-09</a></p>
+<p><a id="e08-14"></a></p>
+<h3>E08-14　邻接表有几个结点</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1539">课堂定位 P08 25:45</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　普通无向图有 n 个顶点、e 条边。用邻接表，顶点表项和边表结点各有多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>顶点表有 n 项，边表共 2e 个结点，每条边从两个方向各存一次。有向图的出边表共 e 个弧结点。</p>
+<p><strong>检查点</strong>　孤立顶点也有一项。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="#s08-09">S08-09</a></p>
+<p><a id="e08-15"></a></p>
+<h3>E08-15　有向图邻接表最费时的查询</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1593">课堂定位 P08 26:39</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　只存出边表，没有额外计数。列举某点出弧、求它的出度、求它的入度、统计顶点数，通常哪个最费时间？</p>
+<p><strong>解法与核对</strong></p>
+<p>求某点入度。需检查所有出边表中有多少弧以它为终点，最坏 Θ(n+e)。列出出弧和求出度只扫描自己的表，顶点数可由顶点表或记录直接得到。</p>
+<p><strong>检查点</strong>　换成逆邻接表时，查询代价也会换。</p>
+<p>相关题　<a href="#s08-10">S08-10</a></p>
+<p><a id="e08-16"></a></p>
+<h3>E08-16　从 1 出发的 BFS 序列</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1714">课堂定位 P08 28:40</a> · 第 8 章 · 书 p.224 / PDF 第 237 页</p>
+<p><strong>题意</strong>　无向边为 12、13、14、15、24、27、35、45、46、67，数字对表示两端。从 1 出发，1352467、1423756、1234576、1354672 哪个可能是 BFS 序列？</p>
+<p><strong>解法与核对</strong></p>
+<p>1234576 可行。第一层邻点为 2、3、4、5，若依此次序入队，处理 2 会先发现 7，处理 4 才发现 6。1352467 也让 2 早于 4，却把 6 排在 7 前。另两项把下一层点提前了。</p>
+<p><strong>检查点</strong>　先划层，再用父结点的出队次序检验下一层。</p>
+<p>相关题　<a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-11">S08-11</a></p>
+<p><a id="e08-17"></a></p>
+<h3>E08-17　两种图搜索和树的联系</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1981">课堂定位 P08 33:07</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　DFS、BFS 分别最像树的什么遍历？各用什么辅助结构来实现？</p>
+<p><strong>解法与核对</strong></p>
+<p>DFS 类似先根访问，用递归调用栈或显式栈。BFS 类似层次遍历，使用队列。图中需要标记已访问点，避免重复处理。</p>
+<p><strong>检查点</strong>　先深入还是先扩展同层。</p>
+<p>相关题　<a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-12">S08-12</a></p>
+<p><a id="e08-18"></a></p>
+<h3>E08-18　按边集验证 DFS</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2039">课堂定位 P08 34:05</a> · 第 8 章 · 书 p.222 / PDF 第 235 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>演示图与文字边集有差别，采用文字</p>
+</blockquote>
+<p><strong>题意</strong>　按题面无向边 ab、ae、ac、be、ed、df、fc，从 a 出发。aedfcb、acfebd、aebcfd、aedfbc 哪个能按深度优先产生？</p>
+<p><strong>解法与核对</strong></p>
+<p>aedfcb 可行。沿 a→e→d→f→c，c 没有新邻点，回退到 e 后访问 b。其余候选分别过早从 f、e 或 f 回退。讲解图比文字多画了 ce 和 bd 两条边，这里按文字验算，该候选在图中也可行。</p>
+<p><strong>检查点</strong>　DFS 访问序列允许回退。回退前确认当前点已无未访问的邻点。</p>
+<p>相关题　<a href="extra-c.html#b16">B16</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-12">S08-12</a></p>
+<p><a id="e08-19"></a></p>
+<h3>E08-19　一次搜索走遍所有点</h3>
+<p>课堂提问或例题 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2334">课堂定位 P08 39:00</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　在无向图中，任意挑一个顶点启动一次 DFS 都能访问全体顶点，且没有另起搜索。可推出什么？</p>
+<p><strong>解法与核对</strong></p>
+<p>图是连通图。若有多个连通分量，单次 DFS 只能覆盖起点所在分量。需要遍历整个非连通图时，再从未标记的点启动。</p>
+<p><strong>检查点</strong>　留意“一次”以及“无向”两个限定。</p>
+<p>相关题　<a href="#s08-13">S08-13</a></p>
+<h2>片尾练习按原题号整理（10 条）</h2>
+<p><a id="v08-01"></a></p>
+<h3>V08-01　无向简单图的边数范围</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2412">片尾展示 P08 40:14</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　有 n&amp;gt;0 个顶点的无向简单图，未限定连通。求边数的上、下界。</p>
+<p><strong>解法与核对</strong></p>
+<p>未要求连通，最少 0 条，最多 n(n−1)/2 条。</p>
+<p>相关题　<a href="#s08-02">S08-02</a></p>
+<p><a id="v08-02"></a></p>
+<h3>V08-02　有向图的入度和与出度和</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2412">片尾展示 P08 40:14</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　有向图所有顶点的入度之和与出度之和是什么关系？</p>
+<p><strong>解法与核对</strong></p>
+<p>每条弧分别贡献一次入度和一次出度，两者相等。</p>
+<p>相关题　<a href="#s08-04">S08-04</a></p>
+<p><a id="v08-03"></a></p>
+<h3>V08-03　无向连通图的必然性质</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2412">片尾展示 P08 40:14</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　无向连通图的下列描述中，哪些一定成立？①度数和为偶数。②边数少于 n−1。③度为 1 的点至多一个。</p>
+<p><strong>解法与核对</strong></p>
+<p>度数之和一定为偶数，边数至少 n−1。链形图就可以有两个度为 1 的点。<br />
+只有①必然成立。</p>
+<p>相关题　<a href="#s08-03">S08-03</a></p>
+<p><a id="v08-04"></a></p>
+<h3>V08-04　两种图存储的空间大小</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2413">片尾展示 P08 40:15</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　邻接表和邻接矩阵的空间分别与顶点数、边数中的哪些量有关？</p>
+<p><strong>解法与核对</strong></p>
+<p>普通邻接表需要头表和边结点，取决于 V 和 E。标准邻接矩阵为 V×V。<br />
+常规实现是 Θ(V+E) 和 Θ(V²)。</p>
+<p>相关题　<a href="#s08-09">S08-09</a></p>
+<p><a id="v08-05"></a></p>
+<h3>V08-05　稀疏图和稠密图如何选存储</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2413">片尾展示 P08 40:15</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　判断“稀疏图优先用矩阵，稠密图优先用表”。解释你的理由。</p>
+<p><strong>解法与核对</strong></p>
+<p>稀疏图常用邻接表节省空间。稠密图或经常判断两点是否相邻时，矩阵很方便。<br />
+该建议通常反了。</p>
+<p>相关题　<a href="#s08-09">S08-09</a></p>
+<p><a id="v08-06"></a></p>
+<h3>V08-06　无向图转邻接表和邻接矩阵</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2413">片尾展示 P08 40:15</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　无向简单图有顶点 1～6，边为 12、13、15、16、23、24、34、45、46、56。写出升序邻接表和 0/1 邻接矩阵。</p>
+<p><strong>解法与核对</strong></p>
+<p>图中 1 的邻居为 2、3、5、6，4 的邻居也为 2、3、5、6。度数为 4、3、3、4、3、3，共 10 条边，矩阵应对称。<br />
+从 1 到 6，邻接表各行为 [2,3,5,6]、[1,3,4]、[1,2,4]、[2,3,5,6]、[1,4,6]、[1,4,5]。矩阵行依次为 011011、101100、110100、011011、100101、100110。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="#s08-06">S08-06</a></p>
+<p><a id="v08-07"></a></p>
+<h3>V08-07　从带权矩阵画无向网</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2414">片尾展示 P08 40:16</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　无向网邻接矩阵各行是 [0,6,1,5,∞,∞]、[6,0,5,∞,3,∞]、[1,5,0,5,6,4]、[5,∞,5,0,∞,2]、[∞,3,6,∞,0,6]、[∞,∞,4,2,6,0]。按 1～6 编号画网。</p>
+<p><strong>解法与核对</strong></p>
+<p>读上三角并忽略对角和 ∞，共 10 条边。顶点 1 连 2、3、4，权分别 6、1、5。每条无向边画一次。<br />
+边为 12(6)、13(1)、14(5)、23(5)、25(3)、34(5)、35(6)、36(4)、46(2)、56(6)。与 E09-01、E09-02 可连练。</p>
+<p>相关题　<a href="P09.html#e09-01">E09-01</a> · <a href="P09.html#e09-02">E09-02</a> · <a href="midterm-and-labs.html#l12">L12</a> · <a href="#s08-07">S08-07</a></p>
+<p><a id="v08-08"></a></p>
+<h3>V08-08　一次 DFS 或 BFS 的访问范围</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2414">片尾展示 P08 40:16</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　任取一个图和一个起点，只启动一次 DFS 或 BFS 就能访问到所有顶点吗？</p>
+<p><strong>解法与核对</strong></p>
+<p>一般图不保证能访问全图，例如无向图中还有另一个连通分量时，需要另外选起点。</p>
+<p>相关题　<a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-13">S08-13</a></p>
+<p><a id="v08-09"></a></p>
+<h3>V08-09　有向邻接表的 DFS 次序</h3>
+<p>片尾题意，按标明的修订或约定作答 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2414">片尾展示 P08 40:16</a> · 第 8 章 · 书 p.222 / PDF 第 235 页 · <strong>按注明条件用</strong></p>
+<blockquote>
+<p>题图与选项</p>
+</blockquote>
+<p><strong>题意</strong>　按图中可读的有向邻接表作答。1 的出邻点依次为 2、5、3，2 暂按无出弧，3 为 4、5，4 无出弧，5 为 2、4。从 1 递归 DFS。按表的原顺序和按升序会各得到什么序列？</p>
+<p><strong>解法与核对</strong></p>
+<p>原题称邻接矩阵，画面实际是邻接表。若第 2 行为空，照图中 2、5、3 的链序从 1 递归得 1、2、5、4、3，与选项不合。若改为邻点升序则得 1、2、3、4、5。作答先说明约定。</p>
+<p><strong>检查点</strong>　题面与选项不一致。保留两种约定，避免以原选项判分。</p>
+<p>相关题　<a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-12">S08-12</a></p>
+<p><a id="v08-10"></a></p>
+<h3>V08-10　矩阵转邻接表并写两种遍历</h3>
+<p>片尾原题的题意重述 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2416">片尾展示 P08 40:18</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　有向图的 0/1 矩阵逐行为 00010010、00100100、01001000、00100001、10000010、00100001、10000100、01001000。写出按顶点升序的邻接表，分别从 1 递归 DFS 和按入队时标记的 BFS。</p>
+<p><strong>解法与核对</strong></p>
+<p>按行从小到大列出邻点，递归 DFS 得 1、4、3、2、6、8、5、7。BFS 得 1、4、7、3、8、6、2、5。若头插逆序，结果可能改变。<br />
+表的八行为 [4,7]、[3,6]、[2,5]、[3,8]、[1,7]、[3,8]、[1,6]、[2,5]。</p>
+<p>相关题　<a href="midterm-and-labs.html#l12">L12</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="#s08-06">S08-06</a> · <a href="#s08-09">S08-09</a> · <a href="#s08-11">S08-11</a> · <a href="#s08-12">S08-12</a></p>
+<h2>配套自测（13 条）</h2>
+<p><a id="s08-01"></a></p>
+<h3>S08-01　顶点、边与图的类型</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=16">相关讲解入口 P08 00:20</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　在有向简单图里，A→B 与 B→A 可以同时存在吗？两者算几条弧？</p>
+<p><strong>解法与核对</strong></p>
+<p>可以，是两条方向相反的弧。无向简单图的 {A,B} 只有一条边。</p>
+<p><a id="s08-02"></a></p>
+<h3>S08-02　完全图的边数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=146">相关讲解入口 P08 02:30</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　5 个顶点的无向简单图最多多少条边？若每对顶点可双向连弧呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>无向为 5×4/2=10，有向为 5×4=20。计无向边时每对只算一次。</p>
+<p>相关题　<a href="#e08-01">E08-01</a> · <a href="#v08-01">V08-01</a></p>
+<p><a id="s08-03"></a></p>
+<h3>S08-03　路径、连通性和生成树</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=216">相关讲解入口 P08 03:40</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　有向图只有 A→B、B→C。从 A 能访问全部顶点，是否强连通？</p>
+<p><strong>解法与核对</strong></p>
+<p>不是。C 无路返回 A。强连通要求任意两个顶点都能沿有向路径互达。</p>
+<p>相关题　<a href="#e08-03">E08-03</a> · <a href="#v08-03">V08-03</a></p>
+<p><a id="s08-04"></a></p>
+<h3>S08-04　度数与边数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=376">相关讲解入口 P08 06:20</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　无向图各点度为 3、3、2、2、2，有几条边？若有向图共 6 条弧，各顶点入度之和呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>无向图的度数和为 12，边数为 6。有向图的入度和与出度和各为 6。</p>
+<p>相关题　<a href="#e08-02">E08-02</a> · <a href="#e08-05">E08-05</a> · <a href="#v08-02">V08-02</a></p>
+<p><a id="s08-05"></a></p>
+<h3>S08-05　可能连通与保证连通</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=566">相关讲解入口 P08 09:30</a> · 第 8 章 · 书 p.211 / PDF 第 224 页</p>
+<p><strong>题意</strong>　6 个顶点的无向简单图，最少几条边能连通？至少几条边能保证连通？</p>
+<p><strong>解法与核对</strong></p>
+<p>5 条就能构成树。仍不连通时最多是 5 点完全图加一个孤立点，共 10 条，所以 11 条才保证连通。</p>
+<p>相关题　<a href="#e08-04">E08-04</a></p>
+<p><a id="s08-06"></a></p>
+<h3>S08-06　邻接矩阵</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=696">相关讲解入口 P08 11:40</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　按 A、B、C 排列，弧为 A→B、A→C、C→B。写出 0/1 矩阵并求 B 的入度。</p>
+<p><strong>解法与核对</strong></p>
+<p>三行依次为 0 1 1、0 0 0、0 1 0。行表示出弧，B 列有两个 1，入度为 2。</p>
+<p>相关题　<a href="#e08-06">E08-06</a> · <a href="#e08-07">E08-07</a> · <a href="#e08-09">E08-09</a> · <a href="#e08-11">E08-11</a> · <a href="#v08-06">V08-06</a> · <a href="#v08-10">V08-10</a></p>
+<p><a id="s08-07"></a></p>
+<h3>S08-07　带权矩阵与不存在的边</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1036">相关讲解入口 P08 17:20</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　实验图中从 0 直接到 1 和 3 的权各为 5、7。矩阵把无弧含对角线记作 ∞，按 0 到 5 写第一行。</p>
+<p><strong>解法与核对</strong></p>
+<p>∞、5、∞、7、∞、∞。若题目给的是最短路初始化距离表，源点到自己的距离通常另置 0。</p>
+<p>相关题　<a href="#e08-08">E08-08</a> · <a href="midterm-and-labs.html#l12">L12</a> · <a href="#v08-07">V08-07</a></p>
+<p><a id="s08-08"></a></p>
+<h3>S08-08　从矩阵读取度数</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1116">相关讲解入口 P08 18:40</a> · 第 8 章 · 书 p.214 / PDF 第 227 页</p>
+<p><strong>题意</strong>　某顶点列中只有权 0、5、7 是真实入弧，其余为 ∞。它的入度是多少？</p>
+<p><strong>解法与核对</strong></p>
+<p>3。存在一条权为 0 的弧也要计入。若对角线的 0 仅表示自身距离，要排除。</p>
+<p>相关题　<a href="#e08-10">E08-10</a></p>
+<p><a id="s08-09"></a></p>
+<h3>S08-09　邻接表和空间代价</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1246">相关讲解入口 P08 20:50</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　10 个顶点、12 条边的无向简单图，普通邻接表有多少个边结点？有向图若有 12 条弧呢？</p>
+<p><strong>解法与核对</strong></p>
+<p>无向每条边记两次，24 个。有向按出弧只记 12 个。邻接表占 O(V+E)，矩阵占 O(V²)。</p>
+<p>相关题　<a href="#e08-12">E08-12</a> · <a href="#e08-13">E08-13</a> · <a href="#e08-14">E08-14</a> · <a href="midterm-and-labs.html#l12">L12</a> · <a href="#v08-04">V08-04</a> · <a href="#v08-05">V08-05</a> · <a href="#v08-10">V08-10</a></p>
+<p><a id="s08-10"></a></p>
+<h3>S08-10　有向图的入度代价</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1606">相关讲解入口 P08 26:50</a> · 第 8 章 · 书 p.216 / PDF 第 229 页</p>
+<p><strong>题意</strong>　只有出边邻接表，未另存入度。如何一次求出全部顶点的入度？</p>
+<p><strong>解法与核对</strong></p>
+<p>设长度为 V 的数组并清零，遍历各顶点的出弧 u→v，对 indegree[v] 加一。总时间 O(V+E)。</p>
+<p>相关题　<a href="#e08-15">E08-15</a></p>
+<p><a id="s08-11"></a></p>
+<h3>S08-11　广度优先 BFS</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1716">相关讲解入口 P08 28:40</a> · 第 8 章 · 书 p.224 / PDF 第 237 页</p>
+<p><strong>题意</strong>　无向边 AB、AC、BD、CD、CE，从 A 出发按字母顺序扫描邻接点。写出 BFS。</p>
+<p><strong>解法与核对</strong></p>
+<p>A B C D E。A 发现 B、C，B 发现 D，C 再发现 E。入队时标记，防止 D 重复入队。</p>
+<p>相关题　<a href="#e08-16">E08-16</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="#v08-10">V08-10</a></p>
+<p><a id="s08-12"></a></p>
+<h3>S08-12　深度优先 DFS</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=1986">相关讲解入口 P08 33:10</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　还是无向边 AB、AC、BD、CD、CE。从 A 递归，按字母顺序扫描邻接点，写出 DFS。</p>
+<p><strong>解法与核对</strong></p>
+<p>A B D C E。递归栈记录回退路径。非递归写法若希望顺序相同，需要控制栈和邻接点的处理次序。</p>
+<p>相关题　<a href="extra-c.html#b16">B16</a> · <a href="#e08-17">E08-17</a> · <a href="#e08-18">E08-18</a> · <a href="midterm-and-labs.html#l13">L13</a> · <a href="#v08-09">V08-09</a> · <a href="#v08-10">V08-10</a></p>
+<p><a id="s08-13"></a></p>
+<h3>S08-13　一次遍历能否访问所有顶点</h3>
+<p>独立编写的自测或校内变式 · <a href="https://www.bilibili.com/video/BV1eaCPYSEtH/?p=8&amp;t=2336">相关讲解入口 P08 39:00</a> · 第 8 章 · 书 p.222 / PDF 第 235 页</p>
+<p><strong>题意</strong>　若无向图有三个连通分量，要遍历全部顶点，最少需从未访问顶点启动几次搜索？</p>
+<p><strong>解法与核对</strong></p>
+<p>3 次，每个分量启动一次。孤立点也单独算一个分量。</p>
+<p>相关题　<a href="#e08-19">E08-19</a> · <a href="#v08-08">V08-08</a></p>
+</main><footer>教材按纸书印刷页码标注。<a href="https://www.tup.com.cn/booksCenter/book_11358001.html" rel="noopener noreferrer">查看出版社书目</a></footer>
+</body></html>
